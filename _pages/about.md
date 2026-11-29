@@ -10,5 +10,5 @@ title: "Profil Sekolah"
 * Menciptakan lingkungan belajar yang aman, nyaman, dan ramah anak.
 
 ### Informasi Kontak
-* **Alamat:** Isi alamat lengkap sekolah Anda di sini
+* **Alamat:** Jl. Daar El Qolam. RT. 07 RW 02, Desa Pasir Gintung, Kecamatan Jayanti, Kabupaten Tangerang
 * **Jam Layanan:** Senin – Jumat, 07.30 – 15.00 WIB

@@ -1,7 +1,0 @@
-main:
-  - title: "Berita"
-    url: /year-archive/
-  - title: "Kategori"
-    url: /categories/
-  - title: "Profil"
-    url: /about/

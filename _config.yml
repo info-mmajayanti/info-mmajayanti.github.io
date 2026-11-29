@@ -7,7 +7,7 @@ subtitle: "Website Resmi Sekolah"
 name: "Masyariqul Anwar Gintung"
 description: "Portal informasi dan kegiatan resmi sekolah."
 url: "https://info-mmajayanti.github.io"
-baseurl: "/info.masyariqulanwar-gintung"
+baseurl: ""
 search: true
 
 markdown: kramdown

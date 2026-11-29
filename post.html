@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="id" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>{{ page.title }} — {{ site.data.sekolah.nama_sekolah | default: site.title }}</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <script src="https://cdn.tailwindcss.com/3.4.17"></script>
+  <script src="https://unpkg.com/lucide@0.460.0/dist/umd/lucide.min.js"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: { sans: ['Inter', 'system-ui', 'sans-serif'] },
+          colors: {
+            navy: { 900: '#0B1F3A', 800: '#102A4C' },
+            tealbrand: { 600: '#0D9488', 700: '#0F766E' }
+          }
+        }
+      }
+    };
+  </script>
+  <style>
+    body { font-family: 'Inter', system-ui, -apple-system, sans-serif; }
+    .article-content p { margin-bottom: 1.15rem; line-height: 1.8; color: #334155; }
+    .article-content h2, .article-content h3 { font-weight: 700; color: #0B1F3A; margin-top: 1.6rem; margin-bottom: 0.65rem; }
+    .article-content ul { list-style: disc; padding-left: 1.4rem; margin-bottom: 1.15rem; color: #334155; }
+    .article-content ol { list-style: decimal; padding-left: 1.4rem; margin-bottom: 1.15rem; color: #334155; }
+    .article-content img { border-radius: 0.75rem; margin: 1.25rem 0; max-width: 100%; height: auto; }
+  </style>
+</head>
+<body class="bg-slate-50 text-slate-800 antialiased">
+
+  <header class="sticky top-0 z-40 bg-white/95 backdrop-blur border-b border-slate-200/80">
+    <div class="max-w-5xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between gap-4">
+      <a href="{{ '/' | relative_url }}" class="flex items-center gap-3 group">
+        <div class="w-9 h-9 rounded-xl bg-navy-900 text-white flex items-center justify-center group-hover:bg-tealbrand-600 transition-colors">
+          <i data-lucide="graduation-cap" class="w-5 h-5"></i>
+        </div>
+        <div class="leading-tight">
+          <div class="font-bold text-navy-900 text-sm sm:text-base">{{ site.data.sekolah.nama_sekolah | default: site.title }}</div>
+          <div class="text-[11px] text-slate-500 font-medium">{{ site.data.sekolah.subjudul | default: "Website Resmi Sekolah" }}</div>
+        </div>
+      </a>
+      <a href="{{ '/' | relative_url }}#berita" class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-lg bg-slate-100 hover:bg-slate-200 text-slate-700 text-xs sm:text-sm font-semibold transition-colors">
+        <i data-lucide="arrow-left" class="w-4 h-4"></i>
+        <span>Kembali ke Beranda</span>
+      </a>
+    </div>
+  </header>
+
+  <main class="max-w-3xl mx-auto px-4 sm:px-6 py-8 sm:py-12">
+    <article class="bg-white rounded-2xl border border-slate-200/80 shadow-xs overflow-hidden">
+      {% if page.image %}
+      <div class="aspect-[16/9] bg-slate-100 overflow-hidden">
+        <img src="{{ page.image | relative_url }}" alt="{{ page.title | escape }}" class="w-full h-full object-cover" />
+      </div>
+      {% endif %}
+      <div class="p-6 sm:p-10">
+        <div class="flex flex-wrap items-center gap-2.5 text-xs mb-3">
+          <span class="px-2.5 py-1 rounded-full font-semibold bg-teal-50 text-teal-800 border border-teal-200">
+            {{ page.category | default: "Berita" }}
+          </span>
+          <span class="text-slate-500 flex items-center gap-1">
+            <i data-lucide="calendar" class="w-3.5 h-3.5"></i>
+            <span>{{ page.date | date: "%d %b %Y" }}</span>
+          </span>
+          <span class="text-slate-400">•</span>
+          <span class="text-slate-500">Tim Humas Sekolah</span>
+        </div>
+        <h1 class="text-2xl sm:text-3xl font-extrabold text-navy-900 leading-snug tracking-tight">
+          {{ page.title }}
+        </h1>
+        <div class="mt-6 pt-6 border-t border-slate-100 article-content text-sm sm:text-base">
+          {{ content }}
+        </div>
+        <div class="mt-8 pt-6 border-t border-slate-100 flex flex-wrap items-center justify-between gap-3">
+          <a href="{{ '/' | relative_url }}#berita" class="inline-flex items-center gap-1.5 text-sm font-semibold text-tealbrand-600 hover:text-tealbrand-700">
+            <i data-lucide="arrow-left" class="w-4 h-4"></i>
+            <span>Lihat Berita Lainnya</span>
+          </a>
+          <button id="shareBtn" type="button" class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-lg bg-slate-100 hover:bg-slate-200 text-slate-700 text-xs font-semibold cursor-pointer">
+            <i data-lucide="share-2" class="w-3.5 h-3.5"></i>
+            <span id="shareLabel">Salin Tautan Berita</span>
+          </button>
+        </div>
+      </div>
+    </article>
+  </main>
+
+  <footer class="bg-white border-t border-slate-200 py-6 px-4 text-center text-xs text-slate-500">
+    © {{ "now" | date: "%Y" }} {{ site.data.sekolah.nama_sekolah | default: site.title }}
+  </footer>
+
+  <script>
+    if (window.lucide) lucide.createIcons();
+    const shareBtn = document.getElementById('shareBtn');
+    if (shareBtn) {
+      shareBtn.addEventListener('click', () => {
+        if (navigator.clipboard) {
+          navigator.clipboard.writeText(window.location.href).then(() => {
+            document.getElementById('shareLabel').textContent = 'Tautan Disalin!';
+            setTimeout(() => { document.getElementById('shareLabel').textContent = 'Salin Tautan Berita'; }, 2500);
+          });
+        }
+      });
+    }
+  </script>
+</body>
+</html>

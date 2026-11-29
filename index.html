@@ -1,7 +1,435 @@
 ---
-# You don't need to edit this file, it's empty on purpose.
-# Edit theme's home layout instead if you wanna make some changes
-# See: https://jekyllrb.com/docs/themes/#overriding-theme-defaults
-layout: home
-author_profile: true
+layout: null
 ---
+<!DOCTYPE html>
+<html lang="id" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>{{ site.data.sekolah.nama_sekolah | default: site.title }} — {{ site.data.sekolah.subjudul | default: "Website Resmi Sekolah" }}</title>
+  <meta name="description" content="{{ site.data.sekolah.hero_deskripsi | default: site.description }}" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <script src="https://cdn.tailwindcss.com/3.4.17"></script>
+  <script src="https://unpkg.com/lucide@0.460.0/dist/umd/lucide.min.js"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: { sans: ['Inter', 'system-ui', 'sans-serif'] },
+          colors: {
+            navy: { 900: '#0B1F3A', 800: '#102A4C', 700: '#1A3A63' },
+            tealbrand: { 600: '#0D9488', 700: '#0F766E' }
+          }
+        }
+      }
+    };
+  </script>
+  <style>
+    body { font-family: 'Inter', system-ui, -apple-system, sans-serif; }
+    .line-clamp-2 { display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
+    .line-clamp-3 { display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden; }
+  </style>
+</head>
+<body class="bg-slate-50 text-slate-800 antialiased selection:bg-teal-100 selection:text-teal-900">
+
+  {% assign s = site.data.sekolah %}
+
+  <!-- Top Announcement Bar -->
+  {% if s.pengumuman_atas and s.pengumuman_atas != "" %}
+  <div class="bg-navy-900 text-slate-100 text-xs sm:text-sm py-2 px-4">
+    <div class="max-w-6xl mx-auto flex flex-wrap items-center justify-between gap-2">
+      <div class="flex items-center gap-2">
+        <span class="inline-flex items-center px-2 py-0.5 rounded-full text-[11px] font-semibold bg-teal-500/20 text-teal-200 border border-teal-400/30">
+          Info
+        </span>
+        <span class="text-slate-200">{{ s.pengumuman_atas }}</span>
+      </div>
+      <a href="#ppdb" class="text-teal-300 hover:text-teal-200 font-medium underline underline-offset-2 whitespace-nowrap">
+        Selengkapnya
+      </a>
+    </div>
+  </div>
+  {% endif %}
+
+  <!-- Sticky Navigation (100% Bersih untuk Publik) -->
+  <header class="sticky top-0 z-40 bg-white/95 backdrop-blur border-b border-slate-200/80">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between gap-4">
+      <a href="#beranda" class="flex items-center gap-3 group">
+        <div class="w-10 h-10 rounded-xl bg-navy-900 text-white flex items-center justify-center shadow-sm group-hover:bg-tealbrand-600 transition-colors">
+          <i data-lucide="graduation-cap" class="w-5 h-5"></i>
+        </div>
+        <div class="leading-tight">
+          <div class="font-bold text-navy-900 text-base tracking-tight">{{ s.nama_sekolah | default: site.title }}</div>
+          <div class="text-[11px] text-slate-500 font-medium">{{ s.subjudul | default: "Website Resmi Sekolah" }}</div>
+        </div>
+      </a>
+
+      <nav class="hidden md:flex items-center gap-6 text-sm font-medium text-slate-600">
+        <a href="#beranda" class="hover:text-navy-900 transition-colors">Beranda</a>
+        <a href="#berita" class="hover:text-navy-900 transition-colors">Berita & Kegiatan</a>
+        <a href="#profil" class="hover:text-navy-900 transition-colors">Profil</a>
+        <a href="#ppdb" class="hover:text-navy-900 transition-colors">PPDB</a>
+        <a href="#kontak" class="hover:text-navy-900 transition-colors">Kontak</a>
+      </nav>
+
+      <div class="flex items-center gap-2.5">
+        <a href="#ppdb" class="hidden sm:inline-flex items-center gap-2 px-4 py-2 rounded-lg bg-navy-900 hover:bg-navy-800 text-white text-xs sm:text-sm font-semibold shadow-sm transition-colors">
+          <i data-lucide="calendar-check" class="w-4 h-4 text-teal-300"></i>
+          <span>Info PPDB</span>
+        </a>
+        <button id="mobileMenuBtn" type="button" aria-label="Buka menu navigasi" class="md:hidden p-2 rounded-lg text-slate-600 hover:bg-slate-100 cursor-pointer">
+          <i data-lucide="menu" class="w-5 h-5"></i>
+        </button>
+      </div>
+    </div>
+
+    <div id="mobileMenu" class="hidden md:hidden border-t border-slate-200 bg-white px-4 py-3 space-y-1">
+      <a href="#beranda" class="mobile-nav-link block px-3 py-2 rounded-lg text-sm font-medium text-slate-700 hover:bg-slate-100">Beranda</a>
+      <a href="#berita" class="mobile-nav-link block px-3 py-2 rounded-lg text-sm font-medium text-slate-700 hover:bg-slate-100">Berita & Kegiatan</a>
+      <a href="#profil" class="mobile-nav-link block px-3 py-2 rounded-lg text-sm font-medium text-slate-700 hover:bg-slate-100">Profil</a>
+      <a href="#ppdb" class="mobile-nav-link block px-3 py-2 rounded-lg text-sm font-medium text-slate-700 hover:bg-slate-100">PPDB</a>
+      <a href="#kontak" class="mobile-nav-link block px-3 py-2 rounded-lg text-sm font-medium text-slate-700 hover:bg-slate-100">Kontak</a>
+    </div>
+  </header>
+
+  <main>
+    <!-- Hero Section -->
+    <section id="beranda" class="pt-6 pb-12 sm:pt-8 sm:pb-16 px-4 sm:px-6">
+      <div class="max-w-6xl mx-auto">
+        <div class="relative rounded-2xl overflow-hidden shadow-lg bg-navy-900 min-h-[380px] sm:min-h-[450px] flex items-end">
+          <img
+            src="{{ s.hero_gambar | default: '/assets/images/gedung-sekolah.jpg' | relative_url }}"
+            alt="Gedung {{ s.nama_sekolah | default: site.title }}"
+            class="absolute inset-0 w-full h-full object-cover"
+          />
+          <div class="absolute inset-0 bg-gradient-to-t from-navy-900/95 via-navy-900/55 to-navy-900/20"></div>
+          <div class="relative z-10 p-6 sm:p-10 md:p-12 max-w-3xl">
+            {% if s.hero_badge %}
+            <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-white/15 backdrop-blur-sm text-teal-200 text-xs font-semibold mb-4 border border-white/20">
+              <i data-lucide="award" class="w-3.5 h-3.5"></i>
+              <span>{{ s.hero_badge }}</span>
+            </div>
+            {% endif %}
+            <h1 class="text-2xl sm:text-4xl md:text-5xl font-extrabold text-white tracking-tight leading-tight">
+              {{ s.hero_judul | default: "Membangun Generasi Cerdas, Berkarakter, dan Siap Masa Depan" }}
+            </h1>
+            <p class="mt-4 text-sm sm:text-base text-slate-200 leading-relaxed max-w-2xl">
+              {{ s.hero_deskripsi | default: site.description }}
+            </p>
+            <div class="mt-6 flex flex-wrap gap-3">
+              <a href="#berita" class="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl bg-tealbrand-600 hover:bg-tealbrand-700 text-white text-sm font-semibold shadow-sm transition-colors">
+                <span>Berita Terbaru</span>
+                <i data-lucide="arrow-right" class="w-4 h-4"></i>
+              </a>
+              <a href="#profil" class="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl bg-white/15 hover:bg-white/25 backdrop-blur-sm text-white border border-white/25 text-sm font-semibold transition-colors">
+                <span>Profil Sekolah</span>
+              </a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Berita & Kegiatan Section -->
+    <section id="berita" class="py-12 sm:py-16 px-4 sm:px-6 bg-white border-y border-slate-200/70">
+      <div class="max-w-6xl mx-auto">
+        <div class="mb-8">
+          <div class="text-xs font-bold uppercase tracking-wider text-tealbrand-600 mb-1">Portal Informasi</div>
+          <h2 class="text-2xl sm:text-3xl font-extrabold text-navy-900 tracking-tight">Berita & Kegiatan Sekolah</h2>
+          <p class="mt-1.5 text-sm text-slate-600">Dokumentasi aktivitas, prestasi siswa, dan pengumuman resmi terbaru.</p>
+        </div>
+
+        <!-- Filter & Search -->
+        <div class="flex flex-col sm:flex-row items-stretch sm:items-center justify-between gap-3 mb-7">
+          <div id="categoryFilters" class="flex flex-wrap gap-2">
+            <button type="button" data-category="Semua" class="cat-btn px-3.5 py-1.5 rounded-full text-xs sm:text-sm font-semibold bg-navy-900 text-white transition-colors cursor-pointer">Semua</button>
+            <button type="button" data-category="Kegiatan" class="cat-btn px-3.5 py-1.5 rounded-full text-xs sm:text-sm font-semibold bg-slate-100 text-slate-700 hover:bg-slate-200 transition-colors cursor-pointer">Kegiatan</button>
+            <button type="button" data-category="Prestasi" class="cat-btn px-3.5 py-1.5 rounded-full text-xs sm:text-sm font-semibold bg-slate-100 text-slate-700 hover:bg-slate-200 transition-colors cursor-pointer">Prestasi</button>
+            <button type="button" data-category="Pengumuman" class="cat-btn px-3.5 py-1.5 rounded-full text-xs sm:text-sm font-semibold bg-slate-100 text-slate-700 hover:bg-slate-200 transition-colors cursor-pointer">Pengumuman</button>
+            <button type="button" data-category="PPDB" class="cat-btn px-3.5 py-1.5 rounded-full text-xs sm:text-sm font-semibold bg-slate-100 text-slate-700 hover:bg-slate-200 transition-colors cursor-pointer">PPDB</button>
+          </div>
+          <div class="relative sm:w-64">
+            <i data-lucide="search" class="w-4 h-4 text-slate-400 absolute left-3 top-1/2 -translate-y-1/2 pointer-events-none"></i>
+            <input id="newsSearchInput" type="text" placeholder="Cari berita..." class="w-full pl-9 pr-3.5 py-2 rounded-xl border border-slate-200 text-sm focus:outline-none focus:ring-2 focus:ring-teal-500/30 focus:border-teal-500" />
+          </div>
+        </div>
+
+        <div id="newsGrid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6"></div>
+
+        <div id="emptyNewsState" class="hidden text-center py-12 bg-slate-50 rounded-2xl border border-dashed border-slate-300">
+          <p class="text-sm font-semibold text-slate-700">Belum ada berita pada kategori atau kata kunci ini.</p>
+          <button id="resetFilterBtn" type="button" class="mt-3 px-4 py-1.5 rounded-lg bg-white border border-slate-300 text-xs font-semibold text-slate-700 hover:bg-slate-100 cursor-pointer">
+            Tampilkan Semua Berita
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- Profil & Program Unggulan -->
+    <section id="profil" class="py-12 sm:py-16 px-4 sm:px-6">
+      <div class="max-w-6xl mx-auto grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
+        <div class="lg:col-span-5 bg-white rounded-2xl p-6 sm:p-8 border border-slate-200/80 shadow-xs">
+          <div class="flex items-center gap-4 mb-5">
+            <div class="w-14 h-14 rounded-2xl bg-navy-900 text-teal-300 flex items-center justify-center shrink-0">
+              <i data-lucide="user-round" class="w-7 h-7"></i>
+            </div>
+            <div>
+              <div class="text-xs font-bold uppercase tracking-wider text-tealbrand-600">Sambutan</div>
+              <h3 class="text-lg font-bold text-navy-900">Kepala Sekolah</h3>
+              <div class="text-xs text-slate-500">{{ s.nama_sekolah | default: site.title }}</div>
+            </div>
+          </div>
+          <p class="text-sm text-slate-600 leading-relaxed">"{{ s.sambutan_kepsek }}"</p>
+          <div class="mt-6 pt-5 border-t border-slate-100 grid grid-cols-1 sm:grid-cols-2 gap-4 text-xs">
+            <div>
+              <div class="font-bold text-navy-900 mb-1">Visi Sekolah</div>
+              <p class="text-slate-600 leading-relaxed">{{ s.visi }}</p>
+            </div>
+            <div>
+              <div class="font-bold text-navy-900 mb-1">Fokus Pembelajaran</div>
+              <p class="text-slate-600 leading-relaxed">{{ s.fokus_pembelajaran }}</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="lg:col-span-7 space-y-4">
+          <div>
+            <div class="text-xs font-bold uppercase tracking-wider text-tealbrand-600 mb-1">Akademik & Fasilitas</div>
+            <h2 class="text-2xl sm:text-3xl font-extrabold text-navy-900 tracking-tight">Lingkungan Belajar Modern</h2>
+          </div>
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+            <div class="bg-white rounded-2xl p-5 border border-slate-200/80 shadow-xs">
+              <div class="w-10 h-10 rounded-xl bg-teal-50 text-tealbrand-600 flex items-center justify-center mb-3"><i data-lucide="cpu" class="w-5 h-5"></i></div>
+              <h3 class="font-bold text-navy-900 text-base">Pembelajaran Sains & Teknologi</h3>
+              <p class="mt-1.5 text-sm text-slate-600 leading-relaxed">Praktikum dan proyek kreatif untuk melatih daya nalar kritis serta kesiapan digital siswa.</p>
+            </div>
+            <div class="bg-white rounded-2xl p-5 border border-slate-200/80 shadow-xs">
+              <div class="w-10 h-10 rounded-xl bg-amber-50 text-amber-600 flex items-center justify-center mb-3"><i data-lucide="book-open" class="w-5 h-5"></i></div>
+              <h3 class="font-bold text-navy-900 text-base">Perpustakaan & Literasi</h3>
+              <p class="mt-1.5 text-sm text-slate-600 leading-relaxed">Ruang baca yang nyaman untuk menumbuhkan minat baca, riset, dan diskusi siswa.</p>
+            </div>
+            <div class="bg-white rounded-2xl p-5 border border-slate-200/80 shadow-xs">
+              <div class="w-10 h-10 rounded-xl bg-blue-50 text-blue-700 flex items-center justify-center mb-3"><i data-lucide="dribbble" class="w-5 h-5"></i></div>
+              <h3 class="font-bold text-navy-900 text-base">Olahraga & Lingkungan Asri</h3>
+              <p class="mt-1.5 text-sm text-slate-600 leading-relaxed">Area lapangan dan ruang terbuka hijau yang mendukung kebugaran dan kenyamanan belajar.</p>
+            </div>
+            <div class="bg-white rounded-2xl p-5 border border-slate-200/80 shadow-xs">
+              <div class="w-10 h-10 rounded-xl bg-emerald-50 text-emerald-700 flex items-center justify-center mb-3"><i data-lucide="compass" class="w-5 h-5"></i></div>
+              <h3 class="font-bold text-navy-900 text-base">Pembinaan Karakter & Ekskul</h3>
+              <p class="mt-1.5 text-sm text-slate-600 leading-relaxed">Beragam ekstrakurikuler untuk mengembangkan bakat keagamaan, seni, kepemimpinan, dan olahraga.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- PPDB Section -->
+    <section id="ppdb" class="py-12 sm:py-16 px-4 sm:px-6 bg-navy-900 text-white">
+      <div class="max-w-6xl mx-auto">
+        <div class="max-w-3xl">
+          <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-teal-500/20 text-teal-200 text-xs font-semibold mb-3 border border-teal-400/30">
+            <i data-lucide="sparkles" class="w-3.5 h-3.5"></i>
+            <span>Informasi Pendaftaran</span>
+          </div>
+          <h2 class="text-2xl sm:text-3xl font-extrabold tracking-tight">Penerimaan Peserta Didik Baru (PPDB)</h2>
+          <p class="mt-3 text-sm sm:text-base text-slate-300 leading-relaxed">{{ s.ppdb_deskripsi }}</p>
+        </div>
+        <div class="mt-6 grid grid-cols-1 sm:grid-cols-3 gap-4">
+          <div class="bg-white/10 rounded-xl p-5 border border-white/10">
+            <div class="text-xs font-semibold text-teal-300">Tahap 1</div>
+            <div class="font-bold mt-1">Pendaftaran Online</div>
+            <div class="text-xs text-slate-300 mt-1">Mengisi formulir pendaftaran dan menyiapkan berkas dasar</div>
+          </div>
+          <div class="bg-white/10 rounded-xl p-5 border border-white/10">
+            <div class="text-xs font-semibold text-teal-300">Tahap 2</div>
+            <div class="font-bold mt-1">Verifikasi Berkas</div>
+            <div class="text-xs text-slate-300 mt-1">Pengecekan kelengkapan dokumen oleh panitia tata usaha</div>
+          </div>
+          <div class="bg-white/10 rounded-xl p-5 border border-white/10">
+            <div class="text-xs font-semibold text-teal-300">Tahap 3</div>
+            <div class="font-bold mt-1">Pengumuman</div>
+            <div class="text-xs text-slate-300 mt-1">Hasil seleksi diumumkan resmi melalui portal berita sekolah</div>
+          </div>
+        </div>
+        {% if s.ppdb_form_url and s.ppdb_form_url != "" %}
+        <div class="mt-6">
+          <a href="{{ s.ppdb_form_url }}" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl bg-tealbrand-600 hover:bg-tealbrand-700 text-white text-sm font-semibold transition-colors">
+            <i data-lucide="external-link" class="w-4 h-4"></i>
+            <span>Buka Formulir Pendaftaran PPDB</span>
+          </a>
+        </div>
+        {% endif %}
+      </div>
+    </section>
+
+    <!-- Kontak Section -->
+    <section id="kontak" class="py-12 sm:py-16 px-4 sm:px-6 bg-slate-50">
+      <div class="max-w-6xl mx-auto">
+        <div class="bg-white rounded-2xl p-6 sm:p-8 border border-slate-200/80 shadow-xs grid grid-cols-1 md:grid-cols-3 gap-6">
+          <div>
+            <div class="text-xs font-bold uppercase tracking-wider text-tealbrand-600 mb-1">Hubungi Kami</div>
+            <h2 class="text-xl font-extrabold text-navy-900">Layanan Tata Usaha</h2>
+            <p class="mt-2 text-sm text-slate-600 leading-relaxed">Hubungi kantor tata usaha pada jam kerja untuk informasi administrasi dan layanan sekolah.</p>
+          </div>
+          <div class="space-y-3 text-sm">
+            <div class="flex items-start gap-3">
+              <i data-lucide="map-pin" class="w-4 h-4 text-tealbrand-600 mt-1 shrink-0"></i>
+              <div>
+                <div class="font-semibold text-navy-900">Alamat Sekolah</div>
+                <div class="text-slate-600">{{ s.alamat }}</div>
+              </div>
+            </div>
+            <div class="flex items-start gap-3">
+              <i data-lucide="clock" class="w-4 h-4 text-tealbrand-600 mt-1 shrink-0"></i>
+              <div>
+                <div class="font-semibold text-navy-900">Jam Layanan</div>
+                <div class="text-slate-600">{{ s.jam_layanan }}</div>
+              </div>
+            </div>
+          </div>
+          <div class="space-y-3 text-sm">
+            <div class="flex items-start gap-3">
+              <i data-lucide="mail" class="w-4 h-4 text-tealbrand-600 mt-1 shrink-0"></i>
+              <div>
+                <div class="font-semibold text-navy-900">Email Resmi</div>
+                <div class="text-slate-600">{{ s.email }}</div>
+              </div>
+            </div>
+            <div class="flex items-start gap-3">
+              <i data-lucide="phone" class="w-4 h-4 text-tealbrand-600 mt-1 shrink-0"></i>
+              <div>
+                <div class="font-semibold text-navy-900">Telepon / WhatsApp</div>
+                <div class="text-slate-600">{{ s.telepon }}</div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="bg-white border-t border-slate-200 py-6 px-4 sm:px-6 text-xs text-slate-500">
+    <div class="max-w-6xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-2">
+      <div>© {{ "now" | date: "%Y" }} {{ s.nama_sekolah | default: site.title }}. Seluruh hak cipta dilindungi.</div>
+      <div>Portal Informasi Resmi Sekolah</div>
+    </div>
+  </footer>
+
+  <script>
+    const articles = [
+      {% for post in site.posts %}
+      {
+        title: {{ post.title | jsonify }},
+        category: {{ post.category | default: "Kegiatan" | jsonify }},
+        date: {{ post.date | date: "%Y-%m-%d" | jsonify }},
+        image: {{ post.image | default: "/assets/images/gedung-sekolah.jpg" | relative_url | jsonify }},
+        url: {{ post.url | relative_url | jsonify }},
+        excerpt: {{ post.excerpt | strip_html | truncatewords: 28 | jsonify }}
+      }{% unless forloop.last %},{% endunless %}
+      {% endfor %}
+    ];
+
+    let activeCategory = 'Semua';
+    let searchQuery = '';
+
+    function formatDateIndo(isoDate) {
+      if (!isoDate) return '';
+      const months = ['Jan', 'Feb', 'Mar', 'Apr', 'Mei', 'Jun', 'Jul', 'Agu', 'Sep', 'Okt', 'Nov', 'Des'];
+      const parts = isoDate.split('-');
+      if (parts.length !== 3) return isoDate;
+      return `${parseInt(parts[2], 10)} ${months[parseInt(parts[1], 10) - 1] || parts[1]} ${parts[0]}`;
+    }
+
+    function badgeClass(cat) {
+      if (cat === 'Prestasi') return 'bg-amber-50 text-amber-800 border-amber-200';
+      if (cat === 'Pengumuman') return 'bg-rose-50 text-rose-800 border-rose-200';
+      if (cat === 'PPDB') return 'bg-blue-50 text-blue-800 border-blue-200';
+      return 'bg-teal-50 text-teal-800 border-teal-200';
+    }
+
+    function escapeHtml(str) {
+      return String(str || '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+    }
+
+    function renderNews() {
+      const grid = document.getElementById('newsGrid');
+      const empty = document.getElementById('emptyNewsState');
+      const q = searchQuery.trim().toLowerCase();
+      const filtered = articles.filter((a) => {
+        const matchCat = activeCategory === 'Semua' || a.category === activeCategory;
+        const matchQ = !q || a.title.toLowerCase().includes(q) || a.excerpt.toLowerCase().includes(q);
+        return matchCat && matchQ;
+      });
+      if (!filtered.length) {
+        grid.innerHTML = '';
+        empty.classList.remove('hidden');
+        return;
+      }
+      empty.classList.add('hidden');
+      grid.innerHTML = filtered.map((a) => `
+        <article class="bg-white rounded-2xl border border-slate-200/80 overflow-hidden shadow-xs hover:shadow-md transition-shadow flex flex-col">
+          <a href="${a.url}" class="block relative h-48 bg-slate-100 overflow-hidden">
+            <img src="${a.image}" alt="${escapeHtml(a.title)}" class="w-full h-full object-cover hover:scale-105 transition-transform duration-300" />
+            <span class="absolute top-3 left-3 px-2.5 py-1 rounded-full text-[11px] font-semibold border ${badgeClass(a.category)}">${escapeHtml(a.category)}</span>
+          </a>
+          <div class="p-5 flex-1 flex flex-col">
+            <div class="text-xs text-slate-500 flex items-center gap-1.5 mb-2">
+              <i data-lucide="calendar" class="w-3.5 h-3.5"></i>
+              <span>${escapeHtml(formatDateIndo(a.date))}</span>
+            </div>
+            <h3 class="font-bold text-navy-900 text-base leading-snug line-clamp-2">
+              <a href="${a.url}" class="hover:text-tealbrand-600 transition-colors">${escapeHtml(a.title)}</a>
+            </h3>
+            <p class="mt-2 text-sm text-slate-600 line-clamp-3 flex-1">${escapeHtml(a.excerpt)}</p>
+            <div class="mt-4 pt-3 border-t border-slate-100">
+              <a href="${a.url}" class="inline-flex items-center gap-1.5 text-xs font-bold text-tealbrand-600 hover:text-tealbrand-700">
+                <span>Baca Selengkapnya</span>
+                <i data-lucide="arrow-right" class="w-3.5 h-3.5"></i>
+              </a>
+            </div>
+          </div>
+        </article>
+      `).join('');
+      if (window.lucide) lucide.createIcons();
+    }
+
+    document.getElementById('mobileMenuBtn').addEventListener('click', () => {
+      document.getElementById('mobileMenu').classList.toggle('hidden');
+    });
+    document.querySelectorAll('.mobile-nav-link').forEach((el) => {
+      el.addEventListener('click', () => document.getElementById('mobileMenu').classList.add('hidden'));
+    });
+    document.getElementById('categoryFilters').addEventListener('click', (e) => {
+      const btn = e.target.closest('.cat-btn');
+      if (!btn) return;
+      activeCategory = btn.dataset.category;
+      document.querySelectorAll('.cat-btn').forEach((b) => {
+        b.className = b.dataset.category === activeCategory
+          ? 'cat-btn px-3.5 py-1.5 rounded-full text-xs sm:text-sm font-semibold bg-navy-900 text-white transition-colors cursor-pointer'
+          : 'cat-btn px-3.5 py-1.5 rounded-full text-xs sm:text-sm font-semibold bg-slate-100 text-slate-700 hover:bg-slate-200 transition-colors cursor-pointer';
+      });
+      renderNews();
+    });
+    document.getElementById('newsSearchInput').addEventListener('input', (e) => {
+      searchQuery = e.target.value;
+      renderNews();
+    });
+    document.getElementById('resetFilterBtn').addEventListener('click', () => {
+      activeCategory = 'Semua';
+      searchQuery = '';
+      document.getElementById('newsSearchInput').value = '';
+      document.querySelectorAll('.cat-btn').forEach((b) => {
+        b.className = b.dataset.category === 'Semua'
+          ? 'cat-btn px-3.5 py-1.5 rounded-full text-xs sm:text-sm font-semibold bg-navy-900 text-white transition-colors cursor-pointer'
+          : 'cat-btn px-3.5 py-1.5 rounded-full text-xs sm:text-sm font-semibold bg-slate-100 text-slate-700 hover:bg-slate-200 transition-colors cursor-pointer';
+      });
+      renderNews();
+    });
+
+    renderNews();
+    if (window.lucide) lucide.createIcons();
+  </script>
+</body>
+</html>

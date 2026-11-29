@@ -196,29 +196,29 @@ layout: null
 
         <div class="lg:col-span-7 space-y-4">
           <div>
-            <div class="text-xs font-bold uppercase tracking-wider text-tealbrand-600 mb-1">Akademik & Fasilitas</div>
-            <h2 class="text-2xl sm:text-3xl font-extrabold text-navy-900 tracking-tight">Lingkungan Belajar Modern</h2>
+            <div class="text-xs font-bold uppercase tracking-wider text-tealbrand-600 mb-1">{{ s.program_label | default: "Akademik & Fasilitas" }}</div>
+            <h2 class="text-2xl sm:text-3xl font-extrabold text-navy-900 tracking-tight">{{ s.program_judul | default: "Lingkungan Belajar Modern" }}</h2>
           </div>
           <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
             <div class="bg-white rounded-2xl p-5 border border-slate-200/80 shadow-xs">
               <div class="w-10 h-10 rounded-xl bg-teal-50 text-tealbrand-600 flex items-center justify-center mb-3"><i data-lucide="cpu" class="w-5 h-5"></i></div>
-              <h3 class="font-bold text-navy-900 text-base">Pembelajaran Sains & Teknologi</h3>
-              <p class="mt-1.5 text-sm text-slate-600 leading-relaxed">Praktikum dan proyek kreatif untuk melatih daya nalar kritis serta kesiapan digital siswa.</p>
+              <h3 class="font-bold text-navy-900 text-base">{{ s.kartu1_judul | default: "Pembelajaran Sains & Teknologi" }}</h3>
+              <p class="mt-1.5 text-sm text-slate-600 leading-relaxed">{{ s.kartu1_isi | default: "Praktikum dan proyek kreatif untuk melatih daya nalar kritis serta kesiapan digital siswa." }}</p>
             </div>
             <div class="bg-white rounded-2xl p-5 border border-slate-200/80 shadow-xs">
               <div class="w-10 h-10 rounded-xl bg-amber-50 text-amber-600 flex items-center justify-center mb-3"><i data-lucide="book-open" class="w-5 h-5"></i></div>
-              <h3 class="font-bold text-navy-900 text-base">Perpustakaan & Literasi</h3>
-              <p class="mt-1.5 text-sm text-slate-600 leading-relaxed">Ruang baca yang nyaman untuk menumbuhkan minat baca, riset, dan diskusi siswa.</p>
+              <h3 class="font-bold text-navy-900 text-base">{{ s.kartu2_judul | default: "Perpustakaan & Literasi" }}</h3>
+              <p class="mt-1.5 text-sm text-slate-600 leading-relaxed">{{ s.kartu2_isi | default: "Ruang baca yang nyaman untuk menumbuhkan minat baca, riset, dan diskusi siswa." }}</p>
             </div>
             <div class="bg-white rounded-2xl p-5 border border-slate-200/80 shadow-xs">
               <div class="w-10 h-10 rounded-xl bg-blue-50 text-blue-700 flex items-center justify-center mb-3"><i data-lucide="dribbble" class="w-5 h-5"></i></div>
-              <h3 class="font-bold text-navy-900 text-base">Olahraga & Lingkungan Asri</h3>
-              <p class="mt-1.5 text-sm text-slate-600 leading-relaxed">Area lapangan dan ruang terbuka hijau yang mendukung kebugaran dan kenyamanan belajar.</p>
+              <h3 class="font-bold text-navy-900 text-base">{{ s.kartu3_judul | default: "Olahraga & Lingkungan Asri" }}</h3>
+              <p class="mt-1.5 text-sm text-slate-600 leading-relaxed">{{ s.kartu3_isi | default: "Area lapangan dan ruang terbuka hijau yang mendukung kebugaran dan kenyamanan belajar." }}</p>
             </div>
             <div class="bg-white rounded-2xl p-5 border border-slate-200/80 shadow-xs">
               <div class="w-10 h-10 rounded-xl bg-emerald-50 text-emerald-700 flex items-center justify-center mb-3"><i data-lucide="compass" class="w-5 h-5"></i></div>
-              <h3 class="font-bold text-navy-900 text-base">Pembinaan Karakter & Ekskul</h3>
-              <p class="mt-1.5 text-sm text-slate-600 leading-relaxed">Beragam ekstrakurikuler untuk mengembangkan bakat keagamaan, seni, kepemimpinan, dan olahraga.</p>
+              <h3 class="font-bold text-navy-900 text-base">{{ s.kartu4_judul | default: "Pembinaan Karakter & Ekskul" }}</h3>
+              <p class="mt-1.5 text-sm text-slate-600 leading-relaxed">{{ s.kartu4_isi | default: "Beragam ekstrakurikuler untuk mengembangkan bakat keagamaan, seni, kepemimpinan, dan olahraga." }}</p>
             </div>
           </div>
         </div>

@@ -82,3 +82,33 @@ content:
       - name: telepon
         label: Nomor Telepon / WhatsApp TU
         type: string
+      - name: program_label
+        label: Label Kecil Bagian Program
+        type: string
+      - name: program_judul
+        label: Judul Bagian Program
+        type: string
+      - name: kartu1_judul
+        label: Kartu 1 - Judul
+        type: string
+      - name: kartu1_isi
+        label: Kartu 1 - Deskripsi
+        type: text
+      - name: kartu2_judul
+        label: Kartu 2 - Judul
+        type: string
+      - name: kartu2_isi
+        label: Kartu 2 - Deskripsi
+        type: text
+      - name: kartu3_judul
+        label: Kartu 3 - Judul
+        type: string
+      - name: kartu3_isi
+        label: Kartu 3 - Deskripsi
+        type: text
+      - name: kartu4_judul
+        label: Kartu 4 - Judul
+        type: string
+      - name: kartu4_isi
+        label: Kartu 4 - Deskripsi
+        type: text

@@ -3,6 +3,8 @@ title: Ketika Pahlawan Tanpa Tanda Jasa Diubah Menjadi Pembangun Insan Cendekia
 date: 2026-12-01
 category: Kegiatan
 image: /assets/images/file_0000000067b88211a38dcd8026987dd5.png
+author: Ocit Abdurrosyid Siddiq
+text_align: justify
 ---
 Ada pengalaman kecil yang terkadang meninggalkan kegelisahan cukup panjang dalam pikiran saya. Salah satunya ketika pertama kali mendengar bahwa lirik lagu Hymne Guru telah mengalami perubahan. Saya sempat mengernyitkan dahi, kemudian terdiam, mencoba mengingat kembali lirik yang selama bertahun-tahun akrab di telinga. Ada sesuatu yang terasa ganjil. Bukan karena saya alergi terhadap perubahan, melainkan karena kalimat yang diubah itu menurut saya mengandung makna yang begitu luhur. Saya pun mulai mempertanyakan alasan di balik keputusan tersebut.
 

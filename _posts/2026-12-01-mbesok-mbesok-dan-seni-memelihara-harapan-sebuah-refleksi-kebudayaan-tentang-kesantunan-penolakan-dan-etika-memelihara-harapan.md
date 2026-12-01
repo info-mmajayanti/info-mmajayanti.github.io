@@ -8,8 +8,6 @@ image: /assets/images/0_DThread_1796108962135_62376298646932.jpeg
 author: Ocit Abdurrosyid Siddiq
 text_align: justify
 ---
-Version:1.0 StartHTML:0000000156 EndHTML:0000202616 StartFragment:0000000469 EndFragment:0000202608 
-
 Ada sesuatu yang menarik dari kelakar Presiden Prabowo Subianto ketika menyampaikan pidato pada peringatan Hari Guru Nasional (HGN) 2026. Dalam kesempatan itu, Prabowo menyinggung kebiasaan orang Jawa menggunakan kata besok yang dalam pengucapannya bisa berubah menjadi mbesok, lalu berulang menjadi mbesok-mbesok. Sebuah kelakar sederhana yang mengundang tawa, tetapi sesungguhnya menyimpan ruang refleksi yang cukup panjang. Terlebih ketika konteks pembicaraannya adalah janji peningkatan kesejahteraan guru, sesuatu yang tentu saja bukan sekadar bahan candaan bagi mereka yang setiap bulan harus menghitung kecukupan penghasilan.
 
 Saya tersenyum mendengar kelakar tersebut. Bukan semata-mata karena lucu, melainkan karena saya menemukan sesuatu yang terasa akrab dalam kehidupan masyarakat kita. Sebagai orang yang tumbuh dalam lingkungan kebudayaan Sunda Banten, saya teringat beberapa ungkapan lokal yang memiliki hubungan makna dengan fenomena yang disinggung Prabowo. Ada istilah teu ngeunaheun, teu raoseun, dan satu istilah yang menurut saya cukup menarik untuk dibicarakan, yakni kérok. Ketiganya bukan sekadar kosakata, melainkan menyimpan pengalaman batin manusia ketika berhadapan dengan persoalan hubungan sosial.

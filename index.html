@@ -69,7 +69,27 @@ layout: null
       <nav class="hidden md:flex items-center gap-6 text-sm font-medium text-slate-600">
         <a href="#beranda" class="hover:text-navy-900 transition-colors">Beranda</a>
         <a href="#berita" class="hover:text-navy-900 transition-colors">Berita & Kegiatan</a>
-        <a href="#profil" class="hover:text-navy-900 transition-colors">Profil</a>
+        <div class="relative" id="profilDropdownWrap">
+          <button id="profilDropdownBtn" type="button" class="inline-flex items-center gap-1 hover:text-navy-900 transition-colors cursor-pointer py-2">
+            <span>Profil</span>
+            <i data-lucide="chevron-down" class="w-4 h-4 text-slate-400"></i>
+          </button>
+          <div id="profilDropdownMenu" class="hidden absolute left-0 top-full mt-1 w-64 bg-white rounded-xl shadow-lg border border-slate-200/90 py-1.5 z-50">
+            <a href="#profil" class="dropdown-item flex items-center gap-2.5 px-4 py-2.5 text-sm text-slate-700 hover:bg-slate-50 hover:text-navy-900">
+              <i data-lucide="info" class="w-4 h-4 text-slate-400"></i>
+              <span>Ringkasan Profil & Sambutan</span>
+            </a>
+            <div class="my-1 border-t border-slate-100"></div>
+            <a href="{{ '/profil-mts/' | relative_url }}" class="dropdown-item flex items-center gap-2.5 px-4 py-2.5 text-sm font-semibold text-navy-900 hover:bg-teal-50 hover:text-teal-800">
+              <i data-lucide="building-2" class="w-4 h-4 text-tealbrand-600"></i>
+              <span>MTs Masyariqul Anwar</span>
+            </a>
+            <a href="{{ '/profil-sma/' | relative_url }}" class="dropdown-item flex items-center gap-2.5 px-4 py-2.5 text-sm font-semibold text-navy-900 hover:bg-teal-50 hover:text-teal-800">
+              <i data-lucide="building-2" class="w-4 h-4 text-tealbrand-600"></i>
+              <span>SMA Masyariqul Anwar</span>
+            </a>
+          </div>
+        </div>
         <a href="#ppdb" class="hover:text-navy-900 transition-colors">PPDB</a>
         <a href="#kontak" class="hover:text-navy-900 transition-colors">Kontak</a>
       </nav>
@@ -88,7 +108,10 @@ layout: null
     <div id="mobileMenu" class="hidden md:hidden border-t border-slate-200 bg-white px-4 py-3 space-y-1">
       <a href="#beranda" class="mobile-nav-link block px-3 py-2 rounded-lg text-sm font-medium text-slate-700 hover:bg-slate-100">Beranda</a>
       <a href="#berita" class="mobile-nav-link block px-3 py-2 rounded-lg text-sm font-medium text-slate-700 hover:bg-slate-100">Berita & Kegiatan</a>
-      <a href="#profil" class="mobile-nav-link block px-3 py-2 rounded-lg text-sm font-medium text-slate-700 hover:bg-slate-100">Profil</a>
+      <div class="px-3 pt-2 pb-1 text-[11px] font-bold uppercase tracking-wider text-slate-400">Profil Sekolah</div>
+      <a href="#profil" class="mobile-nav-link block pl-6 pr-3 py-2 rounded-lg text-sm font-medium text-slate-700 hover:bg-slate-100">Ringkasan Profil & Sambutan</a>
+      <a href="{{ '/profil-mts/' | relative_url }}" class="mobile-nav-link block pl-6 pr-3 py-2 rounded-lg text-sm font-semibold text-tealbrand-700 hover:bg-teal-50">MTs Masyariqul Anwar</a>
+      <a href="{{ '/profil-sma/' | relative_url }}" class="mobile-nav-link block pl-6 pr-3 py-2 rounded-lg text-sm font-semibold text-tealbrand-700 hover:bg-teal-50">SMA Masyariqul Anwar</a>
       <a href="#ppdb" class="mobile-nav-link block px-3 py-2 rounded-lg text-sm font-medium text-slate-700 hover:bg-slate-100">PPDB</a>
       <a href="#kontak" class="mobile-nav-link block px-3 py-2 rounded-lg text-sm font-medium text-slate-700 hover:bg-slate-100">Kontak</a>
     </div>
@@ -220,6 +243,19 @@ layout: null
               <h3 class="font-bold text-navy-900 text-base">{{ s.kartu4_judul | default: "Pembinaan Karakter & Ekskul" }}</h3>
               <p class="mt-1.5 text-sm text-slate-600 leading-relaxed">{{ s.kartu4_isi | default: "Beragam ekstrakurikuler untuk mengembangkan bakat keagamaan, seni, kepemimpinan, dan olahraga." }}</p>
             </div>
+          </div>
+          <!-- Pintasan Profil Unit MTs & SMA -->
+          <div class="pt-2 flex flex-wrap gap-3">
+            <a href="{{ '/profil-mts/' | relative_url }}" class="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-white hover:bg-teal-50 text-navy-900 border border-slate-200 hover:border-teal-300 text-xs sm:text-sm font-semibold shadow-xs transition-colors">
+              <i data-lucide="building-2" class="w-4 h-4 text-tealbrand-600"></i>
+              <span>Profil MTs Masyariqul Anwar</span>
+              <i data-lucide="chevron-right" class="w-4 h-4 text-slate-400"></i>
+            </a>
+            <a href="{{ '/profil-sma/' | relative_url }}" class="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-navy-900 hover:bg-navy-800 text-white text-xs sm:text-sm font-semibold shadow-xs transition-colors">
+              <i data-lucide="building-2" class="w-4 h-4 text-teal-300"></i>
+              <span>Profil SMA Masyariqul Anwar</span>
+              <i data-lucide="chevron-right" class="w-4 h-4 text-teal-300"></i>
+            </a>
           </div>
         </div>
       </div>
@@ -427,6 +463,22 @@ layout: null
       });
       renderNews();
     });
+
+    const profilBtn = document.getElementById('profilDropdownBtn');
+    const profilMenu = document.getElementById('profilDropdownMenu');
+    const profilWrap = document.getElementById('profilDropdownWrap');
+    if (profilBtn && profilMenu && profilWrap) {
+      profilBtn.addEventListener('click', (e) => {
+        e.stopPropagation();
+        profilMenu.classList.toggle('hidden');
+      });
+      document.addEventListener('click', (e) => {
+        if (!profilWrap.contains(e.target)) profilMenu.classList.add('hidden');
+      });
+      profilMenu.querySelectorAll('.dropdown-item').forEach((item) => {
+        item.addEventListener('click', () => profilMenu.classList.add('hidden'));
+      });
+    }
 
     renderNews();
     if (window.lucide) lucide.createIcons();

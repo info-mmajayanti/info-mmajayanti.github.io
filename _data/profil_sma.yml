@@ -1,26 +1,59 @@
-nama_unit: "SMA Masyariqul Anwar"
-subjudul_unit: "Sekolah Menengah Atas • Mitra Program Sekolah Gratis Provinsi Banten"
-ringkasan: "SMA Masyariqul Anwar berkomitmen menyediakan pendidikan menengah atas yang bermutu, terjangkau, dan menyiapkan lulusan yang siap melanjutkan ke perguruan tinggi maupun dunia kerja."
-bagan_organisasi_gambar: ""
-struktur_organisasi: |
-  - **Kepala Sekolah:** (Isi nama Kepala SMA melalui Pages CMS)
-  - **Wakil Kepala Bidang Kurikulum:** (Isi nama Wakasek Kurikulum)
-  - **Wakil Kepala Bidang Kesiswaan:** (Isi nama Wakasek Kesiswaan)
-  - **Wakil Kepala Bidang Humas & Kemitraan:** (Isi nama Wakasek Humas)
-  - **Kepala Tata Usaha:** (Isi nama Kepala TU)
-profil_pengajar: |
-  SMA Masyariqul Anwar didukung oleh tenaga pendidik profesional di bidang sains, sosial, bahasa, teknologi informasi, dan pendidikan karakter yang aktif membimbing persiapan studi lanjut siswa.
+nama_unit: SMA Masyariqul Anwar
+subjudul_unit: Sekolah Menengah Atas • Mitra Program Sekolah Gratis Provinsi Banten
+ringkasan: >-
+  SMA Masyariqul Anwar berkomitmen menyediakan pendidikan menengah atas yang
+  bermutu, terjangkau, dan menyiapkan lulusan yang siap melanjutkan ke perguruan
+  tinggi maupun dunia kerja.
+bagan_organisasi_gambar: /assets/images/bagan struktur SMA 2026:2027.png
+struktur_organisasi: >-
+  - **Kepala Sekolah:** Ustadz N. Abdurrosyid Siddiq
+
+  - **Kepala Bidang Kurikulum:** Ustadzah Rika
+
+  - **Kepala Bidang Kesiswaan:** Ustadz M. Rowiyan &amp; Ustadzah Tati
+  Kurniawati
+
+  - **Kepala Bidang Bimbingan dan Konseling:** Ustadzah Yuni Astutik
+
+  - **Kepala Tata Usaha:** Ustadz Jaya
+
+  - **Kepala Bidang Sarana dan Prasarana:** Ustadz Sadam Husein
+
+  - **Pembina OSIS:** Ustadz Mustofa Kamal
+
+  - **Pembina Ekstrakulikuler:** Ustadz Hangga Rafli
+profil_pengajar: >
+  SMA Masyariqul Anwar didukung oleh tenaga pendidik profesional di bidang
+  sains, sosial, bahasa, teknologi informasi, dan pendidikan karakter yang aktif
+  membimbing persiapan studi lanjut siswa.
+
 
   - Guru Mata Pelajaran Peminatan & Umum
+
   - Guru Bimbingan Konseling & Persiapan Perguruan Tinggi
+
   - Pembina Ekstrakurikuler, Karya Ilmiah, dan Kepemimpinan
-profil_siswa: |
-  Siswa SMA Masyariqul Anwar dibina untuk berkembang secara akademik, organisatoris, dan sosial melalui beragam kegiatan intra maupun ekstrakurikuler.
+profil_siswa: >
+  Siswa SMA Masyariqul Anwar dibina untuk berkembang secara akademik,
+  organisatoris, dan sosial melalui beragam kegiatan intra maupun
+  ekstrakurikuler.
 
-  - **Pengembangan Akademik:** Pembinaan olimpiade, literasi digital, dan bimbingan masuk perguruan tinggi.
+
+  - **Pengembangan Akademik:** Pembinaan olimpiade, literasi digital, dan
+  bimbingan masuk perguruan tinggi.
+
   - **Organisasi & Ekskul:** OSIS, Pramuka, Paskibra, Rohis, olahraga, dan seni.
-program_kemitraan: |
-  SMA Masyariqul Anwar menjalin berbagai program kemitraan strategis untuk memperluas akses pendidikan dan masa depan lulusan:
+program_kemitraan: >
+  SMA Masyariqul Anwar menjalin berbagai program kemitraan strategis untuk
+  memperluas akses pendidikan dan masa depan lulusan:
 
-  - **Mitra Pemerintah Provinsi Banten — Program Sekolah Gratis:** SMA Masyariqul Anwar merupakan sekolah penyelenggara **Program Sekolah Gratis** yang bekerja sama dengan **Pemerintah Provinsi Banten** untuk mendukung pemerataan akses pendidikan menengah atas bagi masyarakat.
-  - **Kerjasama Sekolah Tinggi & Universitas:** Kemitraan dengan berbagai Sekolah Tinggi dan Universitas dalam bentuk sosialisasi kampus, pendampingan studi lanjut, seminar pendidikan, serta peluang jalur masuk/beasiswa bagi lulusan SMA Masyariqul Anwar.
+
+  - **Mitra Pemerintah Provinsi Banten — Program Sekolah Gratis:** SMA
+  Masyariqul Anwar merupakan sekolah penyelenggara **Program Sekolah Gratis**
+  yang bekerja sama dengan **Pemerintah Provinsi Banten** untuk mendukung
+  pemerataan akses pendidikan menengah atas bagi masyarakat.
+
+  - **Kerjasama Sekolah Tinggi & Universitas:** Kemitraan dengan berbagai
+  Sekolah Tinggi dan Universitas dalam bentuk sosialisasi kampus, pendampingan
+  studi lanjut, seminar pendidikan, serta peluang jalur masuk/beasiswa bagi
+  lulusan SMA Masyariqul Anwar.

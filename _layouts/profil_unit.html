@@ -79,7 +79,6 @@
       <p class="mt-4 text-slate-200 text-sm sm:text-base leading-relaxed max-w-3xl">{{ u.ringkasan }}</p>
       {% endif %}
 
-      <!-- Quick Jump Pills -->
       <div class="mt-6 flex flex-wrap gap-2">
         <a href="#struktur" class="px-3.5 py-1.5 rounded-full bg-white/10 hover:bg-white/20 text-white text-xs font-semibold border border-white/15 transition-colors">Struktur Organisasi</a>
         <a href="#pengajar" class="px-3.5 py-1.5 rounded-full bg-white/10 hover:bg-white/20 text-white text-xs font-semibold border border-white/15 transition-colors">Profil Pengajar</a>
@@ -113,7 +112,7 @@
       </div>
     </section>
 
-    <!-- 2. Profil Pengajar -->
+    <!-- 2. Profil Pengajar (Narasi + Kartu Foto & CV) -->
     <section id="pengajar" class="bg-white rounded-2xl p-6 sm:p-8 border border-slate-200/80 shadow-xs scroll-mt-20">
       <div class="flex items-center gap-3 mb-4">
         <div class="w-10 h-10 rounded-xl bg-teal-50 text-tealbrand-600 flex items-center justify-center shrink-0">
@@ -127,6 +126,49 @@
       <div class="rich-box text-sm sm:text-base">
         {{ u.profil_pengajar | markdownify }}
       </div>
+
+      {% if u.daftar_pengajar and u.daftar_pengajar.size > 0 %}
+      <div class="mt-6 pt-6 border-t border-slate-100">
+        <div class="text-xs font-bold uppercase tracking-wider text-slate-500 mb-4">Daftar Tenaga Pendidik ({{ u.daftar_pengajar.size }})</div>
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+          {% for g in u.daftar_pengajar %}
+          <div class="rounded-2xl p-4 bg-slate-50/80 border border-slate-200/80 flex items-start gap-4 hover:border-teal-300 transition-colors">
+            {% if g.foto and g.foto != "" %}
+            <img src="{{ g.foto | relative_url }}" alt="{{ g.nama | escape }}" class="w-20 h-20 rounded-xl object-cover object-top border border-slate-200 shrink-0 bg-white" />
+            {% else %}
+            <div class="w-20 h-20 rounded-xl bg-navy-900/10 text-navy-900 flex items-center justify-center shrink-0">
+              <i data-lucide="user-round" class="w-8 h-8"></i>
+            </div>
+            {% endif %}
+            <div class="min-w-0 flex-1">
+              <h3 class="font-bold text-navy-900 text-sm sm:text-base leading-snug">{{ g.nama }}</h3>
+              {% if g.jabatan %}
+              <div class="mt-1 inline-block px-2 py-0.5 rounded-md bg-teal-50 text-teal-800 border border-teal-200/80 text-[11px] font-semibold">{{ g.jabatan }}</div>
+              {% endif %}
+              {% if g.pendidikan %}
+              <div class="mt-1.5 text-xs text-slate-500 flex items-center gap-1">
+                <i data-lucide="graduation-cap" class="w-3.5 h-3.5 shrink-0"></i>
+                <span class="truncate">{{ g.pendidikan }}</span>
+              </div>
+              {% endif %}
+              {% if g.cv or g.link_cv %}
+              <div class="mt-3">
+                <button
+                  type="button"
+                  data-idx="{{ forloop.index0 }}"
+                  class="open-cv-btn inline-flex items-center gap-1.5 text-xs font-bold text-tealbrand-600 hover:text-tealbrand-700 cursor-pointer"
+                >
+                  <i data-lucide="file-text" class="w-3.5 h-3.5"></i>
+                  <span>Lihat CV & Profil</span>
+                </button>
+              </div>
+              {% endif %}
+            </div>
+          </div>
+          {% endfor %}
+        </div>
+      </div>
+      {% endif %}
     </section>
 
     <!-- 3. Profil Siswa -->
@@ -161,7 +203,7 @@
       </div>
     </section>
 
-    <!-- Mobile Switcher -->
+    <!-- Switcher Unit -->
     {% if page.unit_lain_url %}
     <div class="flex justify-center pt-2">
       <a href="{{ page.unit_lain_url | relative_url }}" class="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl bg-navy-900 hover:bg-navy-800 text-white text-sm font-semibold shadow-sm transition-colors">
@@ -176,7 +218,94 @@
     © {{ "now" | date: "%Y" }} {{ s.nama_sekolah | default: site.title }}
   </footer>
 
+  <!-- Modal CV Pengajar -->
+  <div id="cvModal" class="hidden fixed inset-0 z-50 bg-slate-900/60 backdrop-blur-xs flex items-center justify-center p-4">
+    <div class="bg-white rounded-2xl max-w-lg w-full max-h-[90vh] overflow-y-auto shadow-2xl p-6 sm:p-7">
+      <div class="flex items-start justify-between gap-3 mb-4">
+        <div class="flex items-center gap-4">
+          <img id="cvFoto" src="" alt="" class="hidden w-16 h-16 rounded-xl object-cover object-top border border-slate-200 shrink-0" />
+          <div id="cvIconFallback" class="w-16 h-16 rounded-xl bg-navy-900 text-teal-300 flex items-center justify-center shrink-0">
+            <i data-lucide="user-round" class="w-7 h-7"></i>
+          </div>
+          <div>
+            <h3 id="cvNama" class="text-lg font-extrabold text-navy-900 leading-snug"></h3>
+            <div id="cvJabatan" class="text-xs font-semibold text-tealbrand-600 mt-0.5"></div>
+            <div id="cvPendidikan" class="text-xs text-slate-500 mt-0.5"></div>
+          </div>
+        </div>
+        <button id="closeCvModalBtn" type="button" aria-label="Tutup CV" class="p-1.5 rounded-lg text-slate-400 hover:bg-slate-100 hover:text-slate-700 cursor-pointer">
+          <i data-lucide="x" class="w-5 h-5"></i>
+        </button>
+      </div>
+
+      <div class="pt-4 border-t border-slate-100">
+        <div class="text-[11px] font-bold uppercase tracking-wider text-slate-400 mb-2">Ringkasan CV & Pengalaman</div>
+        <div id="cvIsi" class="text-sm text-slate-600 leading-relaxed whitespace-pre-line text-justify"></div>
+      </div>
+
+      <div id="cvLinkWrap" class="hidden mt-5 pt-4 border-t border-slate-100">
+        <a id="cvLinkBtn" href="#" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-2 px-4 py-2 rounded-xl bg-navy-900 hover:bg-navy-800 text-white text-xs font-semibold transition-colors">
+          <i data-lucide="external-link" class="w-3.5 h-3.5 text-teal-300"></i>
+          <span>Buka / Unduh Dokumen CV (PDF)</span>
+        </a>
+      </div>
+    </div>
+  </div>
+
   <script>
+    const teachers = [
+      {% for g in u.daftar_pengajar %}
+      {
+        nama: {{ g.nama | jsonify }},
+        jabatan: {{ g.jabatan | default: "" | jsonify }},
+        foto: {{ g.foto | default: "" | relative_url | jsonify }},
+        hasFoto: {% if g.foto and g.foto != "" %}true{% else %}false{% endif %},
+        pendidikan: {{ g.pendidikan | default: "" | jsonify }},
+        cv: {{ g.cv | default: "" | jsonify }},
+        link_cv: {{ g.link_cv | default: "" | jsonify }}
+      }{% unless forloop.last %},{% endunless %}
+      {% endfor %}
+    ];
+
+    const cvModal = document.getElementById('cvModal');
+    const closeBtn = document.getElementById('closeCvModalBtn');
+
+    document.querySelectorAll('.open-cv-btn').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        const g = teachers[parseInt(btn.dataset.idx, 10)];
+        if (!g) return;
+        document.getElementById('cvNama').textContent = g.nama || '';
+        document.getElementById('cvJabatan').textContent = g.jabatan || '';
+        document.getElementById('cvPendidikan').textContent = g.pendidikan || '';
+        document.getElementById('cvIsi').textContent = g.cv || 'Belum ada ringkasan CV.';
+
+        const fotoEl = document.getElementById('cvFoto');
+        const iconEl = document.getElementById('cvIconFallback');
+        if (g.hasFoto && g.foto) {
+          fotoEl.src = g.foto;
+          fotoEl.alt = g.nama || '';
+          fotoEl.classList.remove('hidden');
+          iconEl.classList.add('hidden');
+        } else {
+          fotoEl.classList.add('hidden');
+          iconEl.classList.remove('hidden');
+        }
+
+        const linkWrap = document.getElementById('cvLinkWrap');
+        const linkBtn = document.getElementById('cvLinkBtn');
+        if (g.link_cv && g.link_cv.trim() !== '') {
+          linkBtn.href = g.link_cv.trim();
+          linkWrap.classList.remove('hidden');
+        } else {
+          linkWrap.classList.add('hidden');
+        }
+
+        cvModal.classList.remove('hidden');
+      });
+    });
+
+    if (closeBtn) closeBtn.addEventListener('click', () => cvModal.classList.add('hidden'));
+    if (cvModal) cvModal.addEventListener('click', (e) => { if (e.target === cvModal) cvModal.classList.add('hidden'); });
     if (window.lucide) lucide.createIcons();
   </script>
 </body>

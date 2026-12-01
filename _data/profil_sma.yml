@@ -33,6 +33,11 @@ profil_pengajar: >
   - Guru Bimbingan Konseling & Persiapan Perguruan Tinggi
 
   - Pembina Ekstrakurikuler, Karya Ilmiah, dan Kepemimpinan
+daftar_pengajar:
+  - nama: Maulida Fitria Averoes
+    jabatan: Wakil Kepala Sekolah | Guru Mata Pelajaran B. Inggris
+    foto: /assets/images/IMG_4725.JPG
+    pendidikan: S1 - Ilmu Komunikasi
 profil_siswa: >
   Siswa SMA Masyariqul Anwar dibina untuk berkembang secara akademik,
   organisatoris, dan sosial melalui beragam kegiatan intra maupun

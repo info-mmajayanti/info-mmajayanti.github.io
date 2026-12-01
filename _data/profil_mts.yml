@@ -1,26 +1,56 @@
-nama_unit: "MTs Masyariqul Anwar"
-subjudul_unit: "Madrasah Tsanawiyah • Pendidikan Menengah Pertama Berbasis Karakter & Keislaman"
-ringkasan: "MTs Masyariqul Anwar menyelenggarakan pendidikan menengah pertama yang memadukan kurikulum nasional, penguatan nilai keislaman, literasi, serta pembinaan karakter siswa."
-bagan_organisasi_gambar: ""
-struktur_organisasi: |
-  - **Kepala Madrasah:** (Isi nama Kepala MTs melalui Pages CMS)
-  - **Wakil Kepala Bidang Kurikulum:** (Isi nama Wakamad Kurikulum)
-  - **Wakil Kepala Bidang Kesiswaan:** (Isi nama Wakamad Kesiswaan)
-  - **Kepala Tata Usaha:** (Isi nama Kepala TU)
-  - **Koordinator Bimbingan & Konseling:** (Isi nama Koordinator BK)
-profil_pengajar: |
-  Tenaga pendidik MTs Masyariqul Anwar terdiri atas guru-guru berkualifikasi sarjana pendidikan dan keagamaan yang berpengalaman membimbing siswa di bidang akademik maupun pembinaan akhlak.
+nama_unit: MTs Masyariqul Anwar
+subjudul_unit: >-
+  Madrasah Tsanawiyah • Pendidikan Menengah Pertama Berbasis Karakter &
+  Keislaman
+ringkasan: >-
+  MTs Masyariqul Anwar Menyelenggarakan Pendidikan Menengah Pertama yang
+  Memadukan Kurikulum Nasional, Penguatan Nilai keislaman, Literasi, serta
+  Pembinaan Karakter Siswa.
+bagan_organisasi_gambar: /assets/images/bagan struktur MTs 2026:2027.png
+struktur_organisasi: >-
+  - **Kepala Madrasah:** Ustadzah Uum Muhimmatuddiniyah
 
-  - Guru Mata Pelajaran Umum (Matematika, IPA, IPS, Bahasa Indonesia, Bahasa Inggris)
+  - **Wakil Kepala Bidang Kurikulum:** Ustadzah Rika
+
+  - **Wakil Kepala Bidang Kesiswaan:** Ustadz Rowiyan &amp; Ustadzah Tati
+  Kurniawati
+
+  - **Kepala Tata Usaha:** Jaya
+
+  - **Koordinator Bimbingan &amp; Konseling:** Yuni Astutik
+
+  - **Pembina OSIS:** Ustadz Mustofa Kamal
+
+  - **Pembina Ekstrakulikuler:** Hangga Rafli
+profil_pengajar: >
+  Tenaga pendidik MTs Masyariqul Anwar terdiri atas guru-guru berkualifikasi
+  sarjana pendidikan dan keagamaan yang berpengalaman membimbing siswa di bidang
+  akademik maupun pembinaan akhlak.
+
+
+  - Guru Mata Pelajaran Umum (Matematika, IPA, IPS, Bahasa Indonesia, Bahasa
+  Inggris)
+
   - Guru Pendidikan Agama Islam & Muatan Keislaman
+
   - Pembina Ekstrakurikuler & Literasi
-profil_siswa: |
-  Siswa MTs Masyariqul Anwar berasal dari lingkungan sekitar Gintung, Kecamatan Jayanti, dan wilayah sekitarnya dengan pembinaan rutin di bidang akademik, keagamaan, pramuka, olahraga, dan seni.
+profil_siswa: >
+  Siswa MTs Masyariqul Anwar berasal dari lingkungan sekitar Gintung, Kecamatan
+  Jayanti, dan wilayah sekitarnya dengan pembinaan rutin di bidang akademik,
+  keagamaan, pramuka, olahraga, dan seni.
+
 
   - **Program Pembiasaan:** Tadarus pagi, shalat berjamaah, dan literasi kelas.
-  - **Kegiatan Kesiswaan:** OSIS, Pramuka, Rohis, dan tim olahraga/seni madrasah.
-program_kemitraan: |
-  MTs Masyariqul Anwar menjalin kolaborasi aktif dengan berbagai pihak untuk mendukung mutu pembelajaran dan akses pendidikan bagi masyarakat:
 
-  - **Sinergi Lembaga Pendidikan:** Kemitraan berkelanjutan dengan unit SMA Masyariqul Anwar serta lembaga pendidikan sekitar.
-  - **Kemitraan Orang Tua & Masyarakat:** Kolaborasi komite madrasah, tokoh masyarakat, dan instansi kesehatan/pendidikan setempat.
+  - **Kegiatan Kesiswaan:** OSIS, Pramuka, Rohis, dan tim olahraga/seni
+  madrasah.
+program_kemitraan: >
+  MTs Masyariqul Anwar menjalin kolaborasi aktif dengan berbagai pihak untuk
+  mendukung mutu pembelajaran dan akses pendidikan bagi masyarakat:
+
+
+  - **Sinergi Lembaga Pendidikan:** Kemitraan berkelanjutan dengan unit SMA
+  Masyariqul Anwar serta lembaga pendidikan sekitar.
+
+  - **Kemitraan Orang Tua & Masyarakat:** Kolaborasi komite madrasah, tokoh
+  masyarakat, dan instansi kesehatan/pendidikan setempat.

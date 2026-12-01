@@ -25,6 +25,16 @@ content:
       - name: image
         label: Foto Sampul
         type: image
+      - name: author
+        label: Nama Penulis
+        type: string
+        default: "Tim Humas Sekolah"
+      - name: text_align
+        label: Perataan Teks (justify / left / center)
+        type: select
+        default: justify
+        options:
+          values: [justify, left, center]
       - name: body
         label: Isi Berita
         type: rich-text

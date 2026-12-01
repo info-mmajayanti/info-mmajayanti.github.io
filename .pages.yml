@@ -122,3 +122,111 @@ content:
       - name: kartu4_isi
         label: Kartu 4 - Deskripsi
         type: text
+
+  - name: profil_mts
+    label: Profil MTs Masyariqul Anwar
+    type: file
+    path: _data/profil_mts.yml
+    fields:
+      - name: nama_unit
+        label: Nama Satuan Pendidikan
+        type: string
+      - name: subjudul_unit
+        label: Subjudul / Tagline Unit
+        type: string
+      - name: ringkasan
+        label: Ringkasan Singkat MTs
+        type: text
+      - name: bagan_organisasi_gambar
+        label: Gambar Bagan Struktur Organisasi (opsional)
+        type: image
+      - name: struktur_organisasi
+        label: Struktur Organisasi
+        type: rich-text
+      - name: profil_pengajar
+        label: Profil Pengajar
+        type: rich-text
+      - name: daftar_pengajar
+        label: Daftar Pengajar (Foto & CV)
+        type: object
+        list: true
+        fields:
+          - name: nama
+            label: Nama Lengkap & Gelar
+            type: string
+            required: true
+          - name: jabatan
+            label: Jabatan / Mata Pelajaran
+            type: string
+          - name: foto
+            label: Foto Pengajar
+            type: image
+          - name: pendidikan
+            label: Pendidikan Terakhir
+            type: string
+          - name: cv
+            label: Ringkasan CV & Pengalaman
+            type: text
+          - name: link_cv
+            label: Tautan CV PDF (Google Drive, opsional)
+            type: string
+      - name: profil_siswa
+        label: Profil Siswa
+        type: rich-text
+      - name: program_kemitraan
+        label: Informasi Program Kemitraan
+        type: rich-text
+
+  - name: profil_sma
+    label: Profil SMA Masyariqul Anwar
+    type: file
+    path: _data/profil_sma.yml
+    fields:
+      - name: nama_unit
+        label: Nama Satuan Pendidikan
+        type: string
+      - name: subjudul_unit
+        label: Subjudul / Tagline Unit
+        type: string
+      - name: ringkasan
+        label: Ringkasan Singkat SMA
+        type: text
+      - name: bagan_organisasi_gambar
+        label: Gambar Bagan Struktur Organisasi (opsional)
+        type: image
+      - name: struktur_organisasi
+        label: Struktur Organisasi
+        type: rich-text
+      - name: profil_pengajar
+        label: Profil Pengajar
+        type: rich-text
+      - name: daftar_pengajar
+        label: Daftar Pengajar (Foto & CV)
+        type: object
+        list: true
+        fields:
+          - name: nama
+            label: Nama Lengkap & Gelar
+            type: string
+            required: true
+          - name: jabatan
+            label: Jabatan / Mata Pelajaran
+            type: string
+          - name: foto
+            label: Foto Pengajar
+            type: image
+          - name: pendidikan
+            label: Pendidikan Terakhir
+            type: string
+          - name: cv
+            label: Ringkasan CV & Pengalaman
+            type: text
+          - name: link_cv
+            label: Tautan CV PDF (Google Drive, opsional)
+            type: string
+      - name: profil_siswa
+        label: Profil Siswa
+        type: rich-text
+      - name: program_kemitraan
+        label: Informasi Program Kemitraan
+        type: rich-text

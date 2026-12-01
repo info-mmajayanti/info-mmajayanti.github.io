@@ -20,8 +20,23 @@ layout: null
         extend: {
           fontFamily: { sans: ['Inter', 'system-ui', 'sans-serif'] },
           colors: {
-            navy: { 900: '#0B1F3A', 800: '#102A4C', 700: '#1A3A63' },
-            tealbrand: { 600: '#0D9488', 700: '#0F766E' }
+            kemenag: {
+              950: '#062C17',
+              900: '#0B4625',
+              800: '#0F5A30',
+              700: '#15803D',
+              600: '#16A34A'
+            },
+            cream: {
+              50: '#FAF8F2',
+              100: '#F3EFE4',
+              200: '#E7E2D5'
+            },
+            gold: {
+              400: '#E0B84C',
+              500: '#C59B27',
+              600: '#A67F1B'
+            }
           }
         }
       }
@@ -33,29 +48,29 @@ layout: null
     .line-clamp-3 { display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden; }
   </style>
 </head>
-<body class="bg-slate-50 text-slate-800 antialiased selection:bg-teal-100 selection:text-teal-900">
+<body class="bg-cream-50 text-slate-800 antialiased selection:bg-kemenag-900/15 selection:text-kemenag-900">
 
   {% assign s = site.data.sekolah %}
 
   <!-- Top Announcement Bar -->
   {% if s.pengumuman_atas and s.pengumuman_atas != "" %}
-  <div class="bg-navy-900 text-slate-100 text-xs sm:text-sm py-2 px-4">
+  <div class="bg-kemenag-900 text-cream-50 text-xs sm:text-sm py-2 px-4 border-b border-gold-500/25">
     <div class="max-w-6xl mx-auto flex flex-wrap items-center justify-between gap-2">
       <div class="flex items-center gap-2">
-        <span class="inline-flex items-center px-2 py-0.5 rounded-full text-[11px] font-semibold bg-teal-500/20 text-teal-200 border border-teal-400/30">
+        <span class="inline-flex items-center px-2 py-0.5 rounded-full text-[11px] font-semibold bg-gold-500/20 text-gold-400 border border-gold-400/35">
           Info
         </span>
-        <span class="text-slate-200">{{ s.pengumuman_atas }}</span>
+        <span class="text-cream-100">{{ s.pengumuman_atas }}</span>
       </div>
-      <a href="#ppdb" class="text-teal-300 hover:text-teal-200 font-medium underline underline-offset-2 whitespace-nowrap">
+      <a href="#ppdb" class="text-gold-400 hover:text-amber-200 font-medium underline underline-offset-2 whitespace-nowrap transition-colors">
         Selengkapnya
       </a>
     </div>
   </div>
   {% endif %}
 
-  <!-- Sticky Navigation (100% Bersih untuk Publik) -->
-  <header class="sticky top-0 z-40 bg-white/95 backdrop-blur border-b border-slate-200/80">
+  <!-- Sticky Navigation -->
+  <header class="sticky top-0 z-40 bg-cream-50/95 backdrop-blur-md border-b border-cream-200">
     <div class="max-w-6xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between gap-4">
       <a href="#beranda" class="flex items-center gap-3 group">
         <img
@@ -64,59 +79,59 @@ layout: null
           class="w-10 h-10 object-contain shrink-0 transition-transform duration-200 group-hover:scale-105"
         />
         <div class="leading-tight">
-          <div class="font-bold text-navy-900 text-base tracking-tight">{{ s.nama_sekolah | default: site.title }}</div>
+          <div class="font-bold text-kemenag-900 text-base tracking-tight">{{ s.nama_sekolah | default: site.title }}</div>
           <div class="text-[11px] text-slate-500 font-medium">{{ s.subjudul | default: "Website Resmi Sekolah" }}</div>
         </div>
       </a>
 
       <nav class="hidden md:flex items-center gap-6 text-sm font-medium text-slate-600">
-        <a href="#beranda" class="hover:text-navy-900 transition-colors">Beranda</a>
-        <a href="#berita" class="hover:text-navy-900 transition-colors">Berita & Kegiatan</a>
+        <a href="#beranda" class="hover:text-kemenag-900 transition-colors">Beranda</a>
+        <a href="#berita" class="hover:text-kemenag-900 transition-colors">Berita & Kegiatan</a>
         <div class="relative" id="profilDropdownWrap">
-          <button id="profilDropdownBtn" type="button" class="inline-flex items-center gap-1 hover:text-navy-900 transition-colors cursor-pointer py-2">
+          <button id="profilDropdownBtn" type="button" class="inline-flex items-center gap-1 hover:text-kemenag-900 transition-colors cursor-pointer py-2">
             <span>Profil</span>
             <i data-lucide="chevron-down" class="w-4 h-4 text-slate-400"></i>
           </button>
-          <div id="profilDropdownMenu" class="hidden absolute left-0 top-full mt-1 w-64 bg-white rounded-xl shadow-lg border border-slate-200/90 py-1.5 z-50">
-            <a href="#profil" class="dropdown-item flex items-center gap-2.5 px-4 py-2.5 text-sm text-slate-700 hover:bg-slate-50 hover:text-navy-900">
+          <div id="profilDropdownMenu" class="hidden absolute left-0 top-full mt-1 w-64 bg-white rounded-xl shadow-lg border border-cream-200 py-1.5 z-50">
+            <a href="#profil" class="dropdown-item flex items-center gap-2.5 px-4 py-2.5 text-sm text-slate-700 hover:bg-cream-50 hover:text-kemenag-900">
               <i data-lucide="info" class="w-4 h-4 text-slate-400"></i>
               <span>Ringkasan Profil & Sambutan</span>
             </a>
-            <div class="my-1 border-t border-slate-100"></div>
-            <a href="{{ '/profil-mts/' | relative_url }}" class="dropdown-item flex items-center gap-2.5 px-4 py-2.5 text-sm font-semibold text-navy-900 hover:bg-teal-50 hover:text-teal-800">
-              <i data-lucide="building-2" class="w-4 h-4 text-tealbrand-600"></i>
+            <div class="my-1 border-t border-cream-100"></div>
+            <a href="{{ '/profil-mts/' | relative_url }}" class="dropdown-item flex items-center gap-2.5 px-4 py-2.5 text-sm font-semibold text-kemenag-900 hover:bg-emerald-50 hover:text-kemenag-800">
+              <i data-lucide="building-2" class="w-4 h-4 text-kemenag-700"></i>
               <span>MTs Masyariqul Anwar</span>
             </a>
-            <a href="{{ '/profil-sma/' | relative_url }}" class="dropdown-item flex items-center gap-2.5 px-4 py-2.5 text-sm font-semibold text-navy-900 hover:bg-teal-50 hover:text-teal-800">
-              <i data-lucide="building-2" class="w-4 h-4 text-tealbrand-600"></i>
+            <a href="{{ '/profil-sma/' | relative_url }}" class="dropdown-item flex items-center gap-2.5 px-4 py-2.5 text-sm font-semibold text-kemenag-900 hover:bg-emerald-50 hover:text-kemenag-800">
+              <i data-lucide="building-2" class="w-4 h-4 text-kemenag-700"></i>
               <span>SMA Masyariqul Anwar</span>
             </a>
           </div>
         </div>
-        <a href="#ppdb" class="hover:text-navy-900 transition-colors">PPDB</a>
-        <a href="#kontak" class="hover:text-navy-900 transition-colors">Kontak</a>
+        <a href="#ppdb" class="hover:text-kemenag-900 transition-colors">PPDB</a>
+        <a href="#kontak" class="hover:text-kemenag-900 transition-colors">Kontak</a>
       </nav>
 
       <div class="flex items-center gap-2.5">
-        <a href="#ppdb" class="hidden sm:inline-flex items-center gap-2 px-4 py-2 rounded-lg bg-navy-900 hover:bg-navy-800 text-white text-xs sm:text-sm font-semibold shadow-sm transition-colors">
-          <i data-lucide="calendar-check" class="w-4 h-4 text-teal-300"></i>
+        <a href="#ppdb" class="hidden sm:inline-flex items-center gap-2 px-4 py-2 rounded-lg bg-kemenag-900 hover:bg-kemenag-800 text-white text-xs sm:text-sm font-semibold shadow-sm transition-colors">
+          <i data-lucide="calendar-check" class="w-4 h-4 text-gold-400"></i>
           <span>Info PPDB</span>
         </a>
-        <button id="mobileMenuBtn" type="button" aria-label="Buka menu navigasi" class="md:hidden p-2 rounded-lg text-slate-600 hover:bg-slate-100 cursor-pointer">
+        <button id="mobileMenuBtn" type="button" aria-label="Buka menu navigasi" class="md:hidden p-2 rounded-lg text-slate-600 hover:bg-cream-100 cursor-pointer">
           <i data-lucide="menu" class="w-5 h-5"></i>
         </button>
       </div>
     </div>
 
-    <div id="mobileMenu" class="hidden md:hidden border-t border-slate-200 bg-white px-4 py-3 space-y-1">
-      <a href="#beranda" class="mobile-nav-link block px-3 py-2 rounded-lg text-sm font-medium text-slate-700 hover:bg-slate-100">Beranda</a>
-      <a href="#berita" class="mobile-nav-link block px-3 py-2 rounded-lg text-sm font-medium text-slate-700 hover:bg-slate-100">Berita & Kegiatan</a>
-      <div class="px-3 pt-2 pb-1 text-[11px] font-bold uppercase tracking-wider text-slate-400">Profil Sekolah</div>
-      <a href="#profil" class="mobile-nav-link block pl-6 pr-3 py-2 rounded-lg text-sm font-medium text-slate-700 hover:bg-slate-100">Ringkasan Profil & Sambutan</a>
-      <a href="{{ '/profil-mts/' | relative_url }}" class="mobile-nav-link block pl-6 pr-3 py-2 rounded-lg text-sm font-semibold text-tealbrand-700 hover:bg-teal-50">MTs Masyariqul Anwar</a>
-      <a href="{{ '/profil-sma/' | relative_url }}" class="mobile-nav-link block pl-6 pr-3 py-2 rounded-lg text-sm font-semibold text-tealbrand-700 hover:bg-teal-50">SMA Masyariqul Anwar</a>
-      <a href="#ppdb" class="mobile-nav-link block px-3 py-2 rounded-lg text-sm font-medium text-slate-700 hover:bg-slate-100">PPDB</a>
-      <a href="#kontak" class="mobile-nav-link block px-3 py-2 rounded-lg text-sm font-medium text-slate-700 hover:bg-slate-100">Kontak</a>
+    <div id="mobileMenu" class="hidden md:hidden border-t border-cream-200 bg-white px-4 py-3 space-y-1">
+      <a href="#beranda" class="mobile-nav-link block px-3 py-2 rounded-lg text-sm font-medium text-slate-700 hover:bg-cream-50">Beranda</a>
+      <a href="#berita" class="mobile-nav-link block px-3 py-2 rounded-lg text-sm font-medium text-slate-700 hover:bg-cream-50">Berita & Kegiatan</a>
+      <div class="px-3 pt-2 pb-1 text-[11px] font-bold uppercase tracking-wider text-gold-600">Profil Sekolah</div>
+      <a href="#profil" class="mobile-nav-link block pl-6 pr-3 py-2 rounded-lg text-sm font-medium text-slate-700 hover:bg-cream-50">Ringkasan Profil & Sambutan</a>
+      <a href="{{ '/profil-mts/' | relative_url }}" class="mobile-nav-link block pl-6 pr-3 py-2 rounded-lg text-sm font-semibold text-kemenag-800 hover:bg-emerald-50">MTs Masyariqul Anwar</a>
+      <a href="{{ '/profil-sma/' | relative_url }}" class="mobile-nav-link block pl-6 pr-3 py-2 rounded-lg text-sm font-semibold text-kemenag-800 hover:bg-emerald-50">SMA Masyariqul Anwar</a>
+      <a href="#ppdb" class="mobile-nav-link block px-3 py-2 rounded-lg text-sm font-medium text-slate-700 hover:bg-cream-50">PPDB</a>
+      <a href="#kontak" class="mobile-nav-link block px-3 py-2 rounded-lg text-sm font-medium text-slate-700 hover:bg-cream-50">Kontak</a>
     </div>
   </header>
 
@@ -124,16 +139,16 @@ layout: null
     <!-- Hero Section -->
     <section id="beranda" class="pt-6 pb-12 sm:pt-8 sm:pb-16 px-4 sm:px-6">
       <div class="max-w-6xl mx-auto">
-        <div class="relative rounded-2xl overflow-hidden shadow-lg bg-navy-900 min-h-[380px] sm:min-h-[450px] flex items-end">
+        <div class="relative rounded-2xl overflow-hidden shadow-lg bg-kemenag-950 min-h-[380px] sm:min-h-[450px] flex items-end ring-1 ring-kemenag-900/10">
           <img
             src="{{ s.hero_gambar | default: '/assets/images/gedung-sekolah.jpg' | relative_url }}"
             alt="Gedung {{ s.nama_sekolah | default: site.title }}"
             class="absolute inset-0 w-full h-full object-cover"
           />
-          <div class="absolute inset-0 bg-gradient-to-t from-navy-900/95 via-navy-900/55 to-navy-900/20"></div>
+          <div class="absolute inset-0 bg-gradient-to-t from-kemenag-950/95 via-kemenag-900/60 to-kemenag-900/20"></div>
           <div class="relative z-10 p-6 sm:p-10 md:p-12 max-w-3xl">
             {% if s.hero_badge %}
-            <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-white/15 backdrop-blur-sm text-teal-200 text-xs font-semibold mb-4 border border-white/20">
+            <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-kemenag-950/50 backdrop-blur-sm text-gold-400 text-xs font-semibold mb-4 border border-gold-400/35">
               <i data-lucide="award" class="w-3.5 h-3.5"></i>
               <span>{{ s.hero_badge }}</span>
             </div>
@@ -141,11 +156,11 @@ layout: null
             <h1 class="text-2xl sm:text-4xl md:text-5xl font-extrabold text-white tracking-tight leading-tight">
               {{ s.hero_judul | default: "Membangun Generasi Cerdas, Berkarakter, dan Siap Masa Depan" }}
             </h1>
-            <p class="mt-4 text-sm sm:text-base text-slate-200 leading-relaxed max-w-2xl">
+            <p class="mt-4 text-sm sm:text-base text-cream-100/90 leading-relaxed max-w-2xl">
               {{ s.hero_deskripsi | default: site.description }}
             </p>
             <div class="mt-6 flex flex-wrap gap-3">
-              <a href="#berita" class="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl bg-tealbrand-600 hover:bg-tealbrand-700 text-white text-sm font-semibold shadow-sm transition-colors">
+              <a href="#berita" class="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl bg-kemenag-700 hover:bg-kemenag-800 text-white text-sm font-semibold shadow-sm transition-colors">
                 <span>Berita Terbaru</span>
                 <i data-lucide="arrow-right" class="w-4 h-4"></i>
               </a>
@@ -159,34 +174,34 @@ layout: null
     </section>
 
     <!-- Berita & Kegiatan Section -->
-    <section id="berita" class="py-12 sm:py-16 px-4 sm:px-6 bg-white border-y border-slate-200/70">
+    <section id="berita" class="py-12 sm:py-16 px-4 sm:px-6 bg-white border-y border-cream-200">
       <div class="max-w-6xl mx-auto">
         <div class="mb-8">
-          <div class="text-xs font-bold uppercase tracking-wider text-tealbrand-600 mb-1">Portal Informasi</div>
-          <h2 class="text-2xl sm:text-3xl font-extrabold text-navy-900 tracking-tight">Berita & Kegiatan Sekolah</h2>
+          <div class="text-xs font-bold uppercase tracking-wider text-gold-600 mb-1">Portal Informasi</div>
+          <h2 class="text-2xl sm:text-3xl font-extrabold text-kemenag-900 tracking-tight">Berita & Kegiatan Sekolah</h2>
           <p class="mt-1.5 text-sm text-slate-600">Dokumentasi aktivitas, prestasi siswa, dan pengumuman resmi terbaru.</p>
         </div>
 
         <!-- Filter & Search -->
         <div class="flex flex-col sm:flex-row items-stretch sm:items-center justify-between gap-3 mb-7">
           <div id="categoryFilters" class="flex flex-wrap gap-2">
-            <button type="button" data-category="Semua" class="cat-btn px-3.5 py-1.5 rounded-full text-xs sm:text-sm font-semibold bg-navy-900 text-white transition-colors cursor-pointer">Semua</button>
-            <button type="button" data-category="Kegiatan" class="cat-btn px-3.5 py-1.5 rounded-full text-xs sm:text-sm font-semibold bg-slate-100 text-slate-700 hover:bg-slate-200 transition-colors cursor-pointer">Kegiatan</button>
-            <button type="button" data-category="Prestasi" class="cat-btn px-3.5 py-1.5 rounded-full text-xs sm:text-sm font-semibold bg-slate-100 text-slate-700 hover:bg-slate-200 transition-colors cursor-pointer">Prestasi</button>
-            <button type="button" data-category="Pengumuman" class="cat-btn px-3.5 py-1.5 rounded-full text-xs sm:text-sm font-semibold bg-slate-100 text-slate-700 hover:bg-slate-200 transition-colors cursor-pointer">Pengumuman</button>
-            <button type="button" data-category="PPDB" class="cat-btn px-3.5 py-1.5 rounded-full text-xs sm:text-sm font-semibold bg-slate-100 text-slate-700 hover:bg-slate-200 transition-colors cursor-pointer">PPDB</button>
+            <button type="button" data-category="Semua" class="cat-btn px-3.5 py-1.5 rounded-full text-xs sm:text-sm font-semibold bg-kemenag-900 text-white transition-colors cursor-pointer">Semua</button>
+            <button type="button" data-category="Kegiatan" class="cat-btn px-3.5 py-1.5 rounded-full text-xs sm:text-sm font-semibold bg-cream-100 text-slate-700 hover:bg-cream-200 transition-colors cursor-pointer">Kegiatan</button>
+            <button type="button" data-category="Prestasi" class="cat-btn px-3.5 py-1.5 rounded-full text-xs sm:text-sm font-semibold bg-cream-100 text-slate-700 hover:bg-cream-200 transition-colors cursor-pointer">Prestasi</button>
+            <button type="button" data-category="Pengumuman" class="cat-btn px-3.5 py-1.5 rounded-full text-xs sm:text-sm font-semibold bg-cream-100 text-slate-700 hover:bg-cream-200 transition-colors cursor-pointer">Pengumuman</button>
+            <button type="button" data-category="PPDB" class="cat-btn px-3.5 py-1.5 rounded-full text-xs sm:text-sm font-semibold bg-cream-100 text-slate-700 hover:bg-cream-200 transition-colors cursor-pointer">PPDB</button>
           </div>
           <div class="relative sm:w-64">
             <i data-lucide="search" class="w-4 h-4 text-slate-400 absolute left-3 top-1/2 -translate-y-1/2 pointer-events-none"></i>
-            <input id="newsSearchInput" type="text" placeholder="Cari berita..." class="w-full pl-9 pr-3.5 py-2 rounded-xl border border-slate-200 text-sm focus:outline-none focus:ring-2 focus:ring-teal-500/30 focus:border-teal-500" />
+            <input id="newsSearchInput" type="text" placeholder="Cari berita..." class="w-full pl-9 pr-3.5 py-2 rounded-xl border border-cream-200 bg-cream-50/50 text-sm focus:outline-none focus:ring-2 focus:ring-kemenag-700/25 focus:border-kemenag-700" />
           </div>
         </div>
 
         <div id="newsGrid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6"></div>
 
-        <div id="emptyNewsState" class="hidden text-center py-12 bg-slate-50 rounded-2xl border border-dashed border-slate-300">
+        <div id="emptyNewsState" class="hidden text-center py-12 bg-cream-50 rounded-2xl border border-dashed border-cream-200">
           <p class="text-sm font-semibold text-slate-700">Belum ada berita pada kategori atau kata kunci ini.</p>
-          <button id="resetFilterBtn" type="button" class="mt-3 px-4 py-1.5 rounded-lg bg-white border border-slate-300 text-xs font-semibold text-slate-700 hover:bg-slate-100 cursor-pointer">
+          <button id="resetFilterBtn" type="button" class="mt-3 px-4 py-1.5 rounded-lg bg-white border border-cream-200 text-xs font-semibold text-kemenag-900 hover:bg-cream-100 cursor-pointer">
             Tampilkan Semua Berita
           </button>
         </div>
@@ -194,29 +209,29 @@ layout: null
     </section>
 
     <!-- Profil & Program Unggulan -->
-    <section id="profil" class="py-12 sm:py-16 px-4 sm:px-6">
+    <section id="profil" class="py-12 sm:py-16 px-4 sm:px-6 bg-cream-50">
       <div class="max-w-6xl mx-auto grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
-        <div class="lg:col-span-5 bg-white rounded-2xl p-6 sm:p-8 border border-slate-200/80 shadow-xs">
+        <div class="lg:col-span-5 bg-white rounded-2xl p-6 sm:p-8 border border-cream-200 shadow-xs">
           <div class="flex items-center gap-4 mb-5">
             <img
               src="{{ s.foto_kepsek | default: '/assets/images/kepsek.jpeg' | relative_url }}"
               alt="Foto Kepala Sekolah {{ s.nama_kepsek | default: 'N. Abdurrosyid Siddiq' }}"
-              class="w-16 h-16 rounded-2xl object-cover object-top border-2 border-teal-100 shadow-sm shrink-0 bg-slate-100"
+              class="w-16 h-16 rounded-2xl object-cover object-top border-2 border-gold-400/60 shadow-sm shrink-0 bg-cream-100"
             />
             <div>
-              <div class="text-xs font-bold uppercase tracking-wider text-tealbrand-600">Sambutan Kepala Sekolah</div>
-              <h3 class="text-lg font-bold text-navy-900 leading-snug">{{ s.nama_kepsek | default: "N. Abdurrosyid Siddiq" }}</h3>
+              <div class="text-xs font-bold uppercase tracking-wider text-gold-600">Sambutan Kepala Sekolah</div>
+              <h3 class="text-lg font-bold text-kemenag-900 leading-snug">{{ s.nama_kepsek | default: "N. Abdurrosyid Siddiq" }}</h3>
               <div class="text-xs text-slate-500">{{ s.nama_sekolah | default: site.title }}</div>
             </div>
           </div>
           <p class="text-sm text-slate-600 leading-relaxed">"{{ s.sambutan_kepsek }}"</p>
-          <div class="mt-6 pt-5 border-t border-slate-100 grid grid-cols-1 sm:grid-cols-2 gap-4 text-xs">
+          <div class="mt-6 pt-5 border-t border-cream-100 grid grid-cols-1 sm:grid-cols-2 gap-4 text-xs">
             <div>
-              <div class="font-bold text-navy-900 mb-1">Visi Sekolah</div>
+              <div class="font-bold text-kemenag-900 mb-1">Visi Sekolah</div>
               <p class="text-slate-600 leading-relaxed">{{ s.visi }}</p>
             </div>
             <div>
-              <div class="font-bold text-navy-900 mb-1">Fokus Pembelajaran</div>
+              <div class="font-bold text-kemenag-900 mb-1">Fokus Pembelajaran</div>
               <p class="text-slate-600 leading-relaxed">{{ s.fokus_pembelajaran }}</p>
             </div>
           </div>
@@ -224,42 +239,42 @@ layout: null
 
         <div class="lg:col-span-7 space-y-4">
           <div>
-            <div class="text-xs font-bold uppercase tracking-wider text-tealbrand-600 mb-1">{{ s.program_label | default: "Akademik & Fasilitas" }}</div>
-            <h2 class="text-2xl sm:text-3xl font-extrabold text-navy-900 tracking-tight">{{ s.program_judul | default: "Lingkungan Belajar Modern" }}</h2>
+            <div class="text-xs font-bold uppercase tracking-wider text-gold-600 mb-1">{{ s.program_label | default: "Akademik & Fasilitas" }}</div>
+            <h2 class="text-2xl sm:text-3xl font-extrabold text-kemenag-900 tracking-tight">{{ s.program_judul | default: "Lingkungan Belajar Modern" }}</h2>
           </div>
           <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
-            <div class="bg-white rounded-2xl p-5 border border-slate-200/80 shadow-xs">
-              <div class="w-10 h-10 rounded-xl bg-teal-50 text-tealbrand-600 flex items-center justify-center mb-3"><i data-lucide="cpu" class="w-5 h-5"></i></div>
-              <h3 class="font-bold text-navy-900 text-base">{{ s.kartu1_judul | default: "Pembelajaran Sains & Teknologi" }}</h3>
+            <div class="bg-white rounded-2xl p-5 border border-cream-200 shadow-xs hover:shadow-md hover:-translate-y-0.5 transition-all duration-300">
+              <div class="w-10 h-10 rounded-xl bg-emerald-50 text-kemenag-700 flex items-center justify-center mb-3"><i data-lucide="cpu" class="w-5 h-5"></i></div>
+              <h3 class="font-bold text-kemenag-900 text-base">{{ s.kartu1_judul | default: "Pembelajaran Sains & Teknologi" }}</h3>
               <p class="mt-1.5 text-sm text-slate-600 leading-relaxed">{{ s.kartu1_isi | default: "Praktikum dan proyek kreatif untuk melatih daya nalar kritis serta kesiapan digital siswa." }}</p>
             </div>
-            <div class="bg-white rounded-2xl p-5 border border-slate-200/80 shadow-xs">
-              <div class="w-10 h-10 rounded-xl bg-amber-50 text-amber-600 flex items-center justify-center mb-3"><i data-lucide="book-open" class="w-5 h-5"></i></div>
-              <h3 class="font-bold text-navy-900 text-base">{{ s.kartu2_judul | default: "Perpustakaan & Literasi" }}</h3>
+            <div class="bg-white rounded-2xl p-5 border border-cream-200 shadow-xs hover:shadow-md hover:-translate-y-0.5 transition-all duration-300">
+              <div class="w-10 h-10 rounded-xl bg-amber-50 text-gold-600 flex items-center justify-center mb-3"><i data-lucide="book-open" class="w-5 h-5"></i></div>
+              <h3 class="font-bold text-kemenag-900 text-base">{{ s.kartu2_judul | default: "Perpustakaan & Literasi" }}</h3>
               <p class="mt-1.5 text-sm text-slate-600 leading-relaxed">{{ s.kartu2_isi | default: "Ruang baca yang nyaman untuk menumbuhkan minat baca, riset, dan diskusi siswa." }}</p>
             </div>
-            <div class="bg-white rounded-2xl p-5 border border-slate-200/80 shadow-xs">
-              <div class="w-10 h-10 rounded-xl bg-blue-50 text-blue-700 flex items-center justify-center mb-3"><i data-lucide="dribbble" class="w-5 h-5"></i></div>
-              <h3 class="font-bold text-navy-900 text-base">{{ s.kartu3_judul | default: "Olahraga & Lingkungan Asri" }}</h3>
+            <div class="bg-white rounded-2xl p-5 border border-cream-200 shadow-xs hover:shadow-md hover:-translate-y-0.5 transition-all duration-300">
+              <div class="w-10 h-10 rounded-xl bg-teal-50 text-teal-700 flex items-center justify-center mb-3"><i data-lucide="dribbble" class="w-5 h-5"></i></div>
+              <h3 class="font-bold text-kemenag-900 text-base">{{ s.kartu3_judul | default: "Olahraga & Lingkungan Asri" }}</h3>
               <p class="mt-1.5 text-sm text-slate-600 leading-relaxed">{{ s.kartu3_isi | default: "Area lapangan dan ruang terbuka hijau yang mendukung kebugaran dan kenyamanan belajar." }}</p>
             </div>
-            <div class="bg-white rounded-2xl p-5 border border-slate-200/80 shadow-xs">
-              <div class="w-10 h-10 rounded-xl bg-emerald-50 text-emerald-700 flex items-center justify-center mb-3"><i data-lucide="compass" class="w-5 h-5"></i></div>
-              <h3 class="font-bold text-navy-900 text-base">{{ s.kartu4_judul | default: "Pembinaan Karakter & Ekskul" }}</h3>
+            <div class="bg-white rounded-2xl p-5 border border-cream-200 shadow-xs hover:shadow-md hover:-translate-y-0.5 transition-all duration-300">
+              <div class="w-10 h-10 rounded-xl bg-emerald-50 text-kemenag-800 flex items-center justify-center mb-3"><i data-lucide="compass" class="w-5 h-5"></i></div>
+              <h3 class="font-bold text-kemenag-900 text-base">{{ s.kartu4_judul | default: "Pembinaan Karakter & Ekskul" }}</h3>
               <p class="mt-1.5 text-sm text-slate-600 leading-relaxed">{{ s.kartu4_isi | default: "Beragam ekstrakurikuler untuk mengembangkan bakat keagamaan, seni, kepemimpinan, dan olahraga." }}</p>
             </div>
           </div>
           <!-- Pintasan Profil Unit MTs & SMA -->
           <div class="pt-2 flex flex-wrap gap-3">
-            <a href="{{ '/profil-mts/' | relative_url }}" class="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-white hover:bg-teal-50 text-navy-900 border border-slate-200 hover:border-teal-300 text-xs sm:text-sm font-semibold shadow-xs transition-colors">
-              <i data-lucide="building-2" class="w-4 h-4 text-tealbrand-600"></i>
+            <a href="{{ '/profil-mts/' | relative_url }}" class="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-white hover:bg-emerald-50 text-kemenag-900 border border-cream-200 hover:border-kemenag-700/40 text-xs sm:text-sm font-semibold shadow-xs transition-colors">
+              <i data-lucide="building-2" class="w-4 h-4 text-kemenag-700"></i>
               <span>Profil MTs Masyariqul Anwar</span>
               <i data-lucide="chevron-right" class="w-4 h-4 text-slate-400"></i>
             </a>
-            <a href="{{ '/profil-sma/' | relative_url }}" class="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-navy-900 hover:bg-navy-800 text-white text-xs sm:text-sm font-semibold shadow-xs transition-colors">
-              <i data-lucide="building-2" class="w-4 h-4 text-teal-300"></i>
+            <a href="{{ '/profil-sma/' | relative_url }}" class="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-kemenag-900 hover:bg-kemenag-800 text-white text-xs sm:text-sm font-semibold shadow-xs transition-colors">
+              <i data-lucide="building-2" class="w-4 h-4 text-gold-400"></i>
               <span>Profil SMA Masyariqul Anwar</span>
-              <i data-lucide="chevron-right" class="w-4 h-4 text-teal-300"></i>
+              <i data-lucide="chevron-right" class="w-4 h-4 text-gold-400"></i>
             </a>
           </div>
         </div>
@@ -267,36 +282,36 @@ layout: null
     </section>
 
     <!-- PPDB Section -->
-    <section id="ppdb" class="py-12 sm:py-16 px-4 sm:px-6 bg-navy-900 text-white">
+    <section id="ppdb" class="py-12 sm:py-16 px-4 sm:px-6 bg-gradient-to-br from-kemenag-900 via-kemenag-900 to-kemenag-950 text-white border-y border-gold-500/20">
       <div class="max-w-6xl mx-auto">
         <div class="max-w-3xl">
-          <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-teal-500/20 text-teal-200 text-xs font-semibold mb-3 border border-teal-400/30">
+          <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-gold-500/20 text-gold-400 text-xs font-semibold mb-3 border border-gold-400/35">
             <i data-lucide="sparkles" class="w-3.5 h-3.5"></i>
             <span>Informasi Pendaftaran</span>
           </div>
           <h2 class="text-2xl sm:text-3xl font-extrabold tracking-tight">Penerimaan Peserta Didik Baru (PPDB)</h2>
-          <p class="mt-3 text-sm sm:text-base text-slate-300 leading-relaxed">{{ s.ppdb_deskripsi }}</p>
+          <p class="mt-3 text-sm sm:text-base text-cream-100/85 leading-relaxed">{{ s.ppdb_deskripsi }}</p>
         </div>
         <div class="mt-6 grid grid-cols-1 sm:grid-cols-3 gap-4">
-          <div class="bg-white/10 rounded-xl p-5 border border-white/10">
-            <div class="text-xs font-semibold text-teal-300">Tahap 1</div>
+          <div class="bg-white/10 backdrop-blur-xs rounded-xl p-5 border border-white/15">
+            <div class="text-xs font-semibold text-gold-400">Tahap 1</div>
             <div class="font-bold mt-1">Pendaftaran Online</div>
-            <div class="text-xs text-slate-300 mt-1">Mengisi formulir pendaftaran dan menyiapkan berkas dasar</div>
+            <div class="text-xs text-cream-100/80 mt-1">Mengisi formulir pendaftaran dan menyiapkan berkas dasar</div>
           </div>
-          <div class="bg-white/10 rounded-xl p-5 border border-white/10">
-            <div class="text-xs font-semibold text-teal-300">Tahap 2</div>
+          <div class="bg-white/10 backdrop-blur-xs rounded-xl p-5 border border-white/15">
+            <div class="text-xs font-semibold text-gold-400">Tahap 2</div>
             <div class="font-bold mt-1">Verifikasi Berkas</div>
-            <div class="text-xs text-slate-300 mt-1">Pengecekan kelengkapan dokumen oleh panitia tata usaha</div>
+            <div class="text-xs text-cream-100/80 mt-1">Pengecekan kelengkapan dokumen oleh panitia tata usaha</div>
           </div>
-          <div class="bg-white/10 rounded-xl p-5 border border-white/10">
-            <div class="text-xs font-semibold text-teal-300">Tahap 3</div>
+          <div class="bg-white/10 backdrop-blur-xs rounded-xl p-5 border border-white/15">
+            <div class="text-xs font-semibold text-gold-400">Tahap 3</div>
             <div class="font-bold mt-1">Pengumuman</div>
-            <div class="text-xs text-slate-300 mt-1">Hasil seleksi diumumkan resmi melalui portal berita sekolah</div>
+            <div class="text-xs text-cream-100/80 mt-1">Hasil seleksi diumumkan resmi melalui portal berita sekolah</div>
           </div>
         </div>
         {% if s.ppdb_form_url and s.ppdb_form_url != "" %}
         <div class="mt-6">
-          <a href="{{ s.ppdb_form_url }}" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl bg-tealbrand-600 hover:bg-tealbrand-700 text-white text-sm font-semibold transition-colors">
+          <a href="{{ s.ppdb_form_url }}" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl bg-gold-500 hover:bg-gold-600 text-kemenag-950 text-sm font-bold shadow-sm transition-colors">
             <i data-lucide="external-link" class="w-4 h-4"></i>
             <span>Buka Formulir Pendaftaran PPDB</span>
           </a>
@@ -306,42 +321,42 @@ layout: null
     </section>
 
     <!-- Kontak Section -->
-    <section id="kontak" class="py-12 sm:py-16 px-4 sm:px-6 bg-slate-50">
+    <section id="kontak" class="py-12 sm:py-16 px-4 sm:px-6 bg-cream-50">
       <div class="max-w-6xl mx-auto">
-        <div class="bg-white rounded-2xl p-6 sm:p-8 border border-slate-200/80 shadow-xs grid grid-cols-1 md:grid-cols-3 gap-6">
+        <div class="bg-white rounded-2xl p-6 sm:p-8 border border-cream-200 shadow-xs grid grid-cols-1 md:grid-cols-3 gap-6">
           <div>
-            <div class="text-xs font-bold uppercase tracking-wider text-tealbrand-600 mb-1">Hubungi Kami</div>
-            <h2 class="text-xl font-extrabold text-navy-900">Layanan Tata Usaha</h2>
+            <div class="text-xs font-bold uppercase tracking-wider text-gold-600 mb-1">Hubungi Kami</div>
+            <h2 class="text-xl font-extrabold text-kemenag-900">Layanan Tata Usaha</h2>
             <p class="mt-2 text-sm text-slate-600 leading-relaxed">Hubungi kantor tata usaha pada jam kerja untuk informasi administrasi dan layanan sekolah.</p>
           </div>
           <div class="space-y-3 text-sm">
             <div class="flex items-start gap-3">
-              <i data-lucide="map-pin" class="w-4 h-4 text-tealbrand-600 mt-1 shrink-0"></i>
+              <i data-lucide="map-pin" class="w-4 h-4 text-kemenag-700 mt-1 shrink-0"></i>
               <div>
-                <div class="font-semibold text-navy-900">Alamat Sekolah</div>
+                <div class="font-semibold text-kemenag-900">Alamat Sekolah</div>
                 <div class="text-slate-600">{{ s.alamat }}</div>
               </div>
             </div>
             <div class="flex items-start gap-3">
-              <i data-lucide="clock" class="w-4 h-4 text-tealbrand-600 mt-1 shrink-0"></i>
+              <i data-lucide="clock" class="w-4 h-4 text-kemenag-700 mt-1 shrink-0"></i>
               <div>
-                <div class="font-semibold text-navy-900">Jam Layanan</div>
+                <div class="font-semibold text-kemenag-900">Jam Layanan</div>
                 <div class="text-slate-600">{{ s.jam_layanan }}</div>
               </div>
             </div>
           </div>
           <div class="space-y-3 text-sm">
             <div class="flex items-start gap-3">
-              <i data-lucide="mail" class="w-4 h-4 text-tealbrand-600 mt-1 shrink-0"></i>
+              <i data-lucide="mail" class="w-4 h-4 text-kemenag-700 mt-1 shrink-0"></i>
               <div>
-                <div class="font-semibold text-navy-900">Email Resmi</div>
+                <div class="font-semibold text-kemenag-900">Email Resmi</div>
                 <div class="text-slate-600">{{ s.email }}</div>
               </div>
             </div>
             <div class="flex items-start gap-3">
-              <i data-lucide="phone" class="w-4 h-4 text-tealbrand-600 mt-1 shrink-0"></i>
+              <i data-lucide="phone" class="w-4 h-4 text-kemenag-700 mt-1 shrink-0"></i>
               <div>
-                <div class="font-semibold text-navy-900">Telepon / WhatsApp</div>
+                <div class="font-semibold text-kemenag-900">Telepon / WhatsApp</div>
                 <div class="text-slate-600">{{ s.telepon }}</div>
               </div>
             </div>
@@ -351,10 +366,10 @@ layout: null
     </section>
   </main>
 
-  <footer class="bg-white border-t border-slate-200 py-6 px-4 sm:px-6 text-xs text-slate-500">
+  <footer class="bg-white border-t border-cream-200 py-6 px-4 sm:px-6 text-xs text-slate-500">
     <div class="max-w-6xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-2">
       <div>© {{ "now" | date: "%Y" }} {{ s.nama_sekolah | default: site.title }}. Seluruh hak cipta dilindungi.</div>
-      <div>Portal Informasi Resmi Sekolah</div>
+      <div class="text-kemenag-900/70 font-medium">Portal Informasi Resmi Sekolah</div>
     </div>
   </footer>
 
@@ -386,8 +401,8 @@ layout: null
     function badgeClass(cat) {
       if (cat === 'Prestasi') return 'bg-amber-50 text-amber-800 border-amber-200';
       if (cat === 'Pengumuman') return 'bg-rose-50 text-rose-800 border-rose-200';
-      if (cat === 'PPDB') return 'bg-blue-50 text-blue-800 border-blue-200';
-      return 'bg-teal-50 text-teal-800 border-teal-200';
+      if (cat === 'PPDB') return 'bg-sky-50 text-sky-800 border-sky-200';
+      return 'bg-emerald-50 text-kemenag-800 border-emerald-200';
     }
 
     function escapeHtml(str) {
@@ -410,23 +425,23 @@ layout: null
       }
       empty.classList.add('hidden');
       grid.innerHTML = filtered.map((a) => `
-        <article class="bg-white rounded-2xl border border-slate-200/80 overflow-hidden shadow-xs hover:shadow-md hover:-translate-y-1 transition-all duration-300 flex flex-col">
-          <a href="${a.url}" class="block relative aspect-[16/10] bg-slate-100 overflow-hidden group">
+        <article class="bg-white rounded-2xl border border-cream-200 overflow-hidden shadow-xs hover:shadow-md hover:-translate-y-1 transition-all duration-300 flex flex-col">
+          <a href="${a.url}" class="block relative aspect-[16/10] bg-cream-100 overflow-hidden group">
             <img src="${a.image}" alt="" aria-hidden="true" class="absolute inset-0 w-full h-full object-cover blur-md scale-110 opacity-30 pointer-events-none" />
             <img src="${a.image}" alt="${escapeHtml(a.title)}" class="relative z-10 w-full h-full object-contain group-hover:scale-105 transition-transform duration-300" />
             <span class="absolute top-3 left-3 z-20 px-2.5 py-1 rounded-full text-[11px] font-semibold border shadow-xs ${badgeClass(a.category)}">${escapeHtml(a.category)}</span>
           </a>
           <div class="p-5 flex-1 flex flex-col">
             <div class="text-xs text-slate-500 flex items-center gap-1.5 mb-2">
-              <i data-lucide="calendar" class="w-3.5 h-3.5"></i>
+              <i data-lucide="calendar" class="w-3.5 h-3.5 text-gold-600"></i>
               <span>${escapeHtml(formatDateIndo(a.date))}</span>
             </div>
-            <h3 class="font-bold text-navy-900 text-base leading-snug line-clamp-2">
-              <a href="${a.url}" class="hover:text-tealbrand-600 transition-colors">${escapeHtml(a.title)}</a>
+            <h3 class="font-bold text-kemenag-900 text-base leading-snug line-clamp-2">
+              <a href="${a.url}" class="hover:text-kemenag-700 transition-colors">${escapeHtml(a.title)}</a>
             </h3>
             <p class="mt-2 text-sm text-slate-600 line-clamp-3 flex-1">${escapeHtml(a.excerpt)}</p>
-            <div class="mt-4 pt-3 border-t border-slate-100">
-              <a href="${a.url}" class="inline-flex items-center gap-1.5 text-xs font-bold text-tealbrand-600 hover:text-tealbrand-700">
+            <div class="mt-4 pt-3 border-t border-cream-100">
+              <a href="${a.url}" class="inline-flex items-center gap-1.5 text-xs font-bold text-kemenag-700 hover:text-kemenag-900">
                 <span>Baca Selengkapnya</span>
                 <i data-lucide="arrow-right" class="w-3.5 h-3.5"></i>
               </a>
@@ -449,8 +464,8 @@ layout: null
       activeCategory = btn.dataset.category;
       document.querySelectorAll('.cat-btn').forEach((b) => {
         b.className = b.dataset.category === activeCategory
-          ? 'cat-btn px-3.5 py-1.5 rounded-full text-xs sm:text-sm font-semibold bg-navy-900 text-white transition-colors cursor-pointer'
-          : 'cat-btn px-3.5 py-1.5 rounded-full text-xs sm:text-sm font-semibold bg-slate-100 text-slate-700 hover:bg-slate-200 transition-colors cursor-pointer';
+          ? 'cat-btn px-3.5 py-1.5 rounded-full text-xs sm:text-sm font-semibold bg-kemenag-900 text-white transition-colors cursor-pointer'
+          : 'cat-btn px-3.5 py-1.5 rounded-full text-xs sm:text-sm font-semibold bg-cream-100 text-slate-700 hover:bg-cream-200 transition-colors cursor-pointer';
       });
       renderNews();
     });
@@ -464,8 +479,8 @@ layout: null
       document.getElementById('newsSearchInput').value = '';
       document.querySelectorAll('.cat-btn').forEach((b) => {
         b.className = b.dataset.category === 'Semua'
-          ? 'cat-btn px-3.5 py-1.5 rounded-full text-xs sm:text-sm font-semibold bg-navy-900 text-white transition-colors cursor-pointer'
-          : 'cat-btn px-3.5 py-1.5 rounded-full text-xs sm:text-sm font-semibold bg-slate-100 text-slate-700 hover:bg-slate-200 transition-colors cursor-pointer';
+          ? 'cat-btn px-3.5 py-1.5 rounded-full text-xs sm:text-sm font-semibold bg-kemenag-900 text-white transition-colors cursor-pointer'
+          : 'cat-btn px-3.5 py-1.5 rounded-full text-xs sm:text-sm font-semibold bg-cream-100 text-slate-700 hover:bg-cream-200 transition-colors cursor-pointer';
       });
       renderNews();
     });

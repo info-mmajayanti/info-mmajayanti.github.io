@@ -24,14 +24,17 @@
   </script>
   <style>
     body { font-family: 'Inter', system-ui, -apple-system, sans-serif; }
-    .article-content p { margin-bottom: 1.15rem; line-height: 1.8; color: #334155; }
-    .article-content h2, .article-content h3 { font-weight: 700; color: #0B1F3A; margin-top: 1.6rem; margin-bottom: 0.65rem; }
-    .article-content ul { list-style: disc; padding-left: 1.4rem; margin-bottom: 1.15rem; color: #334155; }
-    .article-content ol { list-style: decimal; padding-left: 1.4rem; margin-bottom: 1.15rem; color: #334155; }
-    .article-content img { border-radius: 0.75rem; margin: 1.25rem 0; max-width: 100%; height: auto; }
+    .article-content p { margin-bottom: 1.2rem; line-height: 1.85; color: #334155; }
+    .article-content h2, .article-content h3 { font-weight: 700; color: #0B1F3A; margin-top: 1.6rem; margin-bottom: 0.65rem; text-align: left; }
+    .article-content ul { list-style: disc; padding-left: 1.4rem; margin-bottom: 1.2rem; color: #334155; }
+    .article-content ol { list-style: decimal; padding-left: 1.4rem; margin-bottom: 1.2rem; color: #334155; }
+    .article-content img { border-radius: 0.75rem; margin: 1.25rem auto; max-width: 100%; height: auto; }
   </style>
 </head>
 <body class="bg-slate-50 text-slate-800 antialiased">
+
+  {% assign align = page.text_align | default: "justify" %}
+  {% assign penulis = page.author | default: "Tim Humas Sekolah" %}
 
   <header class="sticky top-0 z-40 bg-white/95 backdrop-blur border-b border-slate-200/80">
     <div class="max-w-5xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between gap-4">
@@ -54,8 +57,8 @@
   <main class="max-w-3xl mx-auto px-4 sm:px-6 py-8 sm:py-12">
     <article class="bg-white rounded-2xl border border-slate-200/80 shadow-xs overflow-hidden">
       {% if page.image %}
-      <div class="aspect-[16/9] bg-slate-100 overflow-hidden">
-        <img src="{{ page.image | relative_url }}" alt="{{ page.title | escape }}" class="w-full h-full object-cover" />
+      <div class="w-full bg-slate-100 flex items-center justify-center overflow-hidden">
+        <img src="{{ page.image | relative_url }}" alt="{{ page.title | escape }}" class="w-full h-auto max-h-[540px] object-contain" />
       </div>
       {% endif %}
       <div class="p-6 sm:p-10">
@@ -67,16 +70,36 @@
             <i data-lucide="calendar" class="w-3.5 h-3.5"></i>
             <span>{{ page.date | date: "%d %b %Y" }}</span>
           </span>
-          <span class="text-slate-400">•</span>
-          <span class="text-slate-500">Tim Humas Sekolah</span>
         </div>
+
         <h1 class="text-2xl sm:text-3xl font-extrabold text-navy-900 leading-snug tracking-tight">
           {{ page.title }}
         </h1>
-        <div class="mt-6 pt-6 border-t border-slate-100 article-content text-sm sm:text-base">
+
+        <!-- Info Penulis di Bawah Judul -->
+        <div class="mt-3.5 flex items-center gap-2 text-xs sm:text-sm text-slate-600">
+          <div class="w-7 h-7 rounded-full bg-navy-900/10 text-navy-900 flex items-center justify-center shrink-0">
+            <i data-lucide="pen-line" class="w-3.5 h-3.5"></i>
+          </div>
+          <span>Ditulis oleh <strong class="text-navy-900 font-semibold">{{ penulis }}</strong></span>
+        </div>
+
+        <div class="mt-6 pt-6 border-t border-slate-100 article-content text-sm sm:text-base {% if align == 'center' %}text-center{% elsif align == 'left' %}text-left{% else %}text-justify{% endif %}">
           {{ content }}
         </div>
-        <div class="mt-8 pt-6 border-t border-slate-100 flex flex-wrap items-center justify-between gap-3">
+
+        <!-- Kotak Penulis di Bagian Bawah Tulisan -->
+        <div class="mt-8 p-4 rounded-xl bg-slate-50 border border-slate-200/80 flex items-center gap-3.5">
+          <div class="w-10 h-10 rounded-full bg-navy-900 text-teal-300 flex items-center justify-center shrink-0">
+            <i data-lucide="user-round" class="w-5 h-5"></i>
+          </div>
+          <div class="text-xs sm:text-sm">
+            <div class="text-slate-500 text-[11px] uppercase tracking-wider font-semibold">Penulis</div>
+            <div class="font-bold text-navy-900">{{ penulis }}</div>
+          </div>
+        </div>
+
+        <div class="mt-6 pt-6 border-t border-slate-100 flex flex-wrap items-center justify-between gap-3">
           <a href="{{ '/' | relative_url }}#berita" class="inline-flex items-center gap-1.5 text-sm font-semibold text-tealbrand-600 hover:text-tealbrand-700">
             <i data-lucide="arrow-left" class="w-4 h-4"></i>
             <span>Lihat Berita Lainnya</span>
@@ -110,4 +133,3 @@
   </script>
 </body>
 </html>
-

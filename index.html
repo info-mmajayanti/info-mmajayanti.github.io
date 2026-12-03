@@ -91,7 +91,6 @@ layout: null
 
       <nav class="hidden md:flex items-center gap-7 text-sm font-medium text-stone-600">
         <a href="#beranda" class="hover:text-forest-900 transition-colors">Beranda</a>
-        <a href="#berita" class="hover:text-forest-900 transition-colors">Berita & Kegiatan</a>
         <div class="relative" id="profilDropdownWrap">
           <button id="profilDropdownBtn" type="button" class="inline-flex items-center gap-1 hover:text-forest-900 transition-colors cursor-pointer py-2">
             <span>Profil</span>
@@ -113,8 +112,9 @@ layout: null
             </a>
           </div>
         </div>
-        <a href="#galeri" class="hover:text-forest-900 transition-colors">Galeri</a>
+        <a href="#berita" class="hover:text-forest-900 transition-colors">Berita & Kegiatan</a>
         <a href="#ppdb" class="hover:text-forest-900 transition-colors">PPDB</a>
+        <a href="#galeri" class="hover:text-forest-900 transition-colors">Galeri</a>
         <a href="#kontak" class="hover:text-forest-900 transition-colors">Kontak</a>
       </nav>
 
@@ -130,13 +130,13 @@ layout: null
 
     <div id="mobileMenu" class="hidden md:hidden border-t border-cream-300 bg-cream-50 px-4 py-4 space-y-1">
       <a href="#beranda" class="mobile-nav-link block px-3 py-2 rounded-lg text-sm font-medium text-stone-700 hover:bg-cream-100">Beranda</a>
-      <a href="#berita" class="mobile-nav-link block px-3 py-2 rounded-lg text-sm font-medium text-stone-700 hover:bg-cream-100">Berita & Kegiatan</a>
       <div class="px-3 pt-2.5 pb-1 text-[11px] font-semibold uppercase tracking-wider text-gold-600">Profil Sekolah</div>
       <a href="#profil" class="mobile-nav-link block pl-6 pr-3 py-2 rounded-lg text-sm font-medium text-stone-700 hover:bg-cream-100">Ringkasan Profil & Sambutan</a>
       <a href="{{ '/profil-mts/' | relative_url }}" class="mobile-nav-link block pl-6 pr-3 py-2 rounded-lg text-sm font-semibold text-forest-900 hover:bg-forest-50">MTs Masyariqul Anwar</a>
       <a href="{{ '/profil-sma/' | relative_url }}" class="mobile-nav-link block pl-6 pr-3 py-2 rounded-lg text-sm font-semibold text-forest-900 hover:bg-forest-50">SMA Masyariqul Anwar</a>
-      <a href="#galeri" class="mobile-nav-link block px-3 py-2 rounded-lg text-sm font-medium text-stone-700 hover:bg-cream-100">Galeri Foto</a>
+      <a href="#berita" class="mobile-nav-link block px-3 py-2 rounded-lg text-sm font-medium text-stone-700 hover:bg-cream-100">Berita & Kegiatan</a>
       <a href="#ppdb" class="mobile-nav-link block px-3 py-2 rounded-lg text-sm font-medium text-stone-700 hover:bg-cream-100">PPDB</a>
+      <a href="#galeri" class="mobile-nav-link block px-3 py-2 rounded-lg text-sm font-medium text-stone-700 hover:bg-cream-100">Galeri Foto</a>
       <a href="#kontak" class="mobile-nav-link block px-3 py-2 rounded-lg text-sm font-medium text-stone-700 hover:bg-cream-100">Kontak</a>
     </div>
   </header>
@@ -229,41 +229,6 @@ layout: null
               </div>
             </div>
           {% endif %}
-        </div>
-      </div>
-    </section>
-
-    <!-- Berita & Kegiatan Section -->
-    <section id="berita" class="py-16 sm:py-24 px-4 sm:px-6 bg-cream-50 border-y border-cream-300/70 scroll-mt-20">
-      <div class="max-w-6xl mx-auto">
-        <div class="max-w-2xl mb-10">
-          <div class="text-xs font-semibold uppercase tracking-[0.16em] text-gold-600 mb-2">Portal Informasi</div>
-          <h2 class="text-2xl sm:text-4xl font-bold text-forest-900 tracking-tight">Berita & Kegiatan Sekolah</h2>
-          <p class="mt-3 text-sm sm:text-base text-stone-600 leading-relaxed">Dokumentasi aktivitas, prestasi siswa, dan pengumuman resmi terbaru.</p>
-        </div>
-
-        <!-- Filter & Search -->
-        <div class="flex flex-col sm:flex-row items-stretch sm:items-center justify-between gap-4 mb-9">
-          <div id="categoryFilters" class="flex flex-wrap gap-2">
-            <button type="button" data-category="Semua" class="cat-btn px-4 py-2 rounded-lg text-xs sm:text-sm font-semibold bg-forest-900 text-cream-50 transition-colors cursor-pointer">Semua</button>
-            <button type="button" data-category="Kegiatan" class="cat-btn px-4 py-2 rounded-lg text-xs sm:text-sm font-medium bg-cream-100 text-stone-600 border border-cream-300 hover:text-forest-900 transition-colors cursor-pointer">Kegiatan</button>
-            <button type="button" data-category="Prestasi" class="cat-btn px-4 py-2 rounded-lg text-xs sm:text-sm font-medium bg-cream-100 text-stone-600 border border-cream-300 hover:text-forest-900 transition-colors cursor-pointer">Prestasi</button>
-            <button type="button" data-category="Pengumuman" class="cat-btn px-4 py-2 rounded-lg text-xs sm:text-sm font-medium bg-cream-100 text-stone-600 border border-cream-300 hover:text-forest-900 transition-colors cursor-pointer">Pengumuman</button>
-            <button type="button" data-category="PPDB" class="cat-btn px-4 py-2 rounded-lg text-xs sm:text-sm font-medium bg-cream-100 text-stone-600 border border-cream-300 hover:text-forest-900 transition-colors cursor-pointer">PPDB</button>
-          </div>
-          <div class="relative sm:w-64">
-            <i data-lucide="search" class="w-4 h-4 text-stone-400 absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none"></i>
-            <input id="newsSearchInput" type="text" placeholder="Cari berita..." class="w-full pl-10 pr-4 py-2 rounded-lg bg-cream-100 border border-cream-300 text-sm text-stone-800 placeholder:text-stone-400 focus:outline-none focus:ring-2 focus:ring-forest-900/15 focus:border-forest-900" />
-          </div>
-        </div>
-
-        <div id="newsGrid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-7"></div>
-
-        <div id="emptyNewsState" class="hidden text-center py-14 bg-cream-100 rounded-xl border border-dashed border-cream-300">
-          <p class="text-sm font-medium text-stone-600">Belum ada berita pada kategori atau kata kunci ini.</p>
-          <button id="resetFilterBtn" type="button" class="mt-4 px-4 py-2 rounded-lg bg-cream-50 border border-cream-300 text-xs font-semibold text-forest-900 hover:bg-cream-200 cursor-pointer">
-            Tampilkan Semua Berita
-          </button>
         </div>
       </div>
     </section>
@@ -369,28 +334,99 @@ layout: null
       </div>
     </section>
 
-    <!-- Galeri Foto Kegiatan Section -->
-    <section id="galeri" class="py-16 sm:py-24 px-4 sm:px-6 bg-cream-50 border-t border-cream-300/70 scroll-mt-20">
-      <div class="max-w-6xl mx-auto">
-        <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-6 mb-10">
-          <div class="max-w-xl">
-            <div class="text-xs font-semibold uppercase tracking-[0.16em] text-gold-600 mb-2">Dokumentasi</div>
-            <h2 class="text-2xl sm:text-4xl font-bold text-forest-900 tracking-tight">Galeri Foto Kegiatan</h2>
-            <p class="mt-3 text-sm sm:text-base text-stone-600 leading-relaxed">Momen aktivitas belajar, prestasi, ekstrakurikuler, dan suasana sekolah.</p>
+    <!-- Mengapa Memilih Kami Section -->
+    <section id="keunggulan" class="py-16 sm:py-24 px-4 sm:px-6 bg-cream-100 scroll-mt-20">
+      <div class="max-w-5xl mx-auto">
+        <div class="text-center max-w-2xl mx-auto mb-12">
+          <div class="text-xs font-semibold uppercase tracking-[0.18em] text-gold-600 mb-2.5">
+            {{ s.keunggulan_label | default: "THE MASYARIQUL ANWAR EXPERIENCE" }}
           </div>
-          <div id="galleryFilters" class="flex flex-wrap gap-2">
-            <button type="button" data-gcat="Semua" class="gcat-btn px-4 py-2 rounded-lg text-xs sm:text-sm font-semibold bg-forest-900 text-cream-50 transition-colors cursor-pointer">Semua</button>
-            <button type="button" data-gcat="Kegiatan" class="gcat-btn px-4 py-2 rounded-lg text-xs sm:text-sm font-medium bg-cream-100 text-stone-600 border border-cream-300 hover:text-forest-900 transition-colors cursor-pointer">Kegiatan</button>
-            <button type="button" data-gcat="Prestasi" class="gcat-btn px-4 py-2 rounded-lg text-xs sm:text-sm font-medium bg-cream-100 text-stone-600 border border-cream-300 hover:text-forest-900 transition-colors cursor-pointer">Prestasi</button>
-            <button type="button" data-gcat="Fasilitas" class="gcat-btn px-4 py-2 rounded-lg text-xs sm:text-sm font-medium bg-cream-100 text-stone-600 border border-cream-300 hover:text-forest-900 transition-colors cursor-pointer">Fasilitas</button>
-            <button type="button" data-gcat="Ekskul" class="gcat-btn px-4 py-2 rounded-lg text-xs sm:text-sm font-medium bg-cream-100 text-stone-600 border border-cream-300 hover:text-forest-900 transition-colors cursor-pointer">Ekskul</button>
+          <h2 class="text-2xl sm:text-4xl font-bold text-forest-900 tracking-tight">
+            {{ s.keunggulan_judul | default: "Mengapa Memilih Kami?" }}
+          </h2>
+          <p class="mt-3 text-sm sm:text-base text-stone-600 leading-relaxed">
+            {{ s.keunggulan_subjudul | default: "Pendidikan yang melampaui ruang kelas." }}
+          </p>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-5 sm:gap-6">
+          {% if s.keunggulan and s.keunggulan.size > 0 %}
+            {% for item in s.keunggulan %}
+            <div class="bg-white rounded-2xl p-7 border border-[#DDD3BE] shadow-soft hover:shadow-soft-lg hover:border-forest-900/35 transition-all">
+              <div class="text-forest-900 mb-4">
+                <i data-lucide="{{ item.ikon | default: 'sparkles' }}" class="w-6 h-6"></i>
+              </div>
+              <h3 class="font-heading font-bold text-forest-900 text-lg sm:text-[19px] leading-snug">{{ item.judul }}</h3>
+              <p class="mt-2.5 text-sm sm:text-[15px] text-stone-600 leading-relaxed text-left">{{ item.deskripsi }}</p>
+            </div>
+            {% endfor %}
+          {% else %}
+            <div class="bg-white rounded-2xl p-7 border border-[#DDD3BE] shadow-soft hover:shadow-soft-lg hover:border-forest-900/35 transition-all">
+              <div class="text-forest-900 mb-4"><i data-lucide="book-open" class="w-6 h-6"></i></div>
+              <h3 class="font-heading font-bold text-forest-900 text-lg sm:text-[19px] leading-snug">Pendidikan Berbasis Islam</h3>
+              <p class="mt-2.5 text-sm sm:text-[15px] text-stone-600 leading-relaxed text-left">Integrasi ilmu pengetahuan dan nilai-nilai keislaman.</p>
+            </div>
+            <div class="bg-white rounded-2xl p-7 border border-[#DDD3BE] shadow-soft hover:shadow-soft-lg hover:border-forest-900/35 transition-all">
+              <div class="text-forest-900 mb-4"><i data-lucide="monitor" class="w-6 h-6"></i></div>
+              <h3 class="font-heading font-bold text-forest-900 text-lg sm:text-[19px] leading-snug">Literasi Digital</h3>
+              <p class="mt-2.5 text-sm sm:text-[15px] text-stone-600 leading-relaxed text-left">Mempersiapkan siswa menghadapi perkembangan teknologi.</p>
+            </div>
+            <div class="bg-white rounded-2xl p-7 border border-[#DDD3BE] shadow-soft hover:shadow-soft-lg hover:border-forest-900/35 transition-all">
+              <div class="text-forest-900 mb-4"><i data-lucide="trophy" class="w-6 h-6"></i></div>
+              <h3 class="font-heading font-bold text-forest-900 text-lg sm:text-[19px] leading-snug">Pengembangan Prestasi</h3>
+              <p class="mt-2.5 text-sm sm:text-[15px] text-stone-600 leading-relaxed text-left">Mendorong potensi akademik dan nonakademik siswa.</p>
+            </div>
+            <div class="bg-white rounded-2xl p-7 border border-[#DDD3BE] shadow-soft hover:shadow-soft-lg hover:border-forest-900/35 transition-all">
+              <div class="text-forest-900 mb-4"><i data-lucide="users" class="w-6 h-6"></i></div>
+              <h3 class="font-heading font-bold text-forest-900 text-lg sm:text-[19px] leading-snug">Pembinaan Karakter</h3>
+              <p class="mt-2.5 text-sm sm:text-[15px] text-stone-600 leading-relaxed text-left">Menumbuhkan kedisiplinan, tanggung jawab, dan kepemimpinan.</p>
+            </div>
+            <div class="bg-white rounded-2xl p-7 border border-[#DDD3BE] shadow-soft hover:shadow-soft-lg hover:border-forest-900/35 transition-all">
+              <div class="text-forest-900 mb-4"><i data-lucide="heart-handshake" class="w-6 h-6"></i></div>
+              <h3 class="font-heading font-bold text-forest-900 text-lg sm:text-[19px] leading-snug">Lingkungan Suportif</h3>
+              <p class="mt-2.5 text-sm sm:text-[15px] text-stone-600 leading-relaxed text-left">Membangun lingkungan belajar yang nyaman dan positif.</p>
+            </div>
+            <div class="bg-white rounded-2xl p-7 border border-[#DDD3BE] shadow-soft hover:shadow-soft-lg hover:border-forest-900/35 transition-all">
+              <div class="text-forest-900 mb-4"><i data-lucide="sparkles" class="w-6 h-6"></i></div>
+              <h3 class="font-heading font-bold text-forest-900 text-lg sm:text-[19px] leading-snug">Pembelajaran Kreatif</h3>
+              <p class="mt-2.5 text-sm sm:text-[15px] text-stone-600 leading-relaxed text-left">Mengembangkan pengalaman belajar yang aktif dan bermakna.</p>
+            </div>
+          {% endif %}
+        </div>
+      </div>
+    </section>
+
+    <!-- Berita & Kegiatan Section -->
+    <section id="berita" class="py-16 sm:py-24 px-4 sm:px-6 bg-cream-50 border-y border-cream-300/70 scroll-mt-20">
+      <div class="max-w-6xl mx-auto">
+        <div class="max-w-2xl mb-10">
+          <div class="text-xs font-semibold uppercase tracking-[0.16em] text-gold-600 mb-2">Portal Informasi</div>
+          <h2 class="text-2xl sm:text-4xl font-bold text-forest-900 tracking-tight">Berita & Kegiatan Sekolah</h2>
+          <p class="mt-3 text-sm sm:text-base text-stone-600 leading-relaxed">Dokumentasi aktivitas, prestasi siswa, dan pengumuman resmi terbaru.</p>
+        </div>
+
+        <!-- Filter & Search -->
+        <div class="flex flex-col sm:flex-row items-stretch sm:items-center justify-between gap-4 mb-9">
+          <div id="categoryFilters" class="flex flex-wrap gap-2">
+            <button type="button" data-category="Semua" class="cat-btn px-4 py-2 rounded-lg text-xs sm:text-sm font-semibold bg-forest-900 text-cream-50 transition-colors cursor-pointer">Semua</button>
+            <button type="button" data-category="Kegiatan" class="cat-btn px-4 py-2 rounded-lg text-xs sm:text-sm font-medium bg-cream-100 text-stone-600 border border-cream-300 hover:text-forest-900 transition-colors cursor-pointer">Kegiatan</button>
+            <button type="button" data-category="Prestasi" class="cat-btn px-4 py-2 rounded-lg text-xs sm:text-sm font-medium bg-cream-100 text-stone-600 border border-cream-300 hover:text-forest-900 transition-colors cursor-pointer">Prestasi</button>
+            <button type="button" data-category="Pengumuman" class="cat-btn px-4 py-2 rounded-lg text-xs sm:text-sm font-medium bg-cream-100 text-stone-600 border border-cream-300 hover:text-forest-900 transition-colors cursor-pointer">Pengumuman</button>
+            <button type="button" data-category="PPDB" class="cat-btn px-4 py-2 rounded-lg text-xs sm:text-sm font-medium bg-cream-100 text-stone-600 border border-cream-300 hover:text-forest-900 transition-colors cursor-pointer">PPDB</button>
+          </div>
+          <div class="relative sm:w-64">
+            <i data-lucide="search" class="w-4 h-4 text-stone-400 absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none"></i>
+            <input id="newsSearchInput" type="text" placeholder="Cari berita..." class="w-full pl-10 pr-4 py-2 rounded-lg bg-cream-100 border border-cream-300 text-sm text-stone-800 placeholder:text-stone-400 focus:outline-none focus:ring-2 focus:ring-forest-900/15 focus:border-forest-900" />
           </div>
         </div>
 
-        <div id="galleryGrid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6"></div>
-        <div id="emptyGalleryState" class="hidden text-center py-12 bg-cream-100 rounded-xl border border-dashed border-cream-300">
-          <i data-lucide="images" class="w-7 h-7 text-stone-400 mx-auto mb-2"></i>
-          <p class="text-sm font-medium text-stone-600">Belum ada foto pada kategori ini.</p>
+        <div id="newsGrid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-7"></div>
+
+        <div id="emptyNewsState" class="hidden text-center py-14 bg-cream-100 rounded-xl border border-dashed border-cream-300">
+          <p class="text-sm font-medium text-stone-600">Belum ada berita pada kategori atau kata kunci ini.</p>
+          <button id="resetFilterBtn" type="button" class="mt-4 px-4 py-2 rounded-lg bg-cream-50 border border-cream-300 text-xs font-semibold text-forest-900 hover:bg-cream-200 cursor-pointer">
+            Tampilkan Semua Berita
+          </button>
         </div>
       </div>
     </section>
@@ -489,6 +525,32 @@ layout: null
               </div>
             {% endif %}
           </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Galeri Foto Kegiatan Section -->
+    <section id="galeri" class="py-16 sm:py-24 px-4 sm:px-6 bg-cream-50 border-t border-cream-300/70 scroll-mt-20">
+      <div class="max-w-6xl mx-auto">
+        <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-6 mb-10">
+          <div class="max-w-xl">
+            <div class="text-xs font-semibold uppercase tracking-[0.16em] text-gold-600 mb-2">Dokumentasi</div>
+            <h2 class="text-2xl sm:text-4xl font-bold text-forest-900 tracking-tight">Galeri Foto Kegiatan</h2>
+            <p class="mt-3 text-sm sm:text-base text-stone-600 leading-relaxed">Momen aktivitas belajar, prestasi, ekstrakurikuler, dan suasana sekolah.</p>
+          </div>
+          <div id="galleryFilters" class="flex flex-wrap gap-2">
+            <button type="button" data-gcat="Semua" class="gcat-btn px-4 py-2 rounded-lg text-xs sm:text-sm font-semibold bg-forest-900 text-cream-50 transition-colors cursor-pointer">Semua</button>
+            <button type="button" data-gcat="Kegiatan" class="gcat-btn px-4 py-2 rounded-lg text-xs sm:text-sm font-medium bg-cream-100 text-stone-600 border border-cream-300 hover:text-forest-900 transition-colors cursor-pointer">Kegiatan</button>
+            <button type="button" data-gcat="Prestasi" class="gcat-btn px-4 py-2 rounded-lg text-xs sm:text-sm font-medium bg-cream-100 text-stone-600 border border-cream-300 hover:text-forest-900 transition-colors cursor-pointer">Prestasi</button>
+            <button type="button" data-gcat="Fasilitas" class="gcat-btn px-4 py-2 rounded-lg text-xs sm:text-sm font-medium bg-cream-100 text-stone-600 border border-cream-300 hover:text-forest-900 transition-colors cursor-pointer">Fasilitas</button>
+            <button type="button" data-gcat="Ekskul" class="gcat-btn px-4 py-2 rounded-lg text-xs sm:text-sm font-medium bg-cream-100 text-stone-600 border border-cream-300 hover:text-forest-900 transition-colors cursor-pointer">Ekskul</button>
+          </div>
+        </div>
+
+        <div id="galleryGrid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6"></div>
+        <div id="emptyGalleryState" class="hidden text-center py-12 bg-cream-100 rounded-xl border border-dashed border-cream-300">
+          <i data-lucide="images" class="w-7 h-7 text-stone-400 mx-auto mb-2"></i>
+          <p class="text-sm font-medium text-stone-600">Belum ada foto pada kategori ini.</p>
         </div>
       </div>
     </section>

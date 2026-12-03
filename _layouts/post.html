@@ -4,126 +4,135 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>{{ page.title }} — {{ site.data.sekolah.nama_sekolah | default: site.title }}</title>
-  <link rel="icon" type="image/png" href="{{ site.data.sekolah.logo_sekolah | default: '/assets/images/logo-sekolah.PNG' | relative_url }}" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
   <script src="https://cdn.tailwindcss.com/3.4.17"></script>
   <script src="https://unpkg.com/lucide@0.460.0/dist/umd/lucide.min.js"></script>
   <script>
     tailwind.config = {
       theme: {
         extend: {
-          fontFamily: { sans: ['Inter', 'system-ui', 'sans-serif'] },
+          fontFamily: {
+            sans: ['"Plus Jakarta Sans"', 'system-ui', 'sans-serif'],
+            serif: ['"Playfair Display"', 'Georgia', 'serif'],
+          },
           colors: {
-            kemenag: {
-              950: '#062C17',
-              900: '#0B4625',
-              800: '#0F5A30',
-              700: '#15803D',
-              600: '#16A34A'
+            forest: {
+              950: '#09261C',
+              900: '#0F3D2E',
+              800: '#16503D',
+              700: '#1F634C',
+              50: '#F1F6F3',
             },
             cream: {
-              50: '#FAF8F2',
-              100: '#F3EFE4',
-              200: '#E7E2D5'
+              50: '#FDFBF7',
+              100: '#FAF7F0',
+              200: '#F2ECE0',
+              300: '#E6DEC8',
             },
             gold: {
-              400: '#E0B84C',
-              500: '#C59B27',
-              600: '#A67F1B'
+              300: '#E2C687',
+              500: '#C5A059',
+              600: '#A9833E',
+              50: '#FAF5E8',
             }
+          },
+          boxShadow: {
+            soft: '0 2px 14px rgba(15, 61, 46, 0.05)',
+            'soft-lg': '0 10px 30px rgba(15, 61, 46, 0.08)',
           }
         }
       }
     };
   </script>
   <style>
-    body { font-family: 'Inter', system-ui, -apple-system, sans-serif; }
-    .article-content p { margin-bottom: 1.2rem; line-height: 1.85; color: #334155; }
-    .article-content h2, .article-content h3 { font-weight: 700; color: #0B4625; margin-top: 1.6rem; margin-bottom: 0.65rem; text-align: left; }
-    .article-content ul { list-style: disc; padding-left: 1.4rem; margin-bottom: 1.2rem; color: #334155; }
-    .article-content ol { list-style: decimal; padding-left: 1.4rem; margin-bottom: 1.2rem; color: #334155; }
-    .article-content img { border-radius: 0.75rem; margin: 1.25rem auto; max-width: 100%; height: auto; }
+    body { font-family: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif; }
+    h1, h2, .font-heading { font-family: 'Playfair Display', Georgia, serif; }
+    .article-content p { margin-bottom: 1.25rem; line-height: 1.9; color: #44403C; }
+    .article-content h2, .article-content h3 { font-family: 'Playfair Display', Georgia, serif; font-weight: 700; color: #0F3D2E; margin-top: 1.75rem; margin-bottom: 0.7rem; text-align: left; }
+    .article-content ul { list-style: disc; padding-left: 1.4rem; margin-bottom: 1.25rem; color: #44403C; }
+    .article-content ol { list-style: decimal; padding-left: 1.4rem; margin-bottom: 1.25rem; color: #44403C; }
+    .article-content li { margin-bottom: 0.45rem; line-height: 1.8; }
+    .article-content strong { color: #0F3D2E; }
+    .article-content img { border-radius: 0.75rem; margin: 1.5rem auto; max-width: 100%; height: auto; }
   </style>
 </head>
-<body class="bg-cream-50 text-slate-800 antialiased selection:bg-kemenag-900/15 selection:text-kemenag-900">
+<body class="bg-cream-100 text-stone-700 antialiased selection:bg-forest-50 selection:text-forest-900">
 
   {% assign align = page.text_align | default: "justify" %}
   {% assign penulis = page.author | default: "Tim Humas Sekolah" %}
 
-  <header class="sticky top-0 z-40 bg-cream-50/95 backdrop-blur-md border-b border-cream-200">
-    <div class="max-w-5xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between gap-4">
-      <a href="{{ '/' | relative_url }}" class="flex items-center gap-3 group">
-        <img
-          src="{{ site.data.sekolah.logo_sekolah | default: '/assets/images/logo-sekolah.PNG' | relative_url }}"
-          alt="Logo {{ site.data.sekolah.nama_sekolah | default: site.title }}"
-          class="w-10 h-10 object-contain shrink-0 transition-transform duration-200 group-hover:scale-105"
-        />
+  <header class="sticky top-0 z-40 bg-cream-50/95 backdrop-blur border-b border-cream-300/80">
+    <div class="max-w-5xl mx-auto px-4 sm:px-6 h-20 flex items-center justify-between gap-4">
+      <a href="{{ '/' | relative_url }}" class="flex items-center gap-3.5 group">
+        <div class="w-10 h-10 rounded-xl bg-forest-900 text-gold-300 flex items-center justify-center shadow-soft group-hover:bg-forest-800 transition-colors">
+          <i data-lucide="graduation-cap" class="w-5 h-5"></i>
+        </div>
         <div class="leading-tight">
-          <div class="font-bold text-kemenag-900 text-sm sm:text-base">{{ site.data.sekolah.nama_sekolah | default: site.title }}</div>
-          <div class="text-[11px] text-slate-500 font-medium">{{ site.data.sekolah.subjudul | default: "Website Resmi Sekolah" }}</div>
+          <div class="font-heading font-bold text-forest-900 text-base sm:text-lg tracking-tight">{{ site.data.sekolah.nama_sekolah | default: site.title }}</div>
+          <div class="text-[11px] text-stone-500 font-medium">{{ site.data.sekolah.subjudul | default: "Website Resmi Sekolah" }}</div>
         </div>
       </a>
-      <a href="{{ '/' | relative_url }}#berita" class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-lg bg-cream-100 hover:bg-cream-200 text-kemenag-900 text-xs sm:text-sm font-semibold transition-colors">
+      <a href="{{ '/' | relative_url }}#berita" class="inline-flex items-center gap-2 px-4 py-2 rounded-lg bg-cream-100 hover:bg-cream-200 text-forest-900 border border-cream-300 text-xs sm:text-sm font-semibold transition-colors">
         <i data-lucide="arrow-left" class="w-4 h-4"></i>
         <span>Kembali ke Beranda</span>
       </a>
     </div>
   </header>
 
-  <main class="max-w-3xl mx-auto px-4 sm:px-6 py-8 sm:py-12">
-    <article class="bg-white rounded-2xl border border-cream-200 shadow-xs overflow-hidden">
+  <main class="max-w-3xl mx-auto px-4 sm:px-6 py-10 sm:py-16">
+    <article class="bg-cream-50 rounded-2xl border border-cream-300/90 shadow-soft overflow-hidden">
       {% if page.image %}
-      <div class="w-full bg-cream-100 flex items-center justify-center overflow-hidden">
+      <div class="w-full bg-cream-200 flex items-center justify-center overflow-hidden border-b border-cream-300/60">
         <img src="{{ page.image | relative_url }}" alt="{{ page.title | escape }}" class="w-full h-auto max-h-[540px] object-contain" />
       </div>
       {% endif %}
-      <div class="p-6 sm:p-10">
-        <div class="flex flex-wrap items-center gap-2.5 text-xs mb-3">
-          <span class="px-2.5 py-1 rounded-full font-semibold bg-emerald-50 text-kemenag-800 border border-emerald-200">
+      <div class="p-7 sm:p-12">
+        <div class="flex flex-wrap items-center gap-3 text-xs mb-4">
+          <span class="px-3 py-1 rounded-md font-semibold bg-forest-50 text-forest-900 border border-cream-300">
             {{ page.category | default: "Berita" }}
           </span>
-          <span class="text-slate-500 flex items-center gap-1">
+          <span class="text-stone-500 flex items-center gap-1.5">
             <i data-lucide="calendar" class="w-3.5 h-3.5 text-gold-600"></i>
             <span>{{ page.date | date: "%d %b %Y" }}</span>
           </span>
         </div>
 
-        <h1 class="text-2xl sm:text-3xl font-extrabold text-kemenag-900 leading-snug tracking-tight">
+        <h1 class="text-2xl sm:text-4xl font-bold text-forest-900 leading-snug tracking-tight">
           {{ page.title }}
         </h1>
 
         <!-- Info Penulis di Bawah Judul -->
-        <div class="mt-3.5 flex items-center gap-2 text-xs sm:text-sm text-slate-600">
-          <div class="w-7 h-7 rounded-full bg-kemenag-900/10 text-kemenag-900 flex items-center justify-center shrink-0">
-            <i data-lucide="pen-line" class="w-3.5 h-3.5"></i>
+        <div class="mt-4 flex items-center gap-2.5 text-xs sm:text-sm text-stone-600">
+          <div class="w-7 h-7 rounded-full bg-forest-50 text-forest-900 border border-cream-300 flex items-center justify-center shrink-0">
+            <i data-lucide="pen-line" class="w-3.5 h-3.5 text-gold-600"></i>
           </div>
-          <span>Ditulis oleh <strong class="text-kemenag-900 font-semibold">{{ penulis }}</strong></span>
+          <span>Ditulis oleh <strong class="text-forest-900 font-semibold">{{ penulis }}</strong></span>
         </div>
 
-        <div class="mt-6 pt-6 border-t border-cream-100 article-content text-sm sm:text-base {% if align == 'center' %}text-center{% elsif align == 'left' %}text-left{% else %}text-justify{% endif %}">
+        <div class="mt-8 pt-8 border-t border-cream-200 article-content text-sm sm:text-[16px] {% if align == 'center' %}text-center{% elsif align == 'left' %}text-left{% else %}text-justify{% endif %}">
           {{ content }}
         </div>
 
         <!-- Kotak Penulis di Bagian Bawah Tulisan -->
-        <div class="mt-8 p-4 rounded-xl bg-cream-50 border border-cream-200 flex items-center gap-3.5">
-          <div class="w-10 h-10 rounded-full bg-kemenag-900 text-gold-400 flex items-center justify-center shrink-0">
+        <div class="mt-10 p-5 rounded-xl bg-cream-100 border border-cream-300/80 flex items-center gap-4">
+          <div class="w-11 h-11 rounded-full bg-forest-900 text-gold-300 flex items-center justify-center shrink-0">
             <i data-lucide="user-round" class="w-5 h-5"></i>
           </div>
           <div class="text-xs sm:text-sm">
-            <div class="text-gold-600 text-[11px] uppercase tracking-wider font-semibold">Penulis</div>
-            <div class="font-bold text-kemenag-900">{{ penulis }}</div>
+            <div class="text-gold-600 text-[11px] uppercase tracking-[0.14em] font-semibold">Penulis</div>
+            <div class="font-heading font-bold text-forest-900 text-base mt-0.5">{{ penulis }}</div>
           </div>
         </div>
 
-        <div class="mt-6 pt-6 border-t border-cream-100 flex flex-wrap items-center justify-between gap-3">
-          <a href="{{ '/' | relative_url }}#berita" class="inline-flex items-center gap-1.5 text-sm font-semibold text-kemenag-700 hover:text-kemenag-900 transition-colors">
+        <div class="mt-8 pt-6 border-t border-cream-200 flex flex-wrap items-center justify-between gap-3">
+          <a href="{{ '/' | relative_url }}#berita" class="inline-flex items-center gap-1.5 text-sm font-semibold text-forest-900 hover:text-gold-600 transition-colors">
             <i data-lucide="arrow-left" class="w-4 h-4"></i>
             <span>Lihat Berita Lainnya</span>
           </a>
-          <button id="shareBtn" type="button" class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-lg bg-cream-100 hover:bg-cream-200 text-kemenag-900 text-xs font-semibold cursor-pointer transition-colors">
-            <i data-lucide="share-2" class="w-3.5 h-3.5"></i>
+          <button id="shareBtn" type="button" class="inline-flex items-center gap-1.5 px-4 py-2 rounded-lg bg-cream-100 hover:bg-cream-200 text-forest-900 border border-cream-300 text-xs font-semibold cursor-pointer transition-colors">
+            <i data-lucide="share-2" class="w-3.5 h-3.5 text-gold-600"></i>
             <span id="shareLabel">Salin Tautan Berita</span>
           </button>
         </div>
@@ -131,7 +140,7 @@
     </article>
   </main>
 
-  <footer class="bg-white border-t border-cream-200 py-6 px-4 text-center text-xs text-slate-500">
+  <footer class="bg-cream-50 border-t border-cream-300 py-8 px-4 text-center text-xs text-stone-500">
     © {{ "now" | date: "%Y" }} {{ site.data.sekolah.nama_sekolah | default: site.title }}
   </footer>
 

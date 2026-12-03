@@ -2,7 +2,7 @@
 title: Ketika Pahlawan Tanpa Tanda Jasa Diubah Menjadi Pembangun Insan Cendekia
 date: 2026-12-01
 category: Kegiatan
-image: /assets/images/file_0000000067b88211a38dcd8026987dd5.png
+image: /assets/images/Gemini_Generated_Image_8j6cnx8j6cnx8j6c.jpeg
 author: Ocit Abdurrosyid Siddiq
 text_align: justify
 ---

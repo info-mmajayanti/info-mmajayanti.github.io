@@ -83,8 +83,9 @@ layout: null
     <div class="max-w-6xl mx-auto px-4 sm:px-6 h-20 flex items-center justify-between gap-4">
       <a href="#beranda" class="flex items-center gap-3.5 group">
         <img
-          src="{{ '/assets/images/logomma.png?v=2' | relative_url }}"
-          alt="Logo {{ s.nama_sekolah | default: site.title }}"
+          src="{{ site.data.sekolah.logo_sekolah | default: '/assets/images/logomma.png?v=2' | relative_url }}"
+          alt="Logo {{ site.data.sekolah.nama_sekolah | default: site.title }}"
+          onerror="if(!this.dataset.t1){this.dataset.t1=1;this.src='/assets/logomma.png';}else if(!this.dataset.t2){this.dataset.t2=1;this.src='/asset/media/logomma.png';}else if(!this.dataset.t3){this.dataset.t3=1;this.src='/assets/images/logomma.png?v=2';}"
           class="w-11 h-11 rounded-xl object-contain bg-white p-1 border border-cream-300 shadow-soft shrink-0"
         />
         <div class="leading-tight">
@@ -267,7 +268,7 @@ layout: null
               </div>
             </div>
 
-            <!-- Visi & Fokus -->
+            <!-- Visi & Fokus disusun vertikal agar tidak sempit & tidak ada spasi renggang -->
             <div class="p-5 rounded-xl bg-cream-100 border border-[#DFD6C2] space-y-4 text-xs sm:text-[13px]">
               <div>
                 <div class="font-bold text-forest-900 mb-1 uppercase tracking-wider text-[11px] flex items-center gap-2">
@@ -338,62 +339,76 @@ layout: null
       </div>
     </section>
 
-    <!-- Mengapa Memilih Kami Section -->
-    <section id="keunggulan" class="py-10 sm:py-14 px-4 sm:px-6 bg-cream-100 scroll-mt-20">
-      <div class="max-w-5xl mx-auto">
-        <div class="text-center max-w-2xl mx-auto mb-8">
-          <div class="text-xs font-semibold uppercase tracking-[0.18em] text-gold-600 mb-2.5">
+    <!-- Mengapa Memilih Kami Section (Ringkas 3 Kolom x 2 Baris, Sejajar max-w-6xl) -->
+    <section id="keunggulan" class="py-8 sm:py-12 px-4 sm:px-6 bg-cream-100 scroll-mt-20">
+      <div class="max-w-6xl mx-auto">
+        <div class="text-center max-w-xl mx-auto mb-6">
+          <div class="text-[11px] font-semibold uppercase tracking-[0.18em] text-gold-600 mb-1.5">
             {{ s.keunggulan_label | default: "THE MASYARIQUL ANWAR EXPERIENCE" }}
           </div>
-          <h2 class="text-2xl sm:text-4xl font-bold text-forest-900 tracking-tight">
+          <h2 class="text-2xl sm:text-3xl font-bold text-forest-900 tracking-tight">
             {{ s.keunggulan_judul | default: "Mengapa Memilih Kami?" }}
           </h2>
-          <p class="mt-3 text-sm sm:text-base text-stone-600 leading-relaxed">
+          <p class="mt-2 text-xs sm:text-sm text-stone-600">
             {{ s.keunggulan_subjudul | default: "Pendidikan yang melampaui ruang kelas." }}
           </p>
         </div>
 
-        <div class="grid grid-cols-1 md:grid-cols-2 gap-5 sm:gap-6">
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
           {% if s.keunggulan and s.keunggulan.size > 0 %}
             {% for item in s.keunggulan %}
-            <div class="bg-white rounded-2xl p-7 border border-[#DDD3BE] shadow-soft hover:shadow-soft-lg hover:border-forest-900/35 transition-all">
-              <div class="text-forest-900 mb-4">
-                <i data-lucide="{{ item.ikon | default: 'sparkles' }}" class="w-6 h-6"></i>
+            <div class="bg-white rounded-xl p-5 border border-[#DDD3BE] shadow-soft hover:shadow-soft-lg hover:border-forest-900/35 transition-all">
+              <div class="flex items-center gap-3 mb-2.5">
+                <div class="w-8 h-8 rounded-lg bg-forest-50 text-forest-900 flex items-center justify-center shrink-0">
+                  <i data-lucide="{{ item.ikon | default: 'sparkles' }}" class="w-4 h-4"></i>
+                </div>
+                <h3 class="font-heading font-bold text-forest-900 text-base leading-snug">{{ item.judul }}</h3>
               </div>
-              <h3 class="font-heading font-bold text-forest-900 text-lg sm:text-[19px] leading-snug">{{ item.judul }}</h3>
-              <p class="mt-2.5 text-sm sm:text-[15px] text-stone-600 leading-relaxed text-left">{{ item.deskripsi }}</p>
+              <p class="text-xs sm:text-sm text-stone-600 leading-relaxed text-left">{{ item.deskripsi }}</p>
             </div>
             {% endfor %}
           {% else %}
-            <div class="bg-white rounded-2xl p-7 border border-[#DDD3BE] shadow-soft hover:shadow-soft-lg hover:border-forest-900/35 transition-all">
-              <div class="text-forest-900 mb-4"><i data-lucide="book-open" class="w-6 h-6"></i></div>
-              <h3 class="font-heading font-bold text-forest-900 text-lg sm:text-[19px] leading-snug">Pendidikan Berbasis Islam</h3>
-              <p class="mt-2.5 text-sm sm:text-[15px] text-stone-600 leading-relaxed text-left">Integrasi ilmu pengetahuan dan nilai-nilai keislaman.</p>
+            <div class="bg-white rounded-xl p-5 border border-[#DDD3BE] shadow-soft hover:shadow-soft-lg hover:border-forest-900/35 transition-all">
+              <div class="flex items-center gap-3 mb-2.5">
+                <div class="w-8 h-8 rounded-lg bg-forest-50 text-forest-900 flex items-center justify-center shrink-0"><i data-lucide="book-open" class="w-4 h-4"></i></div>
+                <h3 class="font-heading font-bold text-forest-900 text-base leading-snug">Pendidikan Berbasis Islam</h3>
+              </div>
+              <p class="text-xs sm:text-sm text-stone-600 leading-relaxed text-left">Integrasi ilmu pengetahuan dan nilai-nilai keislaman.</p>
             </div>
-            <div class="bg-white rounded-2xl p-7 border border-[#DDD3BE] shadow-soft hover:shadow-soft-lg hover:border-forest-900/35 transition-all">
-              <div class="text-forest-900 mb-4"><i data-lucide="monitor" class="w-6 h-6"></i></div>
-              <h3 class="font-heading font-bold text-forest-900 text-lg sm:text-[19px] leading-snug">Literasi Digital</h3>
-              <p class="mt-2.5 text-sm sm:text-[15px] text-stone-600 leading-relaxed text-left">Mempersiapkan siswa menghadapi perkembangan teknologi.</p>
+            <div class="bg-white rounded-xl p-5 border border-[#DDD3BE] shadow-soft hover:shadow-soft-lg hover:border-forest-900/35 transition-all">
+              <div class="flex items-center gap-3 mb-2.5">
+                <div class="w-8 h-8 rounded-lg bg-forest-50 text-forest-900 flex items-center justify-center shrink-0"><i data-lucide="monitor" class="w-4 h-4"></i></div>
+                <h3 class="font-heading font-bold text-forest-900 text-base leading-snug">Literasi Digital</h3>
+              </div>
+              <p class="text-xs sm:text-sm text-stone-600 leading-relaxed text-left">Mempersiapkan siswa menghadapi perkembangan teknologi.</p>
             </div>
-            <div class="bg-white rounded-2xl p-7 border border-[#DDD3BE] shadow-soft hover:shadow-soft-lg hover:border-forest-900/35 transition-all">
-              <div class="text-forest-900 mb-4"><i data-lucide="trophy" class="w-6 h-6"></i></div>
-              <h3 class="font-heading font-bold text-forest-900 text-lg sm:text-[19px] leading-snug">Pengembangan Prestasi</h3>
-              <p class="mt-2.5 text-sm sm:text-[15px] text-stone-600 leading-relaxed text-left">Mendorong potensi akademik dan nonakademik siswa.</p>
+            <div class="bg-white rounded-xl p-5 border border-[#DDD3BE] shadow-soft hover:shadow-soft-lg hover:border-forest-900/35 transition-all">
+              <div class="flex items-center gap-3 mb-2.5">
+                <div class="w-8 h-8 rounded-lg bg-forest-50 text-forest-900 flex items-center justify-center shrink-0"><i data-lucide="trophy" class="w-4 h-4"></i></div>
+                <h3 class="font-heading font-bold text-forest-900 text-base leading-snug">Pengembangan Prestasi</h3>
+              </div>
+              <p class="text-xs sm:text-sm text-stone-600 leading-relaxed text-left">Mendorong potensi akademik dan nonakademik siswa.</p>
             </div>
-            <div class="bg-white rounded-2xl p-7 border border-[#DDD3BE] shadow-soft hover:shadow-soft-lg hover:border-forest-900/35 transition-all">
-              <div class="text-forest-900 mb-4"><i data-lucide="users" class="w-6 h-6"></i></div>
-              <h3 class="font-heading font-bold text-forest-900 text-lg sm:text-[19px] leading-snug">Pembinaan Karakter</h3>
-              <p class="mt-2.5 text-sm sm:text-[15px] text-stone-600 leading-relaxed text-left">Menumbuhkan kedisiplinan, tanggung jawab, dan kepemimpinan.</p>
+            <div class="bg-white rounded-xl p-5 border border-[#DDD3BE] shadow-soft hover:shadow-soft-lg hover:border-forest-900/35 transition-all">
+              <div class="flex items-center gap-3 mb-2.5">
+                <div class="w-8 h-8 rounded-lg bg-forest-50 text-forest-900 flex items-center justify-center shrink-0"><i data-lucide="users" class="w-4 h-4"></i></div>
+                <h3 class="font-heading font-bold text-forest-900 text-base leading-snug">Pembinaan Karakter</h3>
+              </div>
+              <p class="text-xs sm:text-sm text-stone-600 leading-relaxed text-left">Menumbuhkan kedisiplinan, tanggung jawab, dan kepemimpinan.</p>
             </div>
-            <div class="bg-white rounded-2xl p-7 border border-[#DDD3BE] shadow-soft hover:shadow-soft-lg hover:border-forest-900/35 transition-all">
-              <div class="text-forest-900 mb-4"><i data-lucide="heart-handshake" class="w-6 h-6"></i></div>
-              <h3 class="font-heading font-bold text-forest-900 text-lg sm:text-[19px] leading-snug">Lingkungan Suportif</h3>
-              <p class="mt-2.5 text-sm sm:text-[15px] text-stone-600 leading-relaxed text-left">Membangun lingkungan belajar yang nyaman dan positif.</p>
+            <div class="bg-white rounded-xl p-5 border border-[#DDD3BE] shadow-soft hover:shadow-soft-lg hover:border-forest-900/35 transition-all">
+              <div class="flex items-center gap-3 mb-2.5">
+                <div class="w-8 h-8 rounded-lg bg-forest-50 text-forest-900 flex items-center justify-center shrink-0"><i data-lucide="heart-handshake" class="w-4 h-4"></i></div>
+                <h3 class="font-heading font-bold text-forest-900 text-base leading-snug">Lingkungan Suportif</h3>
+              </div>
+              <p class="text-xs sm:text-sm text-stone-600 leading-relaxed text-left">Membangun lingkungan belajar yang nyaman dan positif.</p>
             </div>
-            <div class="bg-white rounded-2xl p-7 border border-[#DDD3BE] shadow-soft hover:shadow-soft-lg hover:border-forest-900/35 transition-all">
-              <div class="text-forest-900 mb-4"><i data-lucide="sparkles" class="w-6 h-6"></i></div>
-              <h3 class="font-heading font-bold text-forest-900 text-lg sm:text-[19px] leading-snug">Pembelajaran Kreatif</h3>
-              <p class="mt-2.5 text-sm sm:text-[15px] text-stone-600 leading-relaxed text-left">Mengembangkan pengalaman belajar yang aktif dan bermakna.</p>
+            <div class="bg-white rounded-xl p-5 border border-[#DDD3BE] shadow-soft hover:shadow-soft-lg hover:border-forest-900/35 transition-all">
+              <div class="flex items-center gap-3 mb-2.5">
+                <div class="w-8 h-8 rounded-lg bg-forest-50 text-forest-900 flex items-center justify-center shrink-0"><i data-lucide="sparkles" class="w-4 h-4"></i></div>
+                <h3 class="font-heading font-bold text-forest-900 text-base leading-snug">Pembelajaran Kreatif</h3>
+              </div>
+              <p class="text-xs sm:text-sm text-stone-600 leading-relaxed text-left">Mengembangkan pengalaman belajar yang aktif dan bermakna.</p>
             </div>
           {% endif %}
         </div>
@@ -607,7 +622,7 @@ layout: null
                   </div>
                   <div>
                     <div class="font-semibold text-forest-900">Telepon / WhatsApp</div>
-                    <a id="waTextLink" href="#" target="_blank" rel="noopener noreferrer" class="text-stone-600 hover:text-forest-900 underline underline-offset-2 mt-0.5 inline-block">{{ s.telepon }}</a>
+                    <div class="text-stone-600 mt-0.5">{{ s.telepon }}</div>
                   </div>
                 </div>
               </div>
@@ -620,14 +635,14 @@ layout: null
                 href="#"
                 target="_blank"
                 rel="noopener noreferrer"
-                class="flex-1 min-w-[155px] inline-flex items-center justify-center gap-2 px-4 py-3 rounded-lg bg-forest-900 hover:bg-forest-800 text-cream-50 text-xs sm:text-sm font-semibold shadow-soft transition-colors"
+                class="flex-1 min-w-[160px] inline-flex items-center justify-center gap-2 px-4 py-3 rounded-lg bg-forest-900 hover:bg-forest-800 text-cream-50 text-xs sm:text-sm font-semibold shadow-soft transition-colors"
               >
                 <i data-lucide="message-circle" class="w-4 h-4 text-gold-300"></i>
                 <span>Chat WhatsApp</span>
               </a>
               <a
                 href="mailto:{{ s.email }}?subject=Informasi%20Sekolah%20Masyariqul%20Anwar%20Gintung"
-                class="flex-1 min-w-[135px] inline-flex items-center justify-center gap-2 px-4 py-3 rounded-lg bg-cream-100 hover:bg-cream-200 text-forest-900 border border-[#D8CEB8] text-xs sm:text-sm font-semibold transition-colors"
+                class="flex-1 min-w-[140px] inline-flex items-center justify-center gap-2 px-4 py-3 rounded-lg bg-cream-100 hover:bg-cream-200 text-forest-900 border border-[#D8CEB8] text-xs sm:text-sm font-semibold transition-colors"
               >
                 <i data-lucide="mail" class="w-4 h-4 text-gold-600"></i>
                 <span>Kirim Email</span>
@@ -637,9 +652,9 @@ layout: null
 
           <!-- Peta Google Maps -->
           <div class="lg:col-span-7 flex flex-col gap-3">
-            <div class="w-full h-72 sm:h-80 lg:h-full min-h-[320px] rounded-xl overflow-hidden border border-[#D8CEB8] bg-cream-100">
+            <div class="w-full h-72 sm:h-80 lg:h-full min-h-[300px] rounded-xl overflow-hidden border border-[#D8CEB8] bg-cream-100">
               <iframe
-                title="Peta Lokasi SMA Masyariqul Anwar Gintung Jayanti-Tangerang"
+                title="Peta Lokasi Masyariqul Anwar Gintung"
                 src="https://maps.google.com/maps?q=SMA+Masyariqul+Anwar+Gintung+Jayanti-Tangerang,+Pasir+Gintung,+Kec.+Jayanti,+Kabupaten+Tangerang&hl=id&z=17&output=embed"
                 class="w-full h-full border-0"
                 loading="lazy"
@@ -648,7 +663,7 @@ layout: null
               ></iframe>
             </div>
             <div class="flex flex-wrap items-center justify-between gap-2 text-xs text-stone-500">
-              <span>Jl. Daar El-Qolam No. 25, Pasir Gintung, Kec. Jayanti, Kab. Tangerang</span>
+              <span>Titik Lokasi: Masyariqul Anwar Gintung, Kec. Jayanti, Kab. Tangerang</span>
               <a
                 href="https://maps.app.goo.gl/pknFTCUQTHsScoc2A"
                 target="_blank"
@@ -733,7 +748,7 @@ layout: null
     }
 
     function escapeHtml(str) {
-      return String(str || '').replace(/&/g, '&').replace(/</g, '<').replace(/>/g, '>').replace(/"/g, '"');
+      return String(str || '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
     }
 
     function renderNews() {
@@ -795,7 +810,20 @@ layout: null
       document.querySelectorAll('.cat-btn').forEach((b) => {
         b.className = 'cat-btn ' + (b.dataset.category === activeCategory ? btnActiveClass : btnIdleClass);
       });
-      renderNews();
+      const rawPhone = {{ s.telepon | default: "" | jsonify }};
+    const waDigits = String(rawPhone || '').replace(/[^0-9]/g, '');
+    const waNormalized = waDigits.startsWith('0') ? ('62' + waDigits.slice(1)) : waDigits;
+    const waText = encodeURIComponent('Assalamualaikum, saya ingin menanyakan informasi mengenai Masyariqul Anwar Gintung.');
+    const waHref = waNormalized.length >= 9 ? `https://wa.me/${waNormalized}?text=${waText}` : '#kontak';
+    ['waContactBtn', 'waFloatBtn'].forEach((id) => {
+      const el = document.getElementById(id);
+      if (el) {
+        el.href = waHref;
+        if (waHref === '#kontak') el.removeAttribute('target');
+      }
+    });
+
+    renderNews();
     });
 
     document.getElementById('newsSearchInput').addEventListener('input', (e) => {
@@ -917,19 +945,6 @@ layout: null
       if (e.key === 'Escape') lbModal.classList.add('hidden');
       if (e.key === 'ArrowLeft') openLightbox(currentLightboxIdx - 1);
       if (e.key === 'ArrowRight') openLightbox(currentLightboxIdx + 1);
-    });
-
-    const rawPhone = {{ s.telepon | default: "" | jsonify }};
-    const waDigits = String(rawPhone || '').replace(/[^0-9]/g, '');
-    const waNormalized = waDigits.startsWith('0') ? ('62' + waDigits.slice(1)) : waDigits;
-    const waText = encodeURIComponent('Assalamualaikum, saya ingin menanyakan informasi mengenai Masyariqul Anwar Gintung.');
-    const waHref = waNormalized.length >= 9 ? `https://wa.me/${waNormalized}?text=${waText}` : '#kontak';
-    ['waContactBtn', 'waFloatBtn', 'waTextLink'].forEach((id) => {
-      const el = document.getElementById(id);
-      if (el) {
-        el.href = waHref;
-        if (waHref === '#kontak') el.removeAttribute('target');
-      }
     });
 
     renderNews();

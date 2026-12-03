@@ -273,49 +273,53 @@ layout: null
       <div class="max-w-6xl mx-auto grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10 items-stretch">
 
         <!-- Kartu Sambutan Kepala Sekolah -->
-        <div class="lg:col-span-5 bg-white rounded-2xl p-7 sm:p-9 border border-[#D8CEB8] border-t-4 border-t-forest-900 shadow-soft flex flex-col justify-between">
-          <div>
-            <div class="flex items-center gap-4 pb-6 border-b border-cream-200">
-              <img
-                src="{{ s.foto_kepsek | default: '/asset/media/kasek.jpeg' | relative_url }}"
-                alt="Kepala Sekolah {{ s.nama_sekolah | default: site.title }}"
-                onerror="if(!this.dataset.t1){this.dataset.t1=1;this.src='/assets/media/kasek.jpeg';}else if(!this.dataset.t2){this.dataset.t2=1;this.src='/assets/images/kasek.jpeg';}"
-                class="w-20 h-20 rounded-2xl object-cover object-top border-2 border-gold-500/70 shadow-sm shrink-0 bg-forest-50"
-              />
-              <div class="min-w-0">
-                <div class="text-[11px] font-bold uppercase tracking-[0.16em] text-gold-600">Sambutan</div>
-                <h3 class="font-heading text-xl sm:text-2xl font-bold text-forest-900 leading-snug">Kepala Sekolah</h3>
-                <div class="text-xs font-medium text-stone-500 mt-0.5">{{ s.nama_sekolah | default: site.title }}</div>
-              </div>
-            </div>
-
-            <div class="mt-6">
-              <p class="text-sm sm:text-[15px] text-stone-700 leading-[1.85] text-justify">
-                "{{ s.sambutan_kepsek }}"
-              </p>
-            </div>
-          </div>
-
-          <div class="mt-7 p-5 rounded-xl bg-cream-100 border border-[#DFD6C2] grid grid-cols-1 sm:grid-cols-2 gap-5 text-xs">
+        <div class="lg:col-span-5 bg-white rounded-2xl border border-[#D8CEB8] shadow-soft overflow-hidden flex flex-col">
+          <div class="h-1.5 bg-forest-900 w-full"></div>
+          <div class="p-7 sm:p-8 flex-1 flex flex-col justify-between gap-6">
             <div>
-              <div class="font-bold text-forest-900 mb-1.5 uppercase tracking-wider text-[11px] flex items-center gap-1.5">
-                <span class="w-1.5 h-1.5 rounded-full bg-gold-500"></span>
-                <span>Visi Sekolah</span>
+              <div class="flex items-center gap-4 pb-5 border-b border-cream-200">
+                <img
+                  src="{{ s.foto_kepsek | default: '/asset/media/kasek.jpeg' | relative_url }}"
+                  alt="Kepala Sekolah {{ s.nama_sekolah | default: site.title }}"
+                  onerror="if(!this.dataset.t1){this.dataset.t1=1;this.src='/assets/media/kasek.jpeg';}else if(!this.dataset.t2){this.dataset.t2=1;this.src='/assets/images/kasek.jpeg';}"
+                  class="w-20 h-20 rounded-xl object-cover object-top border-2 border-gold-500/70 shadow-sm shrink-0 bg-forest-50"
+                />
+                <div class="min-w-0">
+                  <div class="text-[11px] font-bold uppercase tracking-[0.16em] text-gold-600">Sambutan</div>
+                  <h3 class="font-heading text-xl sm:text-2xl font-bold text-forest-900 leading-snug">Kepala Sekolah</h3>
+                  <div class="text-xs font-medium text-stone-500 mt-0.5 truncate">{{ s.nama_sekolah | default: site.title }}</div>
+                </div>
               </div>
-              <p class="text-stone-600 leading-relaxed text-justify">{{ s.visi }}</p>
+
+              <div class="mt-5">
+                <p class="text-sm sm:text-[15px] text-stone-700 leading-[1.8] text-left">
+                  "{{ s.sambutan_kepsek }}"
+                </p>
+              </div>
             </div>
-            <div class="sm:border-l sm:border-[#DFD6C2] sm:pl-5">
-              <div class="font-bold text-forest-900 mb-1.5 uppercase tracking-wider text-[11px] flex items-center gap-1.5">
-                <span class="w-1.5 h-1.5 rounded-full bg-gold-500"></span>
-                <span>Fokus Pembelajaran</span>
+
+            <!-- Visi & Fokus disusun vertikal agar tidak sempit & tidak ada spasi renggang -->
+            <div class="p-5 rounded-xl bg-cream-100 border border-[#DFD6C2] space-y-4 text-xs sm:text-[13px]">
+              <div>
+                <div class="font-bold text-forest-900 mb-1 uppercase tracking-wider text-[11px] flex items-center gap-2">
+                  <span class="w-1.5 h-1.5 rounded-full bg-gold-500 shrink-0"></span>
+                  <span>Visi Sekolah</span>
+                </div>
+                <p class="text-stone-600 leading-relaxed text-left pl-3.5">{{ s.visi }}</p>
               </div>
-              <p class="text-stone-600 leading-relaxed text-justify">{{ s.fokus_pembelajaran }}</p>
+              <div class="pt-3.5 border-t border-[#DFD6C2]">
+                <div class="font-bold text-forest-900 mb-1 uppercase tracking-wider text-[11px] flex items-center gap-2">
+                  <span class="w-1.5 h-1.5 rounded-full bg-gold-500 shrink-0"></span>
+                  <span>Fokus Pembelajaran</span>
+                </div>
+                <p class="text-stone-600 leading-relaxed text-left pl-3.5">{{ s.fokus_pembelajaran }}</p>
+              </div>
             </div>
           </div>
         </div>
 
         <!-- Program Unggulan & Fasilitas -->
-        <div class="lg:col-span-7 flex flex-col justify-between space-y-6">
+        <div class="lg:col-span-7 flex flex-col justify-between gap-6">
           <div>
             <div class="text-xs font-bold uppercase tracking-[0.16em] text-gold-600 mb-2">{{ s.program_label | default: "Akademik & Fasilitas" }}</div>
             <h2 class="text-2xl sm:text-4xl font-bold text-forest-900 tracking-tight">{{ s.program_judul | default: "Lingkungan Belajar Modern" }}</h2>
@@ -323,37 +327,41 @@ layout: null
 
           <div class="grid grid-cols-1 sm:grid-cols-2 gap-5 flex-1">
             <div class="bg-white rounded-xl p-6 border border-[#D8CEB8] shadow-soft hover:shadow-soft-lg hover:border-forest-900/35 transition-all flex flex-col">
-              <div class="w-11 h-11 rounded-xl bg-forest-900 text-gold-300 flex items-center justify-center mb-4 shrink-0"><i data-lucide="cpu" class="w-5 h-5"></i></div>
-              <h3 class="font-heading font-bold text-forest-900 text-lg leading-snug">{{ s.kartu1_judul | default: "Pembelajaran Sains & Teknologi" }}</h3>
-              <p class="mt-2.5 text-sm text-stone-600 leading-relaxed text-justify flex-1">{{ s.kartu1_isi | default: "Praktikum dan proyek kreatif untuk melatih daya nalar kritis serta kesiapan digital siswa." }}</p>
+              <div class="w-10 h-10 rounded-lg bg-forest-900 text-gold-300 flex items-center justify-center mb-4 shrink-0"><i data-lucide="cpu" class="w-5 h-5"></i></div>
+              <h3 class="font-heading font-bold text-forest-900 text-[17px] leading-snug">{{ s.kartu1_judul | default: "Pembelajaran Sains & Teknologi" }}</h3>
+              <p class="mt-2 text-sm text-stone-600 leading-relaxed text-left flex-1">{{ s.kartu1_isi | default: "Praktikum dan proyek kreatif untuk melatih daya nalar kritis serta kesiapan digital siswa." }}</p>
             </div>
             <div class="bg-white rounded-xl p-6 border border-[#D8CEB8] shadow-soft hover:shadow-soft-lg hover:border-forest-900/35 transition-all flex flex-col">
-              <div class="w-11 h-11 rounded-xl bg-forest-900 text-gold-300 flex items-center justify-center mb-4 shrink-0"><i data-lucide="book-open" class="w-5 h-5"></i></div>
-              <h3 class="font-heading font-bold text-forest-900 text-lg leading-snug">{{ s.kartu2_judul | default: "Perpustakaan & Literasi" }}</h3>
-              <p class="mt-2.5 text-sm text-stone-600 leading-relaxed text-justify flex-1">{{ s.kartu2_isi | default: "Ruang baca yang nyaman untuk menumbuhkan minat baca, riset, dan diskusi siswa." }}</p>
+              <div class="w-10 h-10 rounded-lg bg-forest-900 text-gold-300 flex items-center justify-center mb-4 shrink-0"><i data-lucide="book-open" class="w-5 h-5"></i></div>
+              <h3 class="font-heading font-bold text-forest-900 text-[17px] leading-snug">{{ s.kartu2_judul | default: "Perpustakaan & Literasi" }}</h3>
+              <p class="mt-2 text-sm text-stone-600 leading-relaxed text-left flex-1">{{ s.kartu2_isi | default: "Ruang baca yang nyaman untuk menumbuhkan minat baca, riset, dan diskusi siswa." }}</p>
             </div>
             <div class="bg-white rounded-xl p-6 border border-[#D8CEB8] shadow-soft hover:shadow-soft-lg hover:border-forest-900/35 transition-all flex flex-col">
-              <div class="w-11 h-11 rounded-xl bg-forest-900 text-gold-300 flex items-center justify-center mb-4 shrink-0"><i data-lucide="dribbble" class="w-5 h-5"></i></div>
-              <h3 class="font-heading font-bold text-forest-900 text-lg leading-snug">{{ s.kartu3_judul | default: "Olahraga & Lingkungan Asri" }}</h3>
-              <p class="mt-2.5 text-sm text-stone-600 leading-relaxed text-justify flex-1">{{ s.kartu3_isi | default: "Area lapangan dan ruang terbuka hijau yang mendukung kebugaran dan kenyamanan belajar." }}</p>
+              <div class="w-10 h-10 rounded-lg bg-forest-900 text-gold-300 flex items-center justify-center mb-4 shrink-0"><i data-lucide="dribbble" class="w-5 h-5"></i></div>
+              <h3 class="font-heading font-bold text-forest-900 text-[17px] leading-snug">{{ s.kartu3_judul | default: "Olahraga & Lingkungan Asri" }}</h3>
+              <p class="mt-2 text-sm text-stone-600 leading-relaxed text-left flex-1">{{ s.kartu3_isi | default: "Area lapangan dan ruang terbuka hijau yang mendukung kebugaran dan kenyamanan belajar." }}</p>
             </div>
             <div class="bg-white rounded-xl p-6 border border-[#D8CEB8] shadow-soft hover:shadow-soft-lg hover:border-forest-900/35 transition-all flex flex-col">
-              <div class="w-11 h-11 rounded-xl bg-forest-900 text-gold-300 flex items-center justify-center mb-4 shrink-0"><i data-lucide="compass" class="w-5 h-5"></i></div>
-              <h3 class="font-heading font-bold text-forest-900 text-lg leading-snug">{{ s.kartu4_judul | default: "Pembinaan Karakter & Ekskul" }}</h3>
-              <p class="mt-2.5 text-sm text-stone-600 leading-relaxed text-justify flex-1">{{ s.kartu4_isi | default: "Beragam ekstrakurikuler untuk mengembangkan bakat keagamaan, seni, kepemimpinan, dan olahraga." }}</p>
+              <div class="w-10 h-10 rounded-lg bg-forest-900 text-gold-300 flex items-center justify-center mb-4 shrink-0"><i data-lucide="compass" class="w-5 h-5"></i></div>
+              <h3 class="font-heading font-bold text-forest-900 text-[17px] leading-snug">{{ s.kartu4_judul | default: "Pembinaan Karakter & Ekskul" }}</h3>
+              <p class="mt-2 text-sm text-stone-600 leading-relaxed text-left flex-1">{{ s.kartu4_isi | default: "Beragam ekstrakurikuler untuk mengembangkan bakat keagamaan, seni, kepemimpinan, dan olahraga." }}</p>
             </div>
           </div>
 
           <!-- Pintasan Profil Unit MTs & SMA -->
-          <div class="pt-1 flex flex-wrap gap-3.5">
-            <a href="{{ '/profil-mts/' | relative_url }}" class="inline-flex items-center gap-2 px-5 py-3 rounded-lg bg-white hover:bg-forest-50 text-forest-900 border border-[#D8CEB8] text-xs sm:text-sm font-semibold shadow-soft transition-colors">
-              <i data-lucide="building-2" class="w-4 h-4 text-gold-600"></i>
-              <span>Profil MTs Masyariqul Anwar</span>
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-3.5 pt-1">
+            <a href="{{ '/profil-mts/' | relative_url }}" class="inline-flex items-center justify-between gap-2 px-5 py-3 rounded-lg bg-white hover:bg-forest-50 text-forest-900 border border-[#D8CEB8] text-xs sm:text-sm font-semibold shadow-soft transition-colors">
+              <span class="inline-flex items-center gap-2">
+                <i data-lucide="building-2" class="w-4 h-4 text-gold-600"></i>
+                <span>Profil MTs Masyariqul Anwar</span>
+              </span>
               <i data-lucide="chevron-right" class="w-4 h-4 text-stone-400"></i>
             </a>
-            <a href="{{ '/profil-sma/' | relative_url }}" class="inline-flex items-center gap-2 px-5 py-3 rounded-lg bg-forest-900 hover:bg-forest-800 text-cream-50 text-xs sm:text-sm font-semibold shadow-soft transition-colors">
-              <i data-lucide="building-2" class="w-4 h-4 text-gold-300"></i>
-              <span>Profil SMA Masyariqul Anwar</span>
+            <a href="{{ '/profil-sma/' | relative_url }}" class="inline-flex items-center justify-between gap-2 px-5 py-3 rounded-lg bg-forest-900 hover:bg-forest-800 text-cream-50 text-xs sm:text-sm font-semibold shadow-soft transition-colors">
+              <span class="inline-flex items-center gap-2">
+                <i data-lucide="building-2" class="w-4 h-4 text-gold-300"></i>
+                <span>Profil SMA Masyariqul Anwar</span>
+              </span>
               <i data-lucide="chevron-right" class="w-4 h-4 text-gold-300"></i>
             </a>
           </div>

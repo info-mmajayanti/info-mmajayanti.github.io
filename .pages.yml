@@ -50,9 +50,6 @@ content:
       - name: subjudul
         label: Subjudul Header
         type: string
-      - name: logo_sekolah
-        label: Logo Sekolah
-        type: image
       - name: pengumuman_atas
         label: Teks Banner Pengumuman Atas
         type: string
@@ -68,12 +65,6 @@ content:
       - name: hero_gambar
         label: Foto Utama Gedung Sekolah
         type: image
-      - name: foto_kepsek
-        label: Foto Kepala Sekolah
-        type: image
-      - name: nama_kepsek
-        label: Nama Kepala Sekolah
-        type: string
       - name: sambutan_kepsek
         label: Sambutan Kepala Sekolah
         type: text
@@ -131,6 +122,69 @@ content:
       - name: kartu4_isi
         label: Kartu 4 - Deskripsi
         type: text
+      - name: statistik
+        label: Strip Statistik Beranda (Maks. 4 Kotak)
+        type: object
+        list: true
+        fields:
+          - name: judul
+            label: Judul / Angka (misal Akreditasi B atau 45+ Guru)
+            type: string
+            required: true
+          - name: keterangan
+            label: Keterangan Singkat
+            type: string
+          - name: ikon
+            label: Ikon
+            type: select
+            default: award
+            options:
+              values: [award, users, trophy, book-open, graduation-cap, sparkles, shield-check, building-2]
+      - name: agenda_label
+        label: Label Periode Agenda (misal Semester Ganjil)
+        type: string
+      - name: agenda
+        label: Daftar Agenda Sekolah
+        type: object
+        list: true
+        fields:
+          - name: bulan
+            label: Bulan Singkat (misal Des, Jan, Feb)
+            type: string
+            required: true
+          - name: tanggal
+            label: Tanggal (misal 15)
+            type: string
+            required: true
+          - name: judul
+            label: Nama Kegiatan / Agenda
+            type: string
+            required: true
+          - name: keterangan
+            label: Waktu & Lokasi Singkat
+            type: string
+      - name: galeri
+        label: Galeri Foto Kegiatan Sekolah
+        type: object
+        list: true
+        fields:
+          - name: judul
+            label: Judul Foto / Kegiatan
+            type: string
+            required: true
+          - name: kategori
+            label: Kategori
+            type: select
+            default: Kegiatan
+            options:
+              values: [Kegiatan, Prestasi, Fasilitas, Ekskul]
+          - name: foto
+            label: Unggah Foto
+            type: image
+            required: true
+          - name: keterangan
+            label: Keterangan Singkat (opsional)
+            type: string
 
   - name: profil_mts
     label: Profil MTs Masyariqul Anwar

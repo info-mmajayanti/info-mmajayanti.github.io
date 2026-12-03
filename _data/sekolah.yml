@@ -43,3 +43,10 @@ kartu4_judul: Pembinaan Karakter & Ekskul
 kartu4_isi: >-
   Beragam ekstrakurikuler untuk mengembangkan bakat keagamaan, seni,
   kepemimpinan, dan olahraga.
+galeri:
+  - judul: Ziarah di Makam Pendiri Yayasan MMA
+    kategori: Kegiatan
+    foto: /assets/images/ziarah.JPG
+    keterangan: >-
+      Momentum muhasabah diri, pengingat bahwa Pada waktunya, kita akan kembali
+      kepada-Nya

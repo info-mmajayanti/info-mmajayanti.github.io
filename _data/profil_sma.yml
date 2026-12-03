@@ -34,10 +34,13 @@ profil_pengajar: >
 
   - Pembina Ekstrakurikuler, Karya Ilmiah, dan Kepemimpinan
 daftar_pengajar:
-  - nama: Maulida Fitria Averoes
+  - nama: Maulida Fitria Averoes, S. I. Kom
     jabatan: Wakil Kepala Sekolah | Guru Mata Pelajaran B. Inggris
     foto: /assets/images/Potret Wanita Berhijab dengan Batik Maroon.png
     pendidikan: S1 - Ilmu Komunikasi
+  - nama: Rika, SE
+    jabatan: Guru Mata Pelajaran B. Indonesia
+    foto: /assets/images/Potret Profesional Hijab Beige elegan.png
 profil_siswa: >
   Siswa SMA Masyariqul Anwar dibina untuk berkembang secara akademik,
   organisatoris, dan sosial melalui beragam kegiatan intra maupun

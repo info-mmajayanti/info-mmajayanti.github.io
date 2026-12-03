@@ -4,77 +4,84 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>{{ page.title }} — {{ site.data.sekolah.nama_sekolah | default: site.title }}</title>
-  <link rel="icon" type="image/png" href="{{ site.data.sekolah.logo_sekolah | default: '/assets/images/logo-sekolah.PNG' | relative_url }}" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
   <script src="https://cdn.tailwindcss.com/3.4.17"></script>
   <script src="https://unpkg.com/lucide@0.460.0/dist/umd/lucide.min.js"></script>
   <script>
     tailwind.config = {
       theme: {
         extend: {
-          fontFamily: { sans: ['Inter', 'system-ui', 'sans-serif'] },
+          fontFamily: {
+            sans: ['"Plus Jakarta Sans"', 'system-ui', 'sans-serif'],
+            serif: ['"Playfair Display"', 'Georgia', 'serif'],
+          },
           colors: {
-            kemenag: {
-              950: '#062C17',
-              900: '#0B4625',
-              800: '#0F5A30',
-              700: '#15803D',
-              600: '#16A34A'
+            forest: {
+              950: '#09261C',
+              900: '#0F3D2E',
+              800: '#16503D',
+              700: '#1F634C',
+              50: '#F1F6F3',
             },
             cream: {
-              50: '#FAF8F2',
-              100: '#F3EFE4',
-              200: '#E7E2D5'
+              50: '#FDFBF7',
+              100: '#FAF7F0',
+              200: '#F2ECE0',
+              300: '#E6DEC8',
             },
             gold: {
-              400: '#E0B84C',
-              500: '#C59B27',
-              600: '#A67F1B'
+              300: '#E2C687',
+              500: '#C5A059',
+              600: '#A9833E',
+              50: '#FAF5E8',
             }
+          },
+          boxShadow: {
+            soft: '0 2px 14px rgba(15, 61, 46, 0.05)',
+            'soft-lg': '0 10px 30px rgba(15, 61, 46, 0.08)',
           }
         }
       }
     };
   </script>
   <style>
-    body { font-family: 'Inter', system-ui, -apple-system, sans-serif; }
-    .rich-box p { margin-bottom: 0.9rem; line-height: 1.8; color: #334155; text-align: justify; }
-    .rich-box ul { list-style: disc; padding-left: 1.35rem; margin-bottom: 0.9rem; color: #334155; }
-    .rich-box ol { list-style: decimal; padding-left: 1.35rem; margin-bottom: 0.9rem; color: #334155; }
-    .rich-box li { margin-bottom: 0.45rem; line-height: 1.75; }
-    .rich-box strong { color: #0B4625; }
+    body { font-family: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif; }
+    h1, h2, .font-heading { font-family: 'Playfair Display', Georgia, serif; }
+    .rich-box p { margin-bottom: 1rem; line-height: 1.85; color: #44403C; text-align: justify; }
+    .rich-box ul { list-style: disc; padding-left: 1.4rem; margin-bottom: 1rem; color: #44403C; }
+    .rich-box ol { list-style: decimal; padding-left: 1.4rem; margin-bottom: 1rem; color: #44403C; }
+    .rich-box li { margin-bottom: 0.45rem; line-height: 1.8; }
+    .rich-box strong { color: #0F3D2E; }
   </style>
 </head>
-<body class="bg-cream-50 text-slate-800 antialiased selection:bg-kemenag-900/15 selection:text-kemenag-900">
+<body class="bg-cream-100 text-stone-700 antialiased selection:bg-forest-50 selection:text-forest-900">
 
   {% assign u = site.data[page.data_key] %}
   {% assign s = site.data.sekolah %}
 
   <!-- Sticky Header -->
-  <header class="sticky top-0 z-40 bg-cream-50/95 backdrop-blur-md border-b border-cream-200">
-    <div class="max-w-6xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between gap-4">
-      <a href="{{ '/' | relative_url }}" class="flex items-center gap-3 group">
-        <img
-          src="{{ s.logo_sekolah | default: '/assets/images/logo-sekolah.PNG' | relative_url }}"
-          alt="Logo {{ s.nama_sekolah | default: site.title }}"
-          class="w-10 h-10 object-contain shrink-0 transition-transform duration-200 group-hover:scale-105"
-        />
+  <header class="sticky top-0 z-40 bg-cream-50/95 backdrop-blur border-b border-cream-300/80">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 h-20 flex items-center justify-between gap-4">
+      <a href="{{ '/' | relative_url }}" class="flex items-center gap-3.5 group">
+        <div class="w-10 h-10 rounded-xl bg-forest-900 text-gold-300 flex items-center justify-center shadow-soft group-hover:bg-forest-800 transition-colors">
+          <i data-lucide="graduation-cap" class="w-5 h-5"></i>
+        </div>
         <div class="leading-tight">
-          <div class="font-bold text-kemenag-900 text-sm sm:text-base">{{ s.nama_sekolah | default: site.title }}</div>
-          <div class="text-[11px] text-slate-500 font-medium">{{ s.subjudul | default: "Website Resmi Sekolah" }}</div>
+          <div class="font-heading font-bold text-forest-900 text-base sm:text-lg tracking-tight">{{ s.nama_sekolah | default: site.title }}</div>
+          <div class="text-[11px] text-stone-500 font-medium">{{ s.subjudul | default: "Website Resmi Sekolah" }}</div>
         </div>
       </a>
 
-      <div class="flex items-center gap-2">
+      <div class="flex items-center gap-2.5">
         {% if page.unit_lain_url %}
-        <a href="{{ page.unit_lain_url | relative_url }}" class="hidden sm:inline-flex items-center gap-1.5 px-3.5 py-2 rounded-lg bg-emerald-50 hover:bg-emerald-100 text-kemenag-800 border border-emerald-200 text-xs font-semibold transition-colors">
-          <i data-lucide="arrow-left-right" class="w-3.5 h-3.5"></i>
+        <a href="{{ page.unit_lain_url | relative_url }}" class="hidden sm:inline-flex items-center gap-1.5 px-4 py-2 rounded-lg bg-forest-50 hover:bg-cream-200 text-forest-900 border border-cream-300 text-xs font-semibold transition-colors">
+          <i data-lucide="arrow-left-right" class="w-3.5 h-3.5 text-gold-600"></i>
           <span>{{ page.unit_lain_label }}</span>
         </a>
         {% endif %}
-        <a href="{{ '/' | relative_url }}" class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-lg bg-cream-100 hover:bg-cream-200 text-kemenag-900 text-xs sm:text-sm font-semibold transition-colors">
+        <a href="{{ '/' | relative_url }}" class="inline-flex items-center gap-1.5 px-4 py-2 rounded-lg bg-cream-100 hover:bg-cream-200 text-forest-900 border border-cream-300 text-xs sm:text-sm font-semibold transition-colors">
           <i data-lucide="arrow-left" class="w-4 h-4"></i>
           <span>Beranda</span>
         </a>
@@ -83,45 +90,45 @@
   </header>
 
   <!-- Hero Banner Unit -->
-  <section class="bg-gradient-to-br from-kemenag-900 via-kemenag-900 to-kemenag-950 text-white py-10 sm:py-14 px-4 sm:px-6 border-b border-gold-500/20">
+  <section class="bg-forest-900 text-cream-50 py-14 sm:py-20 px-4 sm:px-6 border-b border-gold-500/20">
     <div class="max-w-5xl mx-auto">
-      <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-gold-500/20 text-gold-400 text-xs font-semibold mb-3 border border-gold-400/35">
-        <i data-lucide="building-2" class="w-3.5 h-3.5"></i>
+      <div class="inline-flex items-center gap-2 text-gold-300 text-xs font-semibold uppercase tracking-[0.16em] mb-4">
+        <span class="w-5 h-px bg-gold-500"></span>
         <span>Profil Satuan Pendidikan</span>
       </div>
-      <h1 class="text-2xl sm:text-4xl font-extrabold tracking-tight">{{ u.nama_unit | default: page.title }}</h1>
+      <h1 class="text-3xl sm:text-5xl font-bold tracking-tight text-cream-50">{{ u.nama_unit | default: page.title }}</h1>
       {% if u.subjudul_unit %}
-      <p class="mt-2 text-gold-400 text-sm sm:text-base font-medium">{{ u.subjudul_unit }}</p>
+      <p class="mt-3 text-gold-300 text-sm sm:text-base font-medium">{{ u.subjudul_unit }}</p>
       {% endif %}
       {% if u.ringkasan %}
-      <p class="mt-4 text-cream-100/90 text-sm sm:text-base leading-relaxed max-w-3xl">{{ u.ringkasan }}</p>
+      <p class="mt-4 text-cream-100/85 text-sm sm:text-base leading-relaxed max-w-3xl">{{ u.ringkasan }}</p>
       {% endif %}
 
-      <div class="mt-6 flex flex-wrap gap-2">
-        <a href="#struktur" class="px-3.5 py-1.5 rounded-full bg-white/10 hover:bg-white/20 text-white text-xs font-semibold border border-white/15 transition-colors">Struktur Organisasi</a>
-        <a href="#pengajar" class="px-3.5 py-1.5 rounded-full bg-white/10 hover:bg-white/20 text-white text-xs font-semibold border border-white/15 transition-colors">Profil Pengajar</a>
-        <a href="#siswa" class="px-3.5 py-1.5 rounded-full bg-white/10 hover:bg-white/20 text-white text-xs font-semibold border border-white/15 transition-colors">Profil Siswa</a>
-        <a href="#kemitraan" class="px-3.5 py-1.5 rounded-full bg-gold-500 hover:bg-gold-600 text-kemenag-950 text-xs font-bold transition-colors">Program Kemitraan</a>
+      <div class="mt-8 flex flex-wrap gap-2.5">
+        <a href="#struktur" class="px-4 py-2 rounded-lg bg-forest-950/40 hover:bg-forest-950/70 text-cream-50 text-xs font-medium border border-cream-100/20 transition-colors">Struktur Organisasi</a>
+        <a href="#pengajar" class="px-4 py-2 rounded-lg bg-forest-950/40 hover:bg-forest-950/70 text-cream-50 text-xs font-medium border border-cream-100/20 transition-colors">Profil Pengajar</a>
+        <a href="#siswa" class="px-4 py-2 rounded-lg bg-forest-950/40 hover:bg-forest-950/70 text-cream-50 text-xs font-medium border border-cream-100/20 transition-colors">Profil Siswa</a>
+        <a href="#kemitraan" class="px-4 py-2 rounded-lg bg-gold-500 hover:bg-gold-600 text-forest-950 text-xs font-semibold transition-colors">Program Kemitraan</a>
       </div>
     </div>
   </section>
 
   <!-- 4 Main Sections -->
-  <main class="max-w-5xl mx-auto px-4 sm:px-6 py-10 sm:py-12 space-y-6">
+  <main class="max-w-5xl mx-auto px-4 sm:px-6 py-12 sm:py-16 space-y-8">
 
     <!-- 1. Struktur Organisasi -->
-    <section id="struktur" class="bg-white rounded-2xl p-6 sm:p-8 border border-cream-200 shadow-xs scroll-mt-20">
-      <div class="flex items-center gap-3 mb-4">
-        <div class="w-10 h-10 rounded-xl bg-kemenag-900 text-gold-400 flex items-center justify-center shrink-0">
+    <section id="struktur" class="bg-cream-50 rounded-2xl p-7 sm:p-10 border border-cream-300/90 shadow-soft scroll-mt-24">
+      <div class="flex items-center gap-3.5 mb-6">
+        <div class="w-10 h-10 rounded-lg bg-forest-900 text-gold-300 flex items-center justify-center shrink-0">
           <i data-lucide="network" class="w-5 h-5"></i>
         </div>
         <div>
-          <div class="text-[11px] font-bold uppercase tracking-wider text-gold-600">Tata Kelola</div>
-          <h2 class="text-xl font-extrabold text-kemenag-900">Struktur Organisasi</h2>
+          <div class="text-[11px] font-semibold uppercase tracking-[0.14em] text-gold-600">Tata Kelola</div>
+          <h2 class="text-2xl font-bold text-forest-900">Struktur Organisasi</h2>
         </div>
       </div>
       {% if u.bagan_organisasi_gambar and u.bagan_organisasi_gambar != "" %}
-      <div class="mb-5 rounded-xl overflow-hidden border border-cream-200 bg-cream-50">
+      <div class="mb-6 rounded-xl overflow-hidden border border-cream-300 bg-cream-100">
         <img src="{{ u.bagan_organisasi_gambar | relative_url }}" alt="Bagan Struktur Organisasi {{ u.nama_unit }}" class="w-full h-auto object-contain" />
       </div>
       {% endif %}
@@ -131,14 +138,14 @@
     </section>
 
     <!-- 2. Profil Pengajar (Narasi + Kartu Foto & CV) -->
-    <section id="pengajar" class="bg-white rounded-2xl p-6 sm:p-8 border border-cream-200 shadow-xs scroll-mt-20">
-      <div class="flex items-center gap-3 mb-4">
-        <div class="w-10 h-10 rounded-xl bg-emerald-50 text-kemenag-700 flex items-center justify-center shrink-0">
+    <section id="pengajar" class="bg-cream-50 rounded-2xl p-7 sm:p-10 border border-cream-300/90 shadow-soft scroll-mt-24">
+      <div class="flex items-center gap-3.5 mb-6">
+        <div class="w-10 h-10 rounded-lg bg-forest-50 text-forest-900 border border-cream-300 flex items-center justify-center shrink-0">
           <i data-lucide="users" class="w-5 h-5"></i>
         </div>
         <div>
-          <div class="text-[11px] font-bold uppercase tracking-wider text-gold-600">Sumber Daya Manusia</div>
-          <h2 class="text-xl font-extrabold text-kemenag-900">Profil Pengajar</h2>
+          <div class="text-[11px] font-semibold uppercase tracking-[0.14em] text-gold-600">Sumber Daya Manusia</div>
+          <h2 class="text-2xl font-bold text-forest-900">Profil Pengajar</h2>
         </div>
       </div>
       <div class="rich-box text-sm sm:text-base">
@@ -146,25 +153,25 @@
       </div>
 
       {% if u.daftar_pengajar and u.daftar_pengajar.size > 0 %}
-      <div class="mt-6 pt-6 border-t border-cream-100">
-        <div class="text-xs font-bold uppercase tracking-wider text-slate-500 mb-4">Daftar Tenaga Pendidik ({{ u.daftar_pengajar.size }})</div>
-        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+      <div class="mt-8 pt-8 border-t border-cream-200">
+        <div class="text-xs font-semibold uppercase tracking-[0.14em] text-stone-500 mb-5">Daftar Tenaga Pendidik ({{ u.daftar_pengajar.size }})</div>
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-5">
           {% for g in u.daftar_pengajar %}
-          <div class="rounded-2xl p-4 bg-cream-50/70 border border-cream-200 flex items-start gap-4 hover:border-kemenag-700/40 hover:shadow-xs transition-all">
+          <div class="rounded-xl p-5 bg-cream-100/70 border border-cream-300/90 flex items-start gap-4 hover:border-gold-500/60 transition-colors">
             {% if g.foto and g.foto != "" %}
-            <img src="{{ g.foto | relative_url }}" alt="{{ g.nama | escape }}" class="w-20 h-20 rounded-xl object-cover object-top border border-cream-200 shrink-0 bg-white" />
+            <img src="{{ g.foto | relative_url }}" alt="{{ g.nama | escape }}" class="w-20 h-20 rounded-xl object-cover object-top border border-cream-300 shrink-0 bg-cream-50" />
             {% else %}
-            <div class="w-20 h-20 rounded-xl bg-kemenag-900/10 text-kemenag-900 flex items-center justify-center shrink-0">
+            <div class="w-20 h-20 rounded-xl bg-forest-50 text-forest-900 border border-cream-300 flex items-center justify-center shrink-0">
               <i data-lucide="user-round" class="w-8 h-8"></i>
             </div>
             {% endif %}
             <div class="min-w-0 flex-1">
-              <h3 class="font-bold text-kemenag-900 text-sm sm:text-base leading-snug">{{ g.nama }}</h3>
+              <h3 class="font-heading font-bold text-forest-900 text-base leading-snug">{{ g.nama }}</h3>
               {% if g.jabatan %}
-              <div class="mt-1 inline-block px-2 py-0.5 rounded-md bg-emerald-50 text-kemenag-800 border border-emerald-200/80 text-[11px] font-semibold">{{ g.jabatan }}</div>
+              <div class="mt-1.5 inline-block px-2.5 py-0.5 rounded-md bg-forest-50 text-forest-900 border border-cream-300 text-[11px] font-semibold">{{ g.jabatan }}</div>
               {% endif %}
               {% if g.pendidikan %}
-              <div class="mt-1.5 text-xs text-slate-500 flex items-center gap-1">
+              <div class="mt-2 text-xs text-stone-500 flex items-center gap-1.5">
                 <i data-lucide="graduation-cap" class="w-3.5 h-3.5 text-gold-600 shrink-0"></i>
                 <span class="truncate">{{ g.pendidikan }}</span>
               </div>
@@ -174,7 +181,7 @@
                 <button
                   type="button"
                   data-idx="{{ forloop.index0 }}"
-                  class="open-cv-btn inline-flex items-center gap-1.5 text-xs font-bold text-kemenag-700 hover:text-kemenag-900 cursor-pointer"
+                  class="open-cv-btn inline-flex items-center gap-1.5 text-xs font-semibold text-forest-900 hover:text-gold-600 cursor-pointer transition-colors"
                 >
                   <i data-lucide="file-text" class="w-3.5 h-3.5"></i>
                   <span>Lihat CV & Profil</span>
@@ -190,14 +197,14 @@
     </section>
 
     <!-- 3. Profil Siswa -->
-    <section id="siswa" class="bg-white rounded-2xl p-6 sm:p-8 border border-cream-200 shadow-xs scroll-mt-20">
-      <div class="flex items-center gap-3 mb-4">
-        <div class="w-10 h-10 rounded-xl bg-amber-50 text-gold-600 flex items-center justify-center shrink-0">
+    <section id="siswa" class="bg-cream-50 rounded-2xl p-7 sm:p-10 border border-cream-300/90 shadow-soft scroll-mt-24">
+      <div class="flex items-center gap-3.5 mb-6">
+        <div class="w-10 h-10 rounded-lg bg-forest-50 text-forest-900 border border-cream-300 flex items-center justify-center shrink-0">
           <i data-lucide="book-open-check" class="w-5 h-5"></i>
         </div>
         <div>
-          <div class="text-[11px] font-bold uppercase tracking-wider text-gold-600">Kesiswaan</div>
-          <h2 class="text-xl font-extrabold text-kemenag-900">Profil Siswa</h2>
+          <div class="text-[11px] font-semibold uppercase tracking-[0.14em] text-gold-600">Kesiswaan</div>
+          <h2 class="text-2xl font-bold text-forest-900">Profil Siswa</h2>
         </div>
       </div>
       <div class="rich-box text-sm sm:text-base">
@@ -206,14 +213,14 @@
     </section>
 
     <!-- 4. Program Kemitraan -->
-    <section id="kemitraan" class="bg-white rounded-2xl p-6 sm:p-8 border border-emerald-200/80 shadow-xs scroll-mt-20">
-      <div class="flex items-center gap-3 mb-4">
-        <div class="w-10 h-10 rounded-xl bg-emerald-50 text-kemenag-700 flex items-center justify-center shrink-0">
+    <section id="kemitraan" class="bg-cream-50 rounded-2xl p-7 sm:p-10 border border-gold-500/40 shadow-soft scroll-mt-24">
+      <div class="flex items-center gap-3.5 mb-6">
+        <div class="w-10 h-10 rounded-lg bg-gold-50 text-gold-600 border border-gold-300/60 flex items-center justify-center shrink-0">
           <i data-lucide="handshake" class="w-5 h-5"></i>
         </div>
         <div>
-          <div class="text-[11px] font-bold uppercase tracking-wider text-gold-600">Kolaborasi & Sinergi</div>
-          <h2 class="text-xl font-extrabold text-kemenag-900">Informasi Program Kemitraan</h2>
+          <div class="text-[11px] font-semibold uppercase tracking-[0.14em] text-gold-600">Kolaborasi & Sinergi</div>
+          <h2 class="text-2xl font-bold text-forest-900">Informasi Program Kemitraan</h2>
         </div>
       </div>
       <div class="rich-box text-sm sm:text-base">
@@ -223,47 +230,47 @@
 
     <!-- Switcher Unit -->
     {% if page.unit_lain_url %}
-    <div class="flex justify-center pt-2">
-      <a href="{{ page.unit_lain_url | relative_url }}" class="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl bg-kemenag-900 hover:bg-kemenag-800 text-white text-sm font-semibold shadow-sm transition-colors">
-        <i data-lucide="arrow-left-right" class="w-4 h-4 text-gold-400"></i>
+    <div class="flex justify-center pt-4">
+      <a href="{{ page.unit_lain_url | relative_url }}" class="inline-flex items-center gap-2 px-6 py-3 rounded-lg bg-forest-900 hover:bg-forest-800 text-cream-50 text-sm font-semibold shadow-soft transition-colors">
+        <i data-lucide="arrow-left-right" class="w-4 h-4 text-gold-300"></i>
         <span>{{ page.unit_lain_label }}</span>
       </a>
     </div>
     {% endif %}
   </main>
 
-  <footer class="bg-white border-t border-cream-200 py-6 px-4 text-center text-xs text-slate-500">
+  <footer class="bg-cream-50 border-t border-cream-300 py-8 px-4 text-center text-xs text-stone-500">
     © {{ "now" | date: "%Y" }} {{ s.nama_sekolah | default: site.title }}
   </footer>
 
   <!-- Modal CV Pengajar -->
-  <div id="cvModal" class="hidden fixed inset-0 z-50 bg-kemenag-950/60 backdrop-blur-xs flex items-center justify-center p-4">
-    <div class="bg-white rounded-2xl max-w-lg w-full max-h-[90vh] overflow-y-auto shadow-2xl p-6 sm:p-7 border border-cream-200">
-      <div class="flex items-start justify-between gap-3 mb-4">
+  <div id="cvModal" class="hidden fixed inset-0 z-50 bg-forest-950/75 backdrop-blur-xs flex items-center justify-center p-4">
+    <div class="bg-cream-50 rounded-2xl max-w-lg w-full max-h-[90vh] overflow-y-auto shadow-soft-lg border border-cream-300 p-7 sm:p-8">
+      <div class="flex items-start justify-between gap-3 mb-5">
         <div class="flex items-center gap-4">
-          <img id="cvFoto" src="" alt="" class="hidden w-16 h-16 rounded-xl object-cover object-top border border-cream-200 shrink-0" />
-          <div id="cvIconFallback" class="w-16 h-16 rounded-xl bg-kemenag-900 text-gold-400 flex items-center justify-center shrink-0">
+          <img id="cvFoto" src="" alt="" class="hidden w-16 h-16 rounded-xl object-cover object-top border border-cream-300 shrink-0" />
+          <div id="cvIconFallback" class="w-16 h-16 rounded-xl bg-forest-900 text-gold-300 flex items-center justify-center shrink-0">
             <i data-lucide="user-round" class="w-7 h-7"></i>
           </div>
           <div>
-            <h3 id="cvNama" class="text-lg font-extrabold text-kemenag-900 leading-snug"></h3>
-            <div id="cvJabatan" class="text-xs font-semibold text-kemenag-700 mt-0.5"></div>
-            <div id="cvPendidikan" class="text-xs text-slate-500 mt-0.5"></div>
+            <h3 id="cvNama" class="font-heading text-xl font-bold text-forest-900 leading-snug"></h3>
+            <div id="cvJabatan" class="text-xs font-semibold text-gold-600 mt-1"></div>
+            <div id="cvPendidikan" class="text-xs text-stone-500 mt-0.5"></div>
           </div>
         </div>
-        <button id="closeCvModalBtn" type="button" aria-label="Tutup CV" class="p-1.5 rounded-lg text-slate-400 hover:bg-cream-100 hover:text-kemenag-900 cursor-pointer">
+        <button id="closeCvModalBtn" type="button" aria-label="Tutup CV" class="p-1.5 rounded-lg text-stone-400 hover:bg-cream-200 hover:text-forest-900 cursor-pointer">
           <i data-lucide="x" class="w-5 h-5"></i>
         </button>
       </div>
 
-      <div class="pt-4 border-t border-cream-100">
-        <div class="text-[11px] font-bold uppercase tracking-wider text-gold-600 mb-2">Ringkasan CV & Pengalaman</div>
-        <div id="cvIsi" class="text-sm text-slate-600 leading-relaxed whitespace-pre-line text-justify"></div>
+      <div class="pt-5 border-t border-cream-200">
+        <div class="text-[11px] font-semibold uppercase tracking-[0.14em] text-gold-600 mb-2">Ringkasan CV & Pengalaman</div>
+        <div id="cvIsi" class="text-sm text-stone-600 leading-relaxed whitespace-pre-line text-justify"></div>
       </div>
 
-      <div id="cvLinkWrap" class="hidden mt-5 pt-4 border-t border-cream-100">
-        <a id="cvLinkBtn" href="#" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-2 px-4 py-2 rounded-xl bg-kemenag-900 hover:bg-kemenag-800 text-white text-xs font-semibold transition-colors">
-          <i data-lucide="external-link" class="w-3.5 h-3.5 text-gold-400"></i>
+      <div id="cvLinkWrap" class="hidden mt-6 pt-5 border-t border-cream-200">
+        <a id="cvLinkBtn" href="#" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-2 px-4 py-2.5 rounded-lg bg-forest-900 hover:bg-forest-800 text-cream-50 text-xs font-semibold transition-colors">
+          <i data-lucide="external-link" class="w-3.5 h-3.5 text-gold-300"></i>
           <span>Buka / Unduh Dokumen CV (PDF)</span>
         </a>
       </div>

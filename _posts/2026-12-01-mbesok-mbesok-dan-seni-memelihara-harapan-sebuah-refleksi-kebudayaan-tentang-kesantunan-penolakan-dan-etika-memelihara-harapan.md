@@ -2,9 +2,9 @@
 title: >-
   Mbesok Mbesok dan Seni Memelihara Harapan: Sebuah Refleksi Kebudayaan tentang
   Kesantunan, Penolakan, dan Etika Memelihara Harapan.
-date: 2026-12-01
+date: 2026-11-27
 category: Kegiatan
-image: /assets/images/0_DThread_1796108962135_62376298646932.jpeg
+image: /assets/images/Gemini_Generated_Image_5hsksv5hsksv5hsk.jpeg
 author: Ocit Abdurrosyid Siddiq
 text_align: justify
 ---

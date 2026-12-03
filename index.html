@@ -559,14 +559,33 @@ layout: null
       </div>
     </section>
 
-    <!-- Kontak Section -->
+    <!-- Kontak Section (dengan Tombol WhatsApp & Email) -->
     <section id="kontak" class="py-10 sm:py-14 px-4 sm:px-6 bg-cream-100 scroll-mt-20">
       <div class="max-w-6xl mx-auto">
-        <div class="bg-cream-50 rounded-2xl p-7 sm:p-10 border border-cream-300/90 shadow-soft grid grid-cols-1 md:grid-cols-3 gap-8">
+        <div class="bg-white rounded-2xl p-7 sm:p-10 border border-[#D8CEB8] shadow-soft grid grid-cols-1 md:grid-cols-3 gap-8 items-start">
           <div>
-            <div class="text-xs font-semibold uppercase tracking-[0.16em] text-gold-600 mb-2">Hubungi Kami</div>
+            <div class="text-xs font-bold uppercase tracking-[0.16em] text-gold-600 mb-2">Hubungi Kami</div>
             <h2 class="text-2xl font-bold text-forest-900">Layanan Tata Usaha</h2>
-            <p class="mt-3 text-sm text-stone-600 leading-relaxed">Hubungi kantor tata usaha pada jam kerja untuk informasi administrasi dan layanan sekolah.</p>
+            <p class="mt-3 text-sm text-stone-600 leading-relaxed">Hubungi kantor tata usaha pada jam kerja untuk informasi administrasi, PPDB, dan layanan sekolah.</p>
+            <div class="mt-5 flex flex-wrap gap-2.5">
+              <a
+                id="waContactBtn"
+                href="#"
+                target="_blank"
+                rel="noopener noreferrer"
+                class="inline-flex items-center gap-2 px-4 py-2.5 rounded-lg bg-forest-900 hover:bg-forest-800 text-cream-50 text-xs sm:text-sm font-semibold shadow-soft transition-colors"
+              >
+                <i data-lucide="message-circle" class="w-4 h-4 text-gold-300"></i>
+                <span>Chat WhatsApp</span>
+              </a>
+              <a
+                href="mailto:{{ s.email }}?subject=Informasi%20Sekolah%20Masyariqul%20Anwar%20Gintung"
+                class="inline-flex items-center gap-2 px-4 py-2.5 rounded-lg bg-cream-100 hover:bg-cream-200 text-forest-900 border border-[#D8CEB8] text-xs sm:text-sm font-semibold transition-colors"
+              >
+                <i data-lucide="mail" class="w-4 h-4 text-gold-600"></i>
+                <span>Kirim Email</span>
+              </a>
+            </div>
           </div>
           <div class="space-y-4 text-sm">
             <div class="flex items-start gap-3">
@@ -589,14 +608,14 @@ layout: null
               <i data-lucide="mail" class="w-4 h-4 text-gold-600 mt-1 shrink-0"></i>
               <div>
                 <div class="font-semibold text-forest-900">Email Resmi</div>
-                <div class="text-stone-600 mt-0.5">{{ s.email }}</div>
+                <a href="mailto:{{ s.email }}" class="text-stone-600 hover:text-forest-900 underline underline-offset-2 mt-0.5 inline-block">{{ s.email }}</a>
               </div>
             </div>
             <div class="flex items-start gap-3">
               <i data-lucide="phone" class="w-4 h-4 text-gold-600 mt-1 shrink-0"></i>
               <div>
                 <div class="font-semibold text-forest-900">Telepon / WhatsApp</div>
-                <div class="text-stone-600 mt-0.5">{{ s.telepon }}</div>
+                <a id="waTextLink" href="#" target="_blank" rel="noopener noreferrer" class="text-stone-600 hover:text-forest-900 underline underline-offset-2 mt-0.5 inline-block">{{ s.telepon }}</a>
               </div>
             </div>
           </div>
@@ -611,6 +630,19 @@ layout: null
       <div>Portal Informasi Resmi Sekolah</div>
     </div>
   </footer>
+
+  <!-- Tombol WhatsApp Cepat (Melayang) -->
+  <a
+    id="waFloatBtn"
+    href="#"
+    target="_blank"
+    rel="noopener noreferrer"
+    aria-label="Hubungi Tata Usaha via WhatsApp"
+    class="fixed bottom-5 right-5 z-40 inline-flex items-center gap-2.5 px-4 py-3 rounded-full bg-forest-900 hover:bg-forest-800 text-cream-50 border border-gold-500/60 shadow-soft-lg transition-all"
+  >
+    <i data-lucide="message-circle" class="w-5 h-5 text-gold-300"></i>
+    <span class="hidden sm:inline text-xs font-semibold tracking-wide">Hubungi Kami</span>
+  </a>
 
   <!-- Lightbox Modal Galeri -->
   <div id="lightboxModal" class="hidden fixed inset-0 z-50 bg-forest-950/92 backdrop-blur-xs flex items-center justify-center p-4">
@@ -659,7 +691,7 @@ layout: null
     }
 
     function escapeHtml(str) {
-      return String(str || '').replace(/&/g, '&').replace(/</g, '<').replace(/>/g, '>').replace(/"/g, '"');
+      return String(str || '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
     }
 
     function renderNews() {
@@ -843,6 +875,19 @@ layout: null
       if (e.key === 'Escape') lbModal.classList.add('hidden');
       if (e.key === 'ArrowLeft') openLightbox(currentLightboxIdx - 1);
       if (e.key === 'ArrowRight') openLightbox(currentLightboxIdx + 1);
+    });
+
+    const rawPhone = {{ s.telepon | default: "" | jsonify }};
+    const waDigits = String(rawPhone || '').replace(/[^0-9]/g, '');
+    const waNormalized = waDigits.startsWith('0') ? ('62' + waDigits.slice(1)) : waDigits;
+    const waText = encodeURIComponent('Assalamualaikum, saya ingin menanyakan informasi mengenai Masyariqul Anwar Gintung.');
+    const waHref = waNormalized.length >= 9 ? `https://wa.me/${waNormalized}?text=${waText}` : '#kontak';
+    ['waContactBtn', 'waFloatBtn', 'waTextLink'].forEach((id) => {
+      const el = document.getElementById(id);
+      if (el) {
+        el.href = waHref;
+        if (waHref === '#kontak') el.removeAttribute('target');
+      }
     });
 
     renderNews();

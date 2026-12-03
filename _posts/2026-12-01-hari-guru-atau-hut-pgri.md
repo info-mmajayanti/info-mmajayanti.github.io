@@ -1,8 +1,8 @@
 ---
 title: Hari Guru atau HUT PGRI?
-date: 2026-12-01
+date: 2026-11-25
 category: Kegiatan
-image: /assets/images/file_0000000051f48211875935bcbbad306b.png
+image: /assets/images/Gemini_Generated_Image_4ikiea4ikiea4iki.jpeg
 author: "Ocit Abdurrosyid Siddiq "
 text_align: justify
 ---

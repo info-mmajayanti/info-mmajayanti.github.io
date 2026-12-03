@@ -4,6 +4,8 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>{{ page.title }} — {{ site.data.sekolah.nama_sekolah | default: site.title }}</title>
+  <link rel="icon" type="image/png" href="{{ '/asset/logomma.png' | relative_url }}" />
+  <link rel="apple-touch-icon" href="{{ '/asset/logomma.png' | relative_url }}" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
@@ -66,9 +68,12 @@
   <header class="sticky top-0 z-40 bg-cream-50/95 backdrop-blur border-b border-cream-300/80">
     <div class="max-w-5xl mx-auto px-4 sm:px-6 h-20 flex items-center justify-between gap-4">
       <a href="{{ '/' | relative_url }}" class="flex items-center gap-3.5 group">
-        <div class="w-10 h-10 rounded-xl bg-forest-900 text-gold-300 flex items-center justify-center shadow-soft group-hover:bg-forest-800 transition-colors">
-          <i data-lucide="graduation-cap" class="w-5 h-5"></i>
-        </div>
+        <img
+          src="{{ site.data.sekolah.logo_sekolah | default: '/asset/logomma.png' | relative_url }}"
+          alt="Logo {{ site.data.sekolah.nama_sekolah | default: site.title }}"
+          onerror="if(!this.dataset.t1){this.dataset.t1=1;this.src='/assets/logomma.png';}else if(!this.dataset.t2){this.dataset.t2=1;this.src='/asset/media/logomma.png';}else if(!this.dataset.t3){this.dataset.t3=1;this.src='/assets/images/logomma.png';}"
+          class="w-11 h-11 rounded-xl object-contain bg-white p-1 border border-cream-300 shadow-soft shrink-0"
+        />
         <div class="leading-tight">
           <div class="font-heading font-bold text-forest-900 text-base sm:text-lg tracking-tight">{{ site.data.sekolah.nama_sekolah | default: site.title }}</div>
           <div class="text-[11px] text-stone-500 font-medium">{{ site.data.sekolah.subjudul | default: "Website Resmi Sekolah" }}</div>

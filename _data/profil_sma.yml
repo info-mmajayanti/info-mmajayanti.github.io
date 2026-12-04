@@ -70,6 +70,9 @@ daftar_pengajar:
   - nama: Haeriah, S.E
     jabatan: Guru Mata Pelajaran Ekonomi
     foto: /assets/images/Potret Formal Wanita Berhijab Bermotif.png
+  - nama: Sukanah, S.Pd.I
+    jabatan: Guru Mata Pelajaran SBK
+    foto: /assets/images/Potret Formal Wanita Berhijab Krem.png
 profil_siswa: >
   Siswa SMA Masyariqul Anwar dibina untuk berkembang secara akademik,
   organisatoris, dan sosial melalui beragam kegiatan intra maupun

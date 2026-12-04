@@ -34,6 +34,51 @@ profil_pengajar: >
   - Guru Pendidikan Agama Islam & Muatan Keislaman
 
   - Pembina Ekstrakurikuler & Literasi
+daftar_pengajar:
+  - nama: Hanga Rafly Suprapto, S.M G.r
+    jabatan: Guru Mata Pelajaran Penjaskes
+    foto: /assets/images/rafli.png
+  - nama: M. Rowiyan, S.Pd.I
+    jabatan: Guru Mata Pelajaran Al Quran Hadits
+    foto: /assets/images/rowiyann.png
+  - nama: Mustopa Kamal, S.Pd
+    jabatan: Guru Mata Pelajaran Prakarya
+    foto: /assets/images/kamal.png
+  - nama: Riki Hidayat, S.Pd
+    jabatan: Guru Mata Pelajaran Matematika
+    foto: /assets/images/rikiii.png
+  - nama: Yuni Astutik, S.Pd
+    jabatan: Guru Mata Pelajaran IPA & Matematika
+  - nama: Uun Humairoh, S.Pd.I
+    jabatan: Guru Mata Pelajaran Fiqih
+    foto: /assets/images/uuun.png
+  - nama: Tati Kurniawati, S.Pd.I
+    jabatan: Guru Mata Pelajaran Bahasa Arab
+    foto: /assets/images/tatiii.png
+  - nama: Haeriah, S.E
+    jabatan: Guru Mata Pelajaran IPS
+    foto: /assets/images/haeriahh.png
+  - nama: Shopianti, S.H
+    jabatan: Guru Mata Pelajaran SKI
+    foto: /assets/images/sopi.png
+  - nama: Siti Hisna Siha
+    jabatan: Guru Mata Pelajaran SBK
+    foto: /assets/images/sihaa.png
+  - nama: Rika S.E
+    jabatan: Guru Mata Pelajaran B. Indonesia
+    foto: /assets/images/rikaa.png
+  - nama: Yuyun Qurrotul Uyun S.Kom
+    jabatan: Guru Mata Pelajaran PPKN
+    foto: /assets/images/uyung.png
+  - nama: Nadia Irham, S.Pd
+    jabatan: Guru Mata Pelajaran B. Inggris
+  - nama: Maria Ulfah, S.Hi
+    jabatan: Guru Mata Pelajaran Aqidah Akhlak
+  - nama: Yeyen Nurul Hamidah, S.Hi
+    jabatan: Guru Mata Pelajaran Muatan Lokal
+    foto: /assets/images/WhatsApp Image 2026-12-04 at 13.33.57.jpeg
+  - nama: Rahmawida Putri, M.Pd
+    jabatan: Guru Mata Pelajaran IPA
 profil_siswa: >
   Siswa MTs Masyariqul Anwar berasal dari lingkungan sekitar Gintung, Kecamatan
   Jayanti, dan wilayah sekitarnya dengan pembinaan rutin di bidang akademik,

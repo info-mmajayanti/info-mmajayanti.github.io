@@ -67,6 +67,9 @@ daftar_pengajar:
   - nama: Saddam Husen, S.E
     jabatan: Guru Mata Pelajaran TIK
     foto: /assets/images/Potret Pria Berbaju Ungu di Studio.png
+  - nama: Haeriah, S.E
+    jabatan: Guru Mata Pelajaran Ekonomi
+    foto: /assets/images/Potret Formal Wanita Berhijab Bermotif.png
 profil_siswa: >
   Siswa SMA Masyariqul Anwar dibina untuk berkembang secara akademik,
   organisatoris, dan sosial melalui beragam kegiatan intra maupun

@@ -85,7 +85,7 @@ layout: null
         <img
           src="{{ '/assets/images/logomma.png?v=2' | relative_url }}"
           alt="Logo {{ s.nama_sekolah | default: site.title }}"
-          class="w-11 h-11 rounded-xl object-contain bg-white p-1 border border-cream-300 shadow-soft shrink-0"
+          class="w-11 h-11 object-contain shrink-0"
         />
         <div class="leading-tight">
           <div class="font-heading font-bold text-forest-900 text-base sm:text-lg tracking-tight">{{ s.nama_sekolah | default: site.title }}</div>
@@ -146,7 +146,7 @@ layout: null
   </header>
 
   <main>
-    <!-- Hero Section (Overlay Redup CSS Langsung agar Teks Tajam & Gedung Teduh) -->
+    <!-- Hero Section -->
     <section id="beranda" class="pt-6 pb-10 sm:pt-8 sm:pb-12 px-4 sm:px-6">
       <div class="max-w-6xl mx-auto">
         <div class="relative rounded-2xl overflow-hidden shadow-soft-lg bg-forest-900 min-h-[420px] sm:min-h-[500px] flex items-end">
@@ -338,7 +338,7 @@ layout: null
       </div>
     </section>
 
-    <!-- Mengapa Memilih Kami Section (Ringkas 3 Kolom x 2 Baris) -->
+    <!-- Mengapa Memilih Kami Section -->
     <section id="keunggulan" class="py-8 sm:py-12 px-4 sm:px-6 bg-cream-100 scroll-mt-20">
       <div class="max-w-6xl mx-auto">
         <div class="text-center max-w-xl mx-auto mb-6">
@@ -684,7 +684,7 @@ layout: null
     </section>
   </main>
 
-  <!-- Institutional Footer -->
+  <!-- Institutional Footer (Logo Tanpa Kotak Putih + Outline Putih Tegas) -->
   <footer class="bg-forest-950 text-cream-100/80 border-t border-gold-500/25">
     <div class="max-w-6xl mx-auto px-4 sm:px-6 py-12 grid grid-cols-1 md:grid-cols-12 gap-8">
       <div class="md:col-span-5">
@@ -692,7 +692,8 @@ layout: null
           <img
             src="{{ '/assets/images/logomma.png?v=2' | relative_url }}"
             alt="Logo {{ s.nama_sekolah | default: site.title }}"
-            class="w-11 h-11 rounded-xl object-contain bg-white p-1 shrink-0"
+            class="w-12 h-12 object-contain shrink-0"
+            style="filter: drop-shadow(1px 0 0 #fff) drop-shadow(-1px 0 0 #fff) drop-shadow(0 1px 0 #fff) drop-shadow(0 -1px 0 #fff);"
           />
           <div class="leading-tight">
             <div class="font-heading font-bold text-cream-50 text-lg">{{ s.nama_sekolah | default: site.title }}</div>
@@ -734,7 +735,7 @@ layout: null
       </div>
     </div>
     <div class="border-t border-cream-100/10 py-5 px-4 sm:px-6 text-xs text-cream-100/60">
-      <div class="max-w-6xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-2">
+      <div class="max-w-6xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-2 sm:pr-36">
         <div>© {{ "now" | date: "%Y" }} {{ s.nama_sekolah | default: site.title }}. Seluruh hak cipta dilindungi.</div>
         <div>Portal Informasi Resmi Sekolah</div>
       </div>
@@ -801,7 +802,7 @@ layout: null
     }
 
     function escapeHtml(str) {
-      return String(str || '').replace(/&/g, '&').replace(/</g, '<').replace(/>/g, '>').replace(/"/g, '"');
+      return String(str || '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
     }
 
     function renderNews() {

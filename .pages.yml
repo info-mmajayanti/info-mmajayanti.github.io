@@ -92,6 +92,12 @@ content:
       - name: telepon
         label: Nomor Telepon / WhatsApp TU
         type: string
+      - name: instagram_url
+        label: Tautan Instagram Sekolah (opsional)
+        type: string
+      - name: wa_channel_url
+        label: Tautan Saluran / Channel WhatsApp Sekolah (opsional)
+        type: string
       - name: program_label
         label: Label Kecil Bagian Program
         type: string

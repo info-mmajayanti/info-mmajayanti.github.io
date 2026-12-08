@@ -414,13 +414,32 @@ layout: null
       </div>
     </section>
 
-    <!-- Berita & Kegiatan Section -->
+    <!-- Berita & Kegiatan Section (dengan Tombol Instagram & Saluran WhatsApp) -->
     <section id="berita" class="py-10 sm:py-14 px-4 sm:px-6 bg-cream-50 border-y border-cream-300/70 scroll-mt-20">
       <div class="max-w-6xl mx-auto">
-        <div class="max-w-2xl mb-7">
-          <div class="text-xs font-semibold uppercase tracking-[0.16em] text-gold-600 mb-2">Portal Informasi</div>
-          <h2 class="text-2xl sm:text-4xl font-bold text-forest-900 tracking-tight">Berita & Kegiatan Sekolah</h2>
-          <p class="mt-3 text-sm sm:text-base text-stone-600 leading-relaxed">Dokumentasi aktivitas, prestasi siswa, dan pengumuman resmi terbaru.</p>
+        <div class="flex flex-col lg:flex-row lg:items-end justify-between gap-5 mb-7">
+          <div class="max-w-2xl">
+            <div class="text-xs font-semibold uppercase tracking-[0.16em] text-gold-600 mb-2">Portal Informasi</div>
+            <h2 class="text-2xl sm:text-4xl font-bold text-forest-900 tracking-tight">Berita & Kegiatan Sekolah</h2>
+            <p class="mt-3 text-sm sm:text-base text-stone-600 leading-relaxed">Dokumentasi aktivitas, prestasi siswa, dan pengumuman resmi terbaru.</p>
+          </div>
+          {% if (s.instagram_url and s.instagram_url != "") or (s.wa_channel_url and s.wa_channel_url != "") %}
+          <div class="flex flex-wrap items-center gap-2.5 lg:pb-1">
+            <span class="text-xs font-medium text-stone-500 mr-1">Ikuti kabar harian:</span>
+            {% if s.instagram_url and s.instagram_url != "" %}
+            <a href="{{ s.instagram_url }}" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-2 px-3.5 py-2 rounded-lg bg-white hover:bg-forest-50 text-forest-900 border border-[#D8CEB8] text-xs font-semibold shadow-soft transition-colors">
+              <i data-lucide="instagram" class="w-4 h-4 text-gold-600"></i>
+              <span>Instagram</span>
+            </a>
+            {% endif %}
+            {% if s.wa_channel_url and s.wa_channel_url != "" %}
+            <a href="{{ s.wa_channel_url }}" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-2 px-3.5 py-2 rounded-lg bg-forest-900 hover:bg-forest-800 text-cream-50 text-xs font-semibold shadow-soft transition-colors">
+              <i data-lucide="megaphone" class="w-4 h-4 text-gold-300"></i>
+              <span>Saluran WhatsApp</span>
+            </a>
+            {% endif %}
+          </div>
+          {% endif %}
         </div>
 
         <!-- Filter & Search -->
@@ -684,7 +703,7 @@ layout: null
     </section>
   </main>
 
-  <!-- Institutional Footer (Logo Tanpa Kotak Putih + Outline Putih Tegas) -->
+  <!-- Institutional Footer (Logo Outline Putih + Tombol Instagram & Saluran WhatsApp) -->
   <footer class="bg-forest-950 text-cream-100/80 border-t border-gold-500/25">
     <div class="max-w-6xl mx-auto px-4 sm:px-6 py-12 grid grid-cols-1 md:grid-cols-12 gap-8">
       <div class="md:col-span-5">
@@ -703,6 +722,22 @@ layout: null
         <p class="mt-4 text-xs sm:text-sm text-cream-100/75 leading-relaxed max-w-sm">
           {{ s.hero_deskripsi | default: site.description }}
         </p>
+        {% if (s.instagram_url and s.instagram_url != "") or (s.wa_channel_url and s.wa_channel_url != "") %}
+        <div class="mt-5 flex flex-wrap items-center gap-2.5">
+          {% if s.instagram_url and s.instagram_url != "" %}
+          <a href="{{ s.instagram_url }}" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-2 px-3.5 py-2 rounded-lg bg-cream-50/10 hover:bg-cream-50/20 text-cream-50 border border-gold-500/30 text-xs font-semibold transition-colors">
+            <i data-lucide="instagram" class="w-3.5 h-3.5 text-gold-300"></i>
+            <span>Instagram</span>
+          </a>
+          {% endif %}
+          {% if s.wa_channel_url and s.wa_channel_url != "" %}
+          <a href="{{ s.wa_channel_url }}" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-2 px-3.5 py-2 rounded-lg bg-cream-50/10 hover:bg-cream-50/20 text-cream-50 border border-gold-500/30 text-xs font-semibold transition-colors">
+            <i data-lucide="megaphone" class="w-3.5 h-3.5 text-gold-300"></i>
+            <span>Saluran WhatsApp</span>
+          </a>
+          {% endif %}
+        </div>
+        {% endif %}
       </div>
 
       <div class="md:col-span-3">
@@ -802,7 +837,7 @@ layout: null
     }
 
     function escapeHtml(str) {
-      return String(str || '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+      return String(str || '').replace(/&/g, '&').replace(/</g, '<').replace(/>/g, '>').replace(/"/g, '"');
     }
 
     function renderNews() {

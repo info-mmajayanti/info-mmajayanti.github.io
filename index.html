@@ -71,7 +71,7 @@ layout: null
         <span class="w-1.5 h-1.5 rounded-full bg-gold-500 shrink-0"></span>
         <span class="text-cream-100/90">{{ s.pengumuman_atas }}</span>
       </div>
-      <a href="#ppdb" class="text-gold-300 hover:text-cream-50 font-medium underline underline-offset-4 whitespace-nowrap transition-colors">
+      <a href="{{ '/ppdb/' | relative_url }}" class="text-gold-300 hover:text-cream-50 font-medium underline underline-offset-4 whitespace-nowrap transition-colors">
         Selengkapnya
       </a>
     </div>
@@ -123,7 +123,7 @@ layout: null
       </nav>
 
       <div class="flex items-center gap-2.5">
-        <a href="#ppdb" class="hidden sm:inline-flex items-center gap-2 px-4 py-2.5 rounded-lg bg-forest-900 hover:bg-forest-800 text-cream-50 text-xs sm:text-sm font-semibold shadow-soft transition-colors">
+        <a href="{{ '/ppdb/' | relative_url }}" class="hidden sm:inline-flex items-center gap-2 px-4 py-2.5 rounded-lg bg-forest-900 hover:bg-forest-800 text-cream-50 text-xs sm:text-sm font-semibold shadow-soft transition-colors">
           <span>Info PPDB</span>
         </a>
         <button id="mobileMenuBtn" type="button" aria-label="Buka menu navigasi" class="md:hidden p-2 rounded-lg text-stone-600 hover:bg-cream-200 cursor-pointer">
@@ -139,7 +139,7 @@ layout: null
       <a href="{{ '/profil-mts/' | relative_url }}" class="mobile-nav-link block pl-6 pr-3 py-2 rounded-lg text-sm font-semibold text-forest-900 hover:bg-forest-50">MTs Masyariqul Anwar</a>
       <a href="{{ '/profil-sma/' | relative_url }}" class="mobile-nav-link block pl-6 pr-3 py-2 rounded-lg text-sm font-semibold text-forest-900 hover:bg-forest-50">SMA Masyariqul Anwar</a>
       <a href="#berita" class="mobile-nav-link block px-3 py-2 rounded-lg text-sm font-medium text-stone-700 hover:bg-cream-100">Berita & Kegiatan</a>
-      <a href="#ppdb" class="mobile-nav-link block px-3 py-2 rounded-lg text-sm font-medium text-stone-700 hover:bg-cream-100">PPDB</a>
+      <a href="{{ '/ppdb/' | relative_url }}" class="mobile-nav-link block px-3 py-2 rounded-lg text-sm font-medium text-stone-700 hover:bg-cream-100">Info PPDB</a>
       <a href="#galeri" class="mobile-nav-link block px-3 py-2 rounded-lg text-sm font-medium text-stone-700 hover:bg-cream-100">Galeri Foto</a>
       <a href="#kontak" class="mobile-nav-link block px-3 py-2 rounded-lg text-sm font-medium text-stone-700 hover:bg-cream-100">Kontak</a>
     </div>
@@ -496,13 +496,12 @@ layout: null
             </div>
           </div>
           <div class="mt-7 flex flex-wrap gap-3">
-            {% if s.ppdb_form_url and s.ppdb_form_url != "" %}
-            <a href="{{ s.ppdb_form_url }}" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-2 px-6 py-3 rounded-lg bg-gold-500 hover:bg-gold-600 text-forest-950 text-sm font-semibold shadow-soft transition-colors">
-              <i data-lucide="external-link" class="w-4 h-4"></i>
-              <span>Daftar PPDB Online</span>
+            <a href="{{ '/ppdb/' | relative_url }}" class="inline-flex items-center gap-2 px-6 py-3 rounded-lg bg-gold-500 hover:bg-gold-600 text-forest-950 text-sm font-semibold shadow-soft transition-colors">
+              <i data-lucide="file-pen-line" class="w-4 h-4"></i>
+              <span>Info PPDB & Registrasi Online</span>
+              <i data-lucide="arrow-right" class="w-4 h-4"></i>
             </a>
-            {% endif %}
-            <a id="waPpdbBtn" href="#" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-2 px-6 py-3 rounded-lg {% if s.ppdb_form_url and s.ppdb_form_url != '' %}bg-cream-50/10 hover:bg-cream-50/20 text-cream-50 border border-cream-100/30{% else %}bg-gold-500 hover:bg-gold-600 text-forest-950 shadow-soft{% endif %} text-sm font-semibold transition-colors">
+            <a id="waPpdbBtn" href="#" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-2 px-6 py-3 rounded-lg bg-cream-50/10 hover:bg-cream-50/20 text-cream-50 border border-cream-100/30 text-sm font-semibold transition-colors">
               <i data-lucide="message-circle" class="w-4 h-4"></i>
               <span>Tanya Info PPDB via WhatsApp</span>
             </a>
@@ -746,7 +745,7 @@ layout: null
           <li><a href="{{ '/profil-mts/' | relative_url }}" class="hover:text-gold-300 transition-colors">Profil MTs Masyariqul Anwar</a></li>
           <li><a href="{{ '/profil-sma/' | relative_url }}" class="hover:text-gold-300 transition-colors">Profil SMA Masyariqul Anwar</a></li>
           <li><a href="#berita" class="hover:text-gold-300 transition-colors">Berita & Kegiatan</a></li>
-          <li><a href="#ppdb" class="hover:text-gold-300 transition-colors">Informasi PPDB</a></li>
+          <li><a href="{{ '/ppdb/' | relative_url }}" class="hover:text-gold-300 transition-colors">Informasi PPDB</a></li>
           <li><a href="#galeri" class="hover:text-gold-300 transition-colors">Galeri Foto</a></li>
         </ul>
       </div>

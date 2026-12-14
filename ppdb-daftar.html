@@ -65,8 +65,8 @@ permalink: /ppdb/daftar/
       color: #111827;
       font-family: Arial, Helvetica, sans-serif;
       font-size: 11px;
-      line-height: 1.35;
-      padding: 26px 42px 24px 42px;
+      line-height: 1.3;
+      padding: 20px 42px 16px 42px;
       box-sizing: border-box;
     }
     .pdf-table {
@@ -74,7 +74,7 @@ permalink: /ppdb/daftar/
       border-collapse: collapse;
     }
     .pdf-table td {
-      padding: 2.5px 0;
+      padding: 2px 0;
       vertical-align: bottom;
     }
     .pdf-num {
@@ -534,30 +534,30 @@ permalink: /ppdb/daftar/
                 </table>
 
                 <!-- Pas Photo & Tanda Tangan -->
-                <div style="display:flex; justify-content:space-between; align-items:flex-start; margin-top:16px; padding:0 10px;">
+                <div style="display:flex; justify-content:space-between; align-items:flex-start; margin-top:12px; padding:0 10px;">
                   <div style="width:220px;">
-                    <div id="pPhotoBox" style="width:88px; height:114px; border:1px solid #374151; display:flex; align-items:center; justify-content:center; font-size:10.5px; color:#4b5563; overflow:hidden; margin-bottom:10px; background-color:#f9fafb; background-size:cover; background-position:center top;">
+                    <div id="pPhotoBox" style="width:88px; height:114px; border:1px solid #374151; display:flex; align-items:center; justify-content:center; font-size:10.5px; color:#4b5563; overflow:hidden; margin-bottom:8px; background-color:#f9fafb;">
                       Pas Photo 3x4
                     </div>
                     <div>Menyetujui,</div>
                     <div>Orang Tua / Wali</div>
-                    <div style="height:40px;"></div>
+                    <div style="height:32px;"></div>
                     <div style="border-bottom:1px solid #374151; width:185px;"></div>
                     <div style="font-size:10px; color:#4b5563; margin-top:2px;">( Nama Terang & Tanda Tangan )</div>
                   </div>
                   <div style="width:230px; padding-top:4px;">
                     <div id="pTanggal">Tangerang, ............................</div>
                     <div>Calon Peserta Didik Baru</div>
-                    <div style="height:40px;"></div>
-                    <div id="pSignNama" style="font-weight:600; font-size:11px; border-bottom:1px solid #374151; width:205px; padding-bottom:2px; margin-bottom:16px;"></div>
+                    <div style="height:32px;"></div>
+                    <div id="pSignNama" style="font-weight:600; font-size:11px; border-bottom:1px solid #374151; width:205px; padding-bottom:2px; margin-bottom:14px;"></div>
                     <div>Koordinator PPDB</div>
-                    <div style="height:40px;"></div>
+                    <div style="height:32px;"></div>
                     <div style="border-bottom:1px solid #374151; width:205px;"></div>
                   </div>
                 </div>
 
                 <!-- Persyaratan -->
-                <div style="margin-top:14px; padding-top:8px; border-top:1px solid #9ca3af; font-size:10px; font-style:italic; line-height:1.45;">
+                <div style="margin-top:10px; padding-top:7px; border-top:1px solid #9ca3af; font-size:10px; font-style:italic; line-height:1.4;">
                   <div style="font-weight:700; margin-bottom:4px; color:#0F3D2E; font-style:normal;">Persyaratan :</div>
                   <table style="width:100%; border-collapse:collapse;">
                     <tr><td style="width:310px; padding:1.5px 0;">1. FC. Ijazah / Surat Keterangan Lulus ( 2 Lb )</td><td><span class="pdf-check" id="pChk1"></span></td></tr>
@@ -584,6 +584,40 @@ permalink: /ppdb/daftar/
     let uploadedPhotoDataUrl = '';
     let uploadedPhotoFile = null;
     const uploadedDocs = {};
+
+    function cropPhotoTo3x4(dataUrl) {
+      return new Promise((resolve) => {
+        const img = new Image();
+        img.onload = () => {
+          const targetW = 528;
+          const targetH = 684;
+          const targetRatio = targetW / targetH;
+          const imgRatio = img.width / img.height;
+
+          let sx = 0, sy = 0, sw = img.width, sh = img.height;
+          if (imgRatio > targetRatio) {
+            sw = img.height * targetRatio;
+            sx = (img.width - sw) / 2;
+          } else {
+            sh = img.width / targetRatio;
+            sy = Math.max(0, (img.height - sh) * 0.15);
+          }
+
+          const canvas = document.createElement('canvas');
+          canvas.width = targetW;
+          canvas.height = targetH;
+          const ctx = canvas.getContext('2d');
+          ctx.imageSmoothingEnabled = true;
+          ctx.imageSmoothingQuality = 'high';
+          ctx.fillStyle = '#ffffff';
+          ctx.fillRect(0, 0, targetW, targetH);
+          ctx.drawImage(img, sx, sy, sw, sh, 0, 0, targetW, targetH);
+          resolve(canvas.toDataURL('image/jpeg', 0.96));
+        };
+        img.onerror = () => resolve(dataUrl);
+        img.src = dataUrl;
+      });
+    }
 
     function fileToPayload(file, prefix) {
       return new Promise((resolve) => {
@@ -615,14 +649,15 @@ permalink: /ppdb/daftar/
         return;
       }
       const reader = new FileReader();
-      reader.onload = (ev) => {
-        uploadedPhotoDataUrl = ev.target.result || '';
-        const base64 = uploadedPhotoDataUrl.includes(',') ? uploadedPhotoDataUrl.split(',')[1] : uploadedPhotoDataUrl;
+      reader.onload = async (ev) => {
+        const rawDataUrl = ev.target.result || '';
+        const base64 = rawDataUrl.includes(',') ? rawDataUrl.split(',')[1] : rawDataUrl;
         uploadedPhotoFile = {
           name: `0_Pas_Photo_${file.name}`,
           mimeType: file.type || 'image/jpeg',
           base64: base64
         };
+        uploadedPhotoDataUrl = await cropPhotoTo3x4(rawDataUrl);
       };
       reader.readAsDataURL(file);
     });
@@ -708,10 +743,8 @@ permalink: /ppdb/daftar/
 
       const photoBox = document.getElementById('pPhotoBox');
       if (uploadedPhotoDataUrl) {
-        photoBox.style.backgroundImage = `url("${uploadedPhotoDataUrl}")`;
-        photoBox.textContent = '';
+        photoBox.innerHTML = `<img src="${uploadedPhotoDataUrl}" alt="Pas Photo 3x4" style="width:100%; height:100%; display:block;" />`;
       } else {
-        photoBox.style.backgroundImage = 'none';
         photoBox.textContent = 'Pas Photo 3x4';
       }
 
@@ -729,8 +762,8 @@ permalink: /ppdb/daftar/
       const opt = {
         margin: [6, 4, 6, 4],
         filename: filename,
-        image: { type: 'jpeg', quality: 0.98 },
-        html2canvas: { scale: 2, useCORS: true, scrollY: 0 },
+        image: { type: 'jpeg', quality: 1.0 },
+        html2canvas: { scale: 3, useCORS: true, scrollY: 0 },
         jsPDF: { unit: 'mm', format: 'a4', orientation: 'portrait' }
       };
 

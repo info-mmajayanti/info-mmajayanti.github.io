@@ -80,6 +80,9 @@ content:
       - name: ppdb_form_url
         label: Tautan Google Form PPDB (opsional)
         type: string
+      - name: ppdb_gas_url
+        label: Tautan Web App Google Apps Script PPDB (Auto-Simpan ke Drive)
+        type: string
       - name: alamat
         label: Alamat Sekolah
         type: string

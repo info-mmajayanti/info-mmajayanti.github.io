@@ -1,1 +1,655 @@
+---
+layout: null
+permalink: /ppdb/daftar/
+---
+<!DOCTYPE html>
+<html lang="id" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Registrasi Online PPDB — {{ site.data.sekolah.nama_sekolah | default: site.title }}</title>
+  <meta name="description" content="Formulir Registrasi Online PPDB MTs & SMA Masyariqul Anwar Gintung dengan unduh otomatis formulir PDF resmi." />
+  <link rel="icon" type="image/png" href="{{ '/assets/images/logomma.png?v=2' | relative_url }}" />
+  <link rel="apple-touch-icon" href="{{ '/assets/images/logomma.png?v=2' | relative_url }}" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <script src="https://cdn.tailwindcss.com/3.4.17"></script>
+  <script src="https://unpkg.com/lucide@0.460.0/dist/umd/lucide.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/html2pdf.js/0.10.1/html2pdf.bundle.min.js"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['"Plus Jakarta Sans"', 'system-ui', 'sans-serif'],
+            serif: ['"Playfair Display"', 'Georgia', 'serif'],
+          },
+          colors: {
+            forest: {
+              950: '#09261C',
+              900: '#0F3D2E',
+              800: '#16503D',
+              700: '#1F634C',
+              50: '#F1F6F3',
+            },
+            cream: {
+              50: '#FDFBF7',
+              100: '#FAF7F0',
+              200: '#F2ECE0',
+              300: '#E6DEC8',
+            },
+            gold: {
+              300: '#E2C687',
+              500: '#C5A059',
+              600: '#A9833E',
+              50: '#FAF5E8',
+            }
+          },
+          boxShadow: {
+            soft: '0 4px 18px rgba(15, 61, 46, 0.07)',
+            'soft-lg': '0 12px 32px rgba(15, 61, 46, 0.11)',
+          }
+        }
+      }
+    };
+  </script>
+  <style>
+    body { font-family: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif; }
+    h1, h2, .font-heading { font-family: 'Playfair Display', Georgia, serif; }
 
+    #pdfPaper {
+      width: 794px;
+      background: #ffffff;
+      color: #111111;
+      font-family: Arial, Helvetica, sans-serif;
+      font-size: 11px;
+      line-height: 1.32;
+      padding: 28px 40px 26px 40px;
+      box-sizing: border-box;
+    }
+    .pdf-row {
+      display: flex;
+      align-items: flex-end;
+      margin-bottom: 3.5px;
+    }
+    .pdf-num {
+      width: 20px;
+      flex-shrink: 0;
+    }
+    .pdf-label {
+      width: 255px;
+      flex-shrink: 0;
+    }
+    .pdf-sublabel {
+      width: 235px;
+      padding-left: 20px;
+      flex-shrink: 0;
+    }
+    .pdf-colon {
+      width: 12px;
+      flex-shrink: 0;
+      text-align: center;
+    }
+    .pdf-val {
+      flex: 1;
+      border-bottom: 1px dotted #222222;
+      min-height: 15px;
+      padding: 0 4px 1px 4px;
+      font-weight: 500;
+      color: #000000;
+      word-break: break-word;
+    }
+    .pdf-check {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 18px;
+      height: 13px;
+      border: 1px solid #111111;
+      font-size: 10px;
+      font-weight: 700;
+      line-height: 1;
+    }
+
+    @media print {
+      @page { size: A4 portrait; margin: 8mm; }
+      body * { visibility: hidden !important; }
+      #pdfPrintArea, #pdfPrintArea * { visibility: visible !important; }
+      #pdfPrintArea {
+        position: absolute !important;
+        left: 0 !important;
+        top: 0 !important;
+        width: 100% !important;
+        margin: 0 !important;
+        padding: 0 !important;
+        box-shadow: none !important;
+        border: none !important;
+      }
+    }
+  </style>
+</head>
+<body class="bg-cream-100 text-stone-700 antialiased selection:bg-forest-50 selection:text-forest-900">
+
+  {% assign s = site.data.sekolah %}
+
+  <!-- Sticky Navigation -->
+  <header class="sticky top-0 z-40 bg-cream-50/95 backdrop-blur border-b border-cream-300/80">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 h-20 flex items-center justify-between gap-4">
+      <a href="{{ '/' | relative_url }}" class="flex items-center gap-3.5 group">
+        <img
+          src="{{ '/assets/images/logomma.png?v=2' | relative_url }}"
+          alt="Logo {{ s.nama_sekolah | default: site.title }}"
+          class="w-11 h-11 object-contain shrink-0"
+        />
+        <div class="leading-tight">
+          <div class="font-heading font-bold text-forest-900 text-base sm:text-lg tracking-tight">{{ s.nama_sekolah | default: site.title }}</div>
+          <div class="text-[11px] text-stone-500 font-medium">Formulir Registrasi Online PPDB</div>
+        </div>
+      </a>
+
+      <div class="flex items-center gap-2.5">
+        <a href="{{ '/ppdb/' | relative_url }}" class="inline-flex items-center gap-2 px-4 py-2 rounded-lg bg-cream-100 hover:bg-cream-200 text-forest-900 border border-cream-300 text-xs sm:text-sm font-semibold transition-colors">
+          <i data-lucide="arrow-left" class="w-4 h-4"></i>
+          <span>Kembali ke Info PPDB</span>
+        </a>
+      </div>
+    </div>
+  </header>
+
+  <main class="py-8 sm:py-12 px-4 sm:px-6">
+    <div class="max-w-4xl mx-auto">
+
+      <!-- Heading -->
+      <div class="mb-7">
+        <div class="inline-flex items-center gap-2 text-gold-600 text-xs font-bold uppercase tracking-[0.16em] mb-2">
+          <span class="w-5 h-px bg-gold-500"></span>
+          <span>PPDB Tahun Pelajaran {{ s.ppdb_tahun | default: "2026/2027" }}</span>
+        </div>
+        <h1 class="text-2xl sm:text-4xl font-bold text-forest-900 tracking-tight">Formulir Pendaftaran Online</h1>
+        <p class="mt-2 text-sm text-stone-600 leading-relaxed">
+          Lengkapi formulir di bawah ini sesuai dokumen resmi (Ijazah & Kartu Keluarga). Setelah dikirim, formulir resmi akan <strong>otomatis tersimpan dan terunduh dalam format PDF</strong> siap cetak.
+        </p>
+      </div>
+
+      <!-- Form Card -->
+      <form id="ppdbForm" class="space-y-6">
+
+        <!-- Pilihan Jenjang -->
+        <div class="bg-white rounded-2xl p-6 sm:p-8 border border-[#D8CEB8] shadow-soft">
+          <h2 class="font-heading text-lg sm:text-xl font-bold text-forest-900 pb-3 border-b border-cream-200 mb-5">Pilihan Jenjang & Jalur Pendaftaran</h2>
+          <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
+            <div>
+              <label for="unitSekolah" class="block text-xs font-semibold text-forest-900 mb-1.5">Jenjang Tujuan *</label>
+              <select id="unitSekolah" required class="w-full px-3.5 py-2.5 rounded-lg border border-cream-300 bg-cream-50/50 text-sm focus:outline-none focus:ring-2 focus:ring-forest-800/25 focus:border-forest-900">
+                <option value="SMA MASYARIQUL ANWAR">SMA Masyariqul Anwar</option>
+                <option value="MTs MASYARIQUL ANWAR">MTs Masyariqul Anwar</option>
+              </select>
+            </div>
+            <div>
+              <label for="jenisDaftar" class="block text-xs font-semibold text-forest-900 mb-1.5">Status Pendaftaran *</label>
+              <select id="jenisDaftar" required class="w-full px-3.5 py-2.5 rounded-lg border border-cream-300 bg-cream-50/50 text-sm focus:outline-none focus:ring-2 focus:ring-forest-800/25 focus:border-forest-900">
+                <option value="Peserta Didik Baru">Peserta Didik Baru</option>
+                <option value="Pindahan (Mutasi Masuk)">Pindahan (Mutasi Masuk)</option>
+              </select>
+            </div>
+            <div>
+              <label for="tahunPelajaran" class="block text-xs font-semibold text-forest-900 mb-1.5">Tahun Pelajaran</label>
+              <input id="tahunPelajaran" type="text" value="{{ s.ppdb_tahun | default: '2026/2027' }}" class="w-full px-3.5 py-2.5 rounded-lg border border-cream-300 bg-cream-50/50 text-sm focus:outline-none focus:ring-2 focus:ring-forest-800/25 focus:border-forest-900" />
+            </div>
+          </div>
+        </div>
+
+        <!-- A. Data Calon Peserta Didik -->
+        <div class="bg-white rounded-2xl p-6 sm:p-8 border border-[#D8CEB8] shadow-soft">
+          <h2 class="font-heading text-lg sm:text-xl font-bold text-forest-900 pb-3 border-b border-cream-200 mb-5">A. Data Calon Peserta Didik</h2>
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+            <div class="sm:col-span-2">
+              <label for="namaSiswa" class="block text-xs font-semibold text-forest-900 mb-1.5">2. Nama Calon Peserta Didik (Sesuai Ijazah) *</label>
+              <input id="namaSiswa" type="text" required placeholder="Contoh: Ahmad Fauzan" class="w-full px-3.5 py-2.5 rounded-lg border border-cream-300 bg-cream-50/50 text-sm focus:outline-none focus:ring-2 focus:ring-forest-800/25 focus:border-forest-900" />
+            </div>
+            <div>
+              <label for="ttlSiswa" class="block text-xs font-semibold text-forest-900 mb-1.5">3. Tempat / Tgl. Lahir *</label>
+              <input id="ttlSiswa" type="text" required placeholder="Contoh: Tangerang, 14 Mei 2011" class="w-full px-3.5 py-2.5 rounded-lg border border-cream-300 bg-cream-50/50 text-sm focus:outline-none focus:ring-2 focus:ring-forest-800/25 focus:border-forest-900" />
+            </div>
+            <div>
+              <label for="noHpSiswa" class="block text-xs font-semibold text-forest-900 mb-1.5">11. No. HP / WhatsApp *</label>
+              <input id="noHpSiswa" type="tel" required placeholder="Contoh: 0812xxxxxxxx" class="w-full px-3.5 py-2.5 rounded-lg border border-cream-300 bg-cream-50/50 text-sm focus:outline-none focus:ring-2 focus:ring-forest-800/25 focus:border-forest-900" />
+            </div>
+            <div>
+              <label for="nikSiswa" class="block text-xs font-semibold text-forest-900 mb-1.5">4. NIK</label>
+              <input id="nikSiswa" type="text" inputmode="numeric" placeholder="16 digit NIK sesuai KK" class="w-full px-3.5 py-2.5 rounded-lg border border-cream-300 bg-cream-50/50 text-sm focus:outline-none focus:ring-2 focus:ring-forest-800/25 focus:border-forest-900" />
+            </div>
+            <div>
+              <label for="nisnSiswa" class="block text-xs font-semibold text-forest-900 mb-1.5">5. NISN</label>
+              <input id="nisnSiswa" type="text" inputmode="numeric" placeholder="10 digit NISN" class="w-full px-3.5 py-2.5 rounded-lg border border-cream-300 bg-cream-50/50 text-sm focus:outline-none focus:ring-2 focus:ring-forest-800/25 focus:border-forest-900" />
+            </div>
+            <div class="sm:col-span-2">
+              <label for="alamatSiswa" class="block text-xs font-semibold text-forest-900 mb-1.5">6. Alamat Lengkap (Kp./Jl., RT/RW) *</label>
+              <input id="alamatSiswa" type="text" required placeholder="Contoh: Kp. Pasir Gintung RT 002/001" class="w-full px-3.5 py-2.5 rounded-lg border border-cream-300 bg-cream-50/50 text-sm focus:outline-none focus:ring-2 focus:ring-forest-800/25 focus:border-forest-900" />
+            </div>
+            <div class="sm:col-span-2">
+              <label for="desaKecKab" class="block text-xs font-semibold text-forest-900 mb-1.5">Desa / Kec. / Kab *</label>
+              <input id="desaKecKab" type="text" required placeholder="Contoh: Pasir Gintung / Jayanti / Kab. Tangerang" class="w-full px-3.5 py-2.5 rounded-lg border border-cream-300 bg-cream-50/50 text-sm focus:outline-none focus:ring-2 focus:ring-forest-800/25 focus:border-forest-900" />
+            </div>
+            <div>
+              <label for="asalSekolah" class="block text-xs font-semibold text-forest-900 mb-1.5">7. Asal Sekolah *</label>
+              <input id="asalSekolah" type="text" required placeholder="Contoh: MTs Masyariqul Anwar / SMPN 1 Jayanti" class="w-full px-3.5 py-2.5 rounded-lg border border-cream-300 bg-cream-50/50 text-sm focus:outline-none focus:ring-2 focus:ring-forest-800/25 focus:border-forest-900" />
+            </div>
+            <div>
+              <label for="npsnAsal" class="block text-xs font-semibold text-forest-900 mb-1.5">8. NPSN Asal Sekolah</label>
+              <input id="npsnAsal" type="text" inputmode="numeric" placeholder="8 digit NPSN sekolah asal (jika tahu)" class="w-full px-3.5 py-2.5 rounded-lg border border-cream-300 bg-cream-50/50 text-sm focus:outline-none focus:ring-2 focus:ring-forest-800/25 focus:border-forest-900" />
+            </div>
+          </div>
+          <p class="mt-3 text-[11px] text-stone-500">
+            * Kolom <strong>No. Register Pendaftaran</strong>, <strong>Diterima di Sekolah Ini</strong>, dan <strong>Masuk Tanggal</strong> akan tercetak kosong pada formulir PDF untuk diisi oleh Panitia PPDB.
+          </p>
+        </div>
+
+        <!-- B. Data Orang Tua -->
+        <div class="bg-white rounded-2xl p-6 sm:p-8 border border-[#D8CEB8] shadow-soft space-y-6">
+          <h2 class="font-heading text-lg sm:text-xl font-bold text-forest-900 pb-3 border-b border-cream-200">B. Data Orang Tua (Nomor 12)</h2>
+
+          <div>
+            <div class="text-xs font-bold uppercase tracking-wider text-gold-600 mb-3">Data Ayah</div>
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+              <div>
+                <label for="namaAyah" class="block text-xs font-semibold text-forest-900 mb-1.5">a. Nama Ayah *</label>
+                <input id="namaAyah" type="text" required class="w-full px-3.5 py-2.5 rounded-lg border border-cream-300 bg-cream-50/50 text-sm focus:outline-none focus:ring-2 focus:ring-forest-800/25 focus:border-forest-900" />
+              </div>
+              <div>
+                <label for="nikAyah" class="block text-xs font-semibold text-forest-900 mb-1.5">b. NIK Ayah</label>
+                <input id="nikAyah" type="text" inputmode="numeric" class="w-full px-3.5 py-2.5 rounded-lg border border-cream-300 bg-cream-50/50 text-sm focus:outline-none focus:ring-2 focus:ring-forest-800/25 focus:border-forest-900" />
+              </div>
+              <div>
+                <label for="kerjaAyah" class="block text-xs font-semibold text-forest-900 mb-1.5">c. Pekerjaan Ayah</label>
+                <input id="kerjaAyah" type="text" class="w-full px-3.5 py-2.5 rounded-lg border border-cream-300 bg-cream-50/50 text-sm focus:outline-none focus:ring-2 focus:ring-forest-800/25 focus:border-forest-900" />
+              </div>
+              <div>
+                <label for="hpAyah" class="block text-xs font-semibold text-forest-900 mb-1.5">d. No. HP Ayah</label>
+                <input id="hpAyah" type="tel" class="w-full px-3.5 py-2.5 rounded-lg border border-cream-300 bg-cream-50/50 text-sm focus:outline-none focus:ring-2 focus:ring-forest-800/25 focus:border-forest-900" />
+              </div>
+            </div>
+          </div>
+
+          <div class="pt-4 border-t border-cream-200">
+            <div class="text-xs font-bold uppercase tracking-wider text-gold-600 mb-3">Data Ibu</div>
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+              <div>
+                <label for="namaIbu" class="block text-xs font-semibold text-forest-900 mb-1.5">a. Nama Ibu *</label>
+                <input id="namaIbu" type="text" required class="w-full px-3.5 py-2.5 rounded-lg border border-cream-300 bg-cream-50/50 text-sm focus:outline-none focus:ring-2 focus:ring-forest-800/25 focus:border-forest-900" />
+              </div>
+              <div>
+                <label for="nikIbu" class="block text-xs font-semibold text-forest-900 mb-1.5">b. NIK Ibu</label>
+                <input id="nikIbu" type="text" inputmode="numeric" class="w-full px-3.5 py-2.5 rounded-lg border border-cream-300 bg-cream-50/50 text-sm focus:outline-none focus:ring-2 focus:ring-forest-800/25 focus:border-forest-900" />
+              </div>
+              <div>
+                <label for="kerjaIbu" class="block text-xs font-semibold text-forest-900 mb-1.5">c. Pekerjaan Ibu</label>
+                <input id="kerjaIbu" type="text" class="w-full px-3.5 py-2.5 rounded-lg border border-cream-300 bg-cream-50/50 text-sm focus:outline-none focus:ring-2 focus:ring-forest-800/25 focus:border-forest-900" />
+              </div>
+              <div>
+                <label for="hpIbu" class="block text-xs font-semibold text-forest-900 mb-1.5">d. No. HP Ibu</label>
+                <input id="hpIbu" type="tel" class="w-full px-3.5 py-2.5 rounded-lg border border-cream-300 bg-cream-50/50 text-sm focus:outline-none focus:ring-2 focus:ring-forest-800/25 focus:border-forest-900" />
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- C. Data Wali Siswa -->
+        <div class="bg-white rounded-2xl p-6 sm:p-8 border border-[#D8CEB8] shadow-soft">
+          <div class="flex flex-wrap items-center justify-between gap-2 pb-3 border-b border-cream-200 mb-5">
+            <h2 class="font-heading text-lg sm:text-xl font-bold text-forest-900">C. Wali Siswa (Nomor 13)</h2>
+            <span class="text-xs text-stone-500">Opsional — isi jika tinggal bersama wali</span>
+          </div>
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+            <div>
+              <label for="namaWali" class="block text-xs font-semibold text-forest-900 mb-1.5">a. Nama Wali</label>
+              <input id="namaWali" type="text" class="w-full px-3.5 py-2.5 rounded-lg border border-cream-300 bg-cream-50/50 text-sm focus:outline-none focus:ring-2 focus:ring-forest-800/25 focus:border-forest-900" />
+            </div>
+            <div>
+              <label for="nikWali" class="block text-xs font-semibold text-forest-900 mb-1.5">b. NIK Wali</label>
+              <input id="nikWali" type="text" inputmode="numeric" class="w-full px-3.5 py-2.5 rounded-lg border border-cream-300 bg-cream-50/50 text-sm focus:outline-none focus:ring-2 focus:ring-forest-800/25 focus:border-forest-900" />
+            </div>
+            <div>
+              <label for="kerjaWali" class="block text-xs font-semibold text-forest-900 mb-1.5">c. Pekerjaan Wali</label>
+              <input id="kerjaWali" type="text" class="w-full px-3.5 py-2.5 rounded-lg border border-cream-300 bg-cream-50/50 text-sm focus:outline-none focus:ring-2 focus:ring-forest-800/25 focus:border-forest-900" />
+            </div>
+            <div>
+              <label for="hpWali" class="block text-xs font-semibold text-forest-900 mb-1.5">d. No. HP Wali</label>
+              <input id="hpWali" type="tel" class="w-full px-3.5 py-2.5 rounded-lg border border-cream-300 bg-cream-50/50 text-sm focus:outline-none focus:ring-2 focus:ring-forest-800/25 focus:border-forest-900" />
+            </div>
+            <div class="sm:col-span-2">
+              <label for="alamatWali" class="block text-xs font-semibold text-forest-900 mb-1.5">e. Alamat Wali</label>
+              <input id="alamatWali" type="text" class="w-full px-3.5 py-2.5 rounded-lg border border-cream-300 bg-cream-50/50 text-sm focus:outline-none focus:ring-2 focus:ring-forest-800/25 focus:border-forest-900" />
+            </div>
+          </div>
+        </div>
+
+        <!-- D. Pas Photo & Kelengkapan Berkas -->
+        <div class="bg-white rounded-2xl p-6 sm:p-8 border border-[#D8CEB8] shadow-soft">
+          <h2 class="font-heading text-lg sm:text-xl font-bold text-forest-900 pb-3 border-b border-cream-200 mb-5">D. Pas Photo & Kelengkapan Persyaratan</h2>
+          <div class="grid grid-cols-1 md:grid-cols-12 gap-6 items-start">
+            <div class="md:col-span-5">
+              <label for="pasPhotoInput" class="block text-xs font-semibold text-forest-900 mb-1.5">Unggah Pas Photo 3x4 (Opsional)</label>
+              <input id="pasPhotoInput" type="file" accept="image/*" class="block w-full text-xs text-stone-600 file:mr-3 file:py-2 file:px-3.5 file:rounded-lg file:border-0 file:text-xs file:font-semibold file:bg-forest-50 file:text-forest-900 hover:file:bg-cream-200 cursor-pointer" />
+              <p class="mt-2 text-[11px] text-stone-500 leading-relaxed">
+                Jika diunggah, foto otomatis masuk ke kotak Pas Photo pada PDF. Jika dikosongkan, kotak tetap tersedia untuk ditempel foto fisik.
+              </p>
+            </div>
+            <div class="md:col-span-7 space-y-2.5 text-xs sm:text-sm">
+              <div class="font-semibold text-forest-900 mb-1">Tandai berkas yang sudah Anda siapkan:</div>
+              <label class="flex items-center gap-2.5 cursor-pointer">
+                <input type="checkbox" id="chk1" class="rounded border-cream-300 text-forest-900 focus:ring-forest-800" />
+                <span>1. FC. Ijazah / Surat Keterangan Lulus (2 Lb)</span>
+              </label>
+              <label class="flex items-center gap-2.5 cursor-pointer">
+                <input type="checkbox" id="chk2" class="rounded border-cream-300 text-forest-900 focus:ring-forest-800" />
+                <span>2. FC. Kartu Keluarga Terbaru Berbarcode (2 Lb)</span>
+              </label>
+              <label class="flex items-center gap-2.5 cursor-pointer">
+                <input type="checkbox" id="chk3" class="rounded border-cream-300 text-forest-900 focus:ring-forest-800" />
+                <span>3. FC. KTP Ayah dan Ibu (2 Lb)</span>
+              </label>
+              <label class="flex items-center gap-2.5 cursor-pointer">
+                <input type="checkbox" id="chk4" class="rounded border-cream-300 text-forest-900 focus:ring-forest-800" />
+                <span>4. Akta Kelahiran (2 Lb)</span>
+              </label>
+              <label class="flex items-center gap-2.5 cursor-pointer">
+                <input type="checkbox" id="chk5" class="rounded border-cream-300 text-forest-900 focus:ring-forest-800" />
+                <span>5. FC. Kartu KIP jika memiliki (2 Lb)</span>
+              </label>
+            </div>
+          </div>
+        </div>
+
+        <!-- Submit Bar -->
+        <div class="flex flex-col sm:flex-row items-stretch sm:items-center justify-between gap-4 bg-forest-900 text-cream-50 rounded-2xl p-6 shadow-soft-lg">
+          <div class="text-xs sm:text-sm text-cream-100/85">
+            Pastikan data sudah benar. Setelah klik tombol di samping, file <strong>PDF Formulir Resmi</strong> akan langsung terunduh.
+          </div>
+          <button type="submit" id="submitBtn" class="inline-flex items-center justify-center gap-2.5 px-7 py-3.5 rounded-xl bg-gold-500 hover:bg-gold-600 text-forest-950 font-bold text-sm shadow-soft cursor-pointer transition-colors shrink-0">
+            <i data-lucide="file-down" class="w-4 h-4"></i>
+            <span>Simpan & Download PDF</span>
+          </button>
+        </div>
+      </form>
+
+      <!-- Result & Preview Panel (Muncul setelah submit) -->
+      <section id="resultPanel" class="hidden mt-10 space-y-6">
+        <div class="bg-forest-50 border border-forest-900/20 rounded-2xl p-6 sm:p-8 shadow-soft">
+          <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+            <div class="flex items-start gap-3.5">
+              <div class="w-10 h-10 rounded-full bg-forest-900 text-gold-300 flex items-center justify-center shrink-0">
+                <i data-lucide="check-circle-2" class="w-5 h-5"></i>
+              </div>
+              <div>
+                <h2 class="font-heading text-xl font-bold text-forest-900">Formulir Siap & Sedang Diunduh!</h2>
+                <p class="text-sm text-stone-600 mt-1">
+                  Silakan simpan file PDF formulir Anda, lalu kirim konfirmasi ke Panitia PPDB melalui tombol di bawah ini.
+                </p>
+              </div>
+            </div>
+          </div>
+
+          <div class="mt-6 flex flex-wrap gap-3">
+            <button type="button" id="reDownloadPdfBtn" class="inline-flex items-center gap-2 px-5 py-3 rounded-lg bg-forest-900 hover:bg-forest-800 text-cream-50 text-sm font-semibold shadow-soft cursor-pointer transition-colors">
+              <i data-lucide="download" class="w-4 h-4 text-gold-300"></i>
+              <span>Download Ulang PDF</span>
+            </button>
+            <button type="button" onclick="window.print()" class="inline-flex items-center gap-2 px-5 py-3 rounded-lg bg-white hover:bg-cream-50 text-forest-900 border border-[#D8CEB8] text-sm font-semibold cursor-pointer transition-colors">
+              <i data-lucide="printer" class="w-4 h-4 text-gold-600"></i>
+              <span>Cetak / Print A4</span>
+            </button>
+            <a id="sendWaResultBtn" href="#" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-2 px-5 py-3 rounded-lg bg-gold-500 hover:bg-gold-600 text-forest-950 text-sm font-bold shadow-soft transition-colors">
+              <i data-lucide="message-circle" class="w-4 h-4"></i>
+              <span>Kirim Data ke WhatsApp Panitia</span>
+            </a>
+            {% if s.ppdb_form_url and s.ppdb_form_url != "" %}
+            <a href="{{ s.ppdb_form_url }}" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-2 px-5 py-3 rounded-lg bg-white hover:bg-cream-50 text-forest-900 border border-forest-900/30 text-sm font-semibold transition-colors">
+              <i data-lucide="external-link" class="w-4 h-4 text-gold-600"></i>
+              <span>Lanjut Upload Berkas (Google Form)</span>
+            </a>
+            {% endif %}
+          </div>
+        </div>
+
+        <!-- Pratinjau Kertas A4 -->
+        <div class="bg-white rounded-2xl p-4 sm:p-6 border border-[#D8CEB8] shadow-soft">
+          <div class="text-xs font-bold uppercase tracking-wider text-gold-600 mb-3">Pratinjau Hasil Formulir PDF (A4)</div>
+          <div class="overflow-x-auto pb-2">
+            <div id="pdfPrintArea" class="inline-block border border-stone-300 shadow-sm">
+              <div id="pdfPaper">
+                <!-- Kop Formulir -->
+                <div style="display:flex; align-items:center; gap:18px; margin-bottom:16px;">
+                  <img src="{{ '/assets/images/logomma.png?v=2' | relative_url }}" alt="Logo Sekolah" style="width:74px; height:74px; object-fit:contain; flex-shrink:0;" />
+                  <div style="flex:1; text-align:center; padding-right:40px;">
+                    <div style="font-size:15px; font-weight:700; letter-spacing:0.4px;">FORMULIR PENDAFTARAN</div>
+                    <div style="font-size:14px; font-weight:700; margin-top:2px;" id="pHeaderStatus">PESERTA DIDIK BARU DAN PINDAHAN</div>
+                    <div style="font-size:14px; font-weight:700; margin-top:2px;" id="pHeaderUnit">SMA MASYARIQUL ANWAR</div>
+                    <div style="font-size:13.5px; font-weight:700; margin-top:2px;" id="pHeaderTahun">TAHUN PELAJARAN 2026/2027</div>
+                  </div>
+                </div>
+
+                <!-- Item 1 - 11 -->
+                <div class="pdf-row"><span class="pdf-num">1</span><span class="pdf-label">No. Register Pendaftaran ( Diisi Panitia )</span><span class="pdf-colon">:</span><span class="pdf-val"></span></div>
+                <div class="pdf-row"><span class="pdf-num">2</span><span class="pdf-label">Nama Calon Peserta Didik ( Sesuai Ijazah )</span><span class="pdf-colon">:</span><span class="pdf-val" id="pNama"></span></div>
+                <div class="pdf-row"><span class="pdf-num">3</span><span class="pdf-label">Tempat/Tgl. Lahir</span><span class="pdf-colon">:</span><span class="pdf-val" id="pTtl"></span></div>
+                <div class="pdf-row"><span class="pdf-num">4</span><span class="pdf-label">NIK</span><span class="pdf-colon">:</span><span class="pdf-val" id="pNik"></span></div>
+                <div class="pdf-row"><span class="pdf-num">5</span><span class="pdf-label">NISN</span><span class="pdf-colon">:</span><span class="pdf-val" id="pNisn"></span></div>
+                <div class="pdf-row"><span class="pdf-num">6</span><span class="pdf-label">Alamat</span><span class="pdf-colon">:</span><span class="pdf-val" id="pAlamat"></span></div>
+                <div class="pdf-row"><span class="pdf-num"></span><span class="pdf-label">Desa/Kec./Kab</span><span class="pdf-colon">:</span><span class="pdf-val" id="pDesa"></span></div>
+                <div class="pdf-row"><span class="pdf-num">7</span><span class="pdf-label">Asal Sekolah</span><span class="pdf-colon">:</span><span class="pdf-val" id="pAsal"></span></div>
+                <div class="pdf-row"><span class="pdf-num">8</span><span class="pdf-label">NPSN Asal Sekolah</span><span class="pdf-colon">:</span><span class="pdf-val" id="pNpsn"></span></div>
+                <div class="pdf-row"><span class="pdf-num">9</span><span class="pdf-label">Diterima Disekolah Ini</span><span class="pdf-colon">:</span><span class="pdf-val"></span></div>
+                <div class="pdf-row"><span class="pdf-num">10</span><span class="pdf-label">Masuk Tanggal</span><span class="pdf-colon">:</span><span class="pdf-val"></span></div>
+                <div class="pdf-row"><span class="pdf-num">11</span><span class="pdf-label">No. Hp</span><span class="pdf-colon">:</span><span class="pdf-val" id="pHp"></span></div>
+
+                <!-- Item 12 Orang Tua -->
+                <div class="pdf-row" style="margin-top:9px;"><span class="pdf-num">12</span><span class="pdf-label" style="font-weight:600;">Nama Orang Tua</span><span class="pdf-colon"></span><span style="flex:1;"></span></div>
+                <div class="pdf-row"><span class="pdf-num"></span><span class="pdf-sublabel">a. Ayah</span><span class="pdf-colon">:</span><span class="pdf-val" id="pNamaAyah"></span></div>
+                <div class="pdf-row"><span class="pdf-num"></span><span class="pdf-sublabel">b. NIK Ayah</span><span class="pdf-colon">:</span><span class="pdf-val" id="pNikAyah"></span></div>
+                <div class="pdf-row"><span class="pdf-num"></span><span class="pdf-sublabel">c. Pekerjaan</span><span class="pdf-colon">:</span><span class="pdf-val" id="pKerjaAyah"></span></div>
+                <div class="pdf-row"><span class="pdf-num"></span><span class="pdf-sublabel">d. No. Hp</span><span class="pdf-colon">:</span><span class="pdf-val" id="pHpAyah"></span></div>
+
+                <div class="pdf-row" style="margin-top:8px;"><span class="pdf-num"></span><span class="pdf-sublabel">a. Ibu</span><span class="pdf-colon">:</span><span class="pdf-val" id="pNamaIbu"></span></div>
+                <div class="pdf-row"><span class="pdf-num"></span><span class="pdf-sublabel">b. NIK Ibu</span><span class="pdf-colon">:</span><span class="pdf-val" id="pNikIbu"></span></div>
+                <div class="pdf-row"><span class="pdf-num"></span><span class="pdf-sublabel">c. Pekerjaan</span><span class="pdf-colon">:</span><span class="pdf-val" id="pKerjaIbu"></span></div>
+                <div class="pdf-row"><span class="pdf-num"></span><span class="pdf-sublabel">d. No. Hp</span><span class="pdf-colon">:</span><span class="pdf-val" id="pHpIbu"></span></div>
+
+                <!-- Item 13 Wali Siswa -->
+                <div class="pdf-row" style="margin-top:9px;"><span class="pdf-num">13</span><span class="pdf-label" style="font-weight:600;">Wali Siswa</span><span class="pdf-colon"></span><span style="flex:1;"></span></div>
+                <div class="pdf-row"><span class="pdf-num"></span><span class="pdf-sublabel">a. Nama</span><span class="pdf-colon">:</span><span class="pdf-val" id="pNamaWali"></span></div>
+                <div class="pdf-row"><span class="pdf-num"></span><span class="pdf-sublabel">b. NIK Wali</span><span class="pdf-colon">:</span><span class="pdf-val" id="pNikWali"></span></div>
+                <div class="pdf-row"><span class="pdf-num"></span><span class="pdf-sublabel">c. Pekerjaan</span><span class="pdf-colon">:</span><span class="pdf-val" id="pKerjaWali"></span></div>
+                <div class="pdf-row"><span class="pdf-num"></span><span class="pdf-sublabel">d. No. Hp</span><span class="pdf-colon">:</span><span class="pdf-val" id="pHpWali"></span></div>
+                <div class="pdf-row"><span class="pdf-num"></span><span class="pdf-sublabel">e. Alamat Wali</span><span class="pdf-colon">:</span><span class="pdf-val" id="pAlamatWali"></span></div>
+
+                <!-- Pas Photo & Tanda Tangan -->
+                <div style="display:flex; justify-content:space-between; align-items:flex-start; margin-top:18px; padding:0 16px;">
+                  <div style="width:200px;">
+                    <div id="pPhotoBox" style="width:88px; height:112px; border:1px solid #222; display:flex; align-items:center; justify-content:center; font-size:11px; overflow:hidden; margin-bottom:10px; background:#fafafa;">
+                      Pas Photo
+                    </div>
+                    <div>Menyetujui</div>
+                    <div>Orang Tua/Wali</div>
+                    <div style="height:44px;"></div>
+                    <div style="border-bottom:1px dotted #222; width:175px;"></div>
+                  </div>
+                  <div style="width:220px; padding-top:8px;">
+                    <div id="pTanggal">Tangerang, ............................</div>
+                    <div>Calon Peserta Didik Baru</div>
+                    <div style="height:44px;"></div>
+                    <div style="border-bottom:1px dotted #222; width:195px; margin-bottom:18px;"></div>
+                    <div>Koordinator PPDB</div>
+                    <div style="height:44px;"></div>
+                    <div style="border-bottom:1px dotted #222; width:195px;"></div>
+                  </div>
+                </div>
+
+                <!-- Persyaratan -->
+                <div style="margin-top:16px; font-size:10px; font-style:italic; line-height:1.45;">
+                  <div style="font-weight:700; margin-bottom:3px;">Persyaratan :</div>
+                  <div style="display:flex; align-items:center; margin-bottom:2px;">
+                    <span style="width:295px;">1. FC. Ijazah / Surat Keterangan Lulus ( 2 Lb )</span>
+                    <span class="pdf-check" id="pChk1"></span>
+                  </div>
+                  <div style="display:flex; align-items:center; margin-bottom:2px;">
+                    <span style="width:295px;">2. FC. Kartu Keluarga Terbaru ( berbarcode ) ( 2 Lb )</span>
+                    <span class="pdf-check" id="pChk2"></span>
+                  </div>
+                  <div style="display:flex; align-items:center; margin-bottom:2px;">
+                    <span style="width:295px;">3. FC. KTP Ayah dan Ibu ( 2 Lb )</span>
+                    <span class="pdf-check" id="pChk3"></span>
+                  </div>
+                  <div style="display:flex; align-items:center; margin-bottom:2px;">
+                    <span style="width:295px;">4. Akte Kelahiran ( 2 Lb )</span>
+                    <span class="pdf-check" id="pChk4"></span>
+                  </div>
+                  <div style="display:flex; align-items:center; margin-bottom:2px;">
+                    <span style="width:295px;">5. FC Kartu KIP Jika memiliki ( 2 Lb )</span>
+                    <span class="pdf-check" id="pChk5"></span>
+                  </div>
+                  <div>6. Surat Mutasi yg Ditanda Tangani Oleh Kepala sekolah dan dari Aplikasi Dapodik/Emis ( Bagi Yang Mutasi Masuk )</div>
+                  <div>7. Point 1 - 6, Masing2 Masukkan Ke Map Snelhekter warna Kuning</div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+    </div>
+  </main>
+
+  <script>
+    let uploadedPhotoDataUrl = '';
+
+    document.getElementById('pasPhotoInput').addEventListener('change', (e) => {
+      const file = e.target.files && e.target.files[0];
+      if (!file) {
+        uploadedPhotoDataUrl = '';
+        return;
+      }
+      const reader = new FileReader();
+      reader.onload = (ev) => {
+        uploadedPhotoDataUrl = ev.target.result || '';
+      };
+      reader.readAsDataURL(file);
+    });
+
+    function getTodayIndo() {
+      const months = ['Januari', 'Februari', 'Maret', 'April', 'Mei', 'Juni', 'Juli', 'Agustus', 'September', 'Oktober', 'November', 'Desember'];
+      const d = new Date();
+      return `${d.getDate()} ${months[d.getMonth()]} ${d.getFullYear()}`;
+    }
+
+    function fillPdfPaper() {
+      const unit = document.getElementById('unitSekolah').value;
+      const tahun = document.getElementById('tahunPelajaran').value.trim() || '2026/2027';
+      const status = document.getElementById('jenisDaftar').value;
+
+      document.getElementById('pHeaderUnit').textContent = unit.toUpperCase();
+      document.getElementById('pHeaderTahun').textContent = `TAHUN PELAJARAN ${tahun}`;
+      document.getElementById('pHeaderStatus').textContent = status === 'Pindahan (Mutasi Masuk)'
+        ? 'PESERTA DIDIK BARU DAN PINDAHAN (MUTASI)'
+        : 'PESERTA DIDIK BARU DAN PINDAHAN';
+
+      document.getElementById('pNama').textContent = document.getElementById('namaSiswa').value.trim();
+      document.getElementById('pTtl').textContent = document.getElementById('ttlSiswa').value.trim();
+      document.getElementById('pNik').textContent = document.getElementById('nikSiswa').value.trim();
+      document.getElementById('pNisn').textContent = document.getElementById('nisnSiswa').value.trim();
+      document.getElementById('pAlamat').textContent = document.getElementById('alamatSiswa').value.trim();
+      document.getElementById('pDesa').textContent = document.getElementById('desaKecKab').value.trim();
+      document.getElementById('pAsal').textContent = document.getElementById('asalSekolah').value.trim();
+      document.getElementById('pNpsn').textContent = document.getElementById('npsnAsal').value.trim();
+      document.getElementById('pHp').textContent = document.getElementById('noHpSiswa').value.trim();
+
+      document.getElementById('pNamaAyah').textContent = document.getElementById('namaAyah').value.trim();
+      document.getElementById('pNikAyah').textContent = document.getElementById('nikAyah').value.trim();
+      document.getElementById('pKerjaAyah').textContent = document.getElementById('kerjaAyah').value.trim();
+      document.getElementById('pHpAyah').textContent = document.getElementById('hpAyah').value.trim();
+
+      document.getElementById('pNamaIbu').textContent = document.getElementById('namaIbu').value.trim();
+      document.getElementById('pNikIbu').textContent = document.getElementById('nikIbu').value.trim();
+      document.getElementById('pKerjaIbu').textContent = document.getElementById('kerjaIbu').value.trim();
+      document.getElementById('pHpIbu').textContent = document.getElementById('hpIbu').value.trim();
+
+      document.getElementById('pNamaWali').textContent = document.getElementById('namaWali').value.trim();
+      document.getElementById('pNikWali').textContent = document.getElementById('nikWali').value.trim();
+      document.getElementById('pKerjaWali').textContent = document.getElementById('kerjaWali').value.trim();
+      document.getElementById('pHpWali').textContent = document.getElementById('hpWali').value.trim();
+      document.getElementById('pAlamatWali').textContent = document.getElementById('alamatWali').value.trim();
+
+      document.getElementById('pTanggal').textContent = `Tangerang, ${getTodayIndo()}`;
+
+      const photoBox = document.getElementById('pPhotoBox');
+      if (uploadedPhotoDataUrl) {
+        photoBox.innerHTML = `<img src="${uploadedPhotoDataUrl}" alt="Pas Photo" style="width:100%; height:100%; object-fit:cover;" />`;
+      } else {
+        photoBox.textContent = 'Pas Photo';
+      }
+
+      [1, 2, 3, 4, 5].forEach((n) => {
+        document.getElementById(`pChk${n}`).textContent = document.getElementById(`chk${n}`).checked ? '✓' : '';
+      });
+    }
+
+    function downloadPdf() {
+      const nama = document.getElementById('namaSiswa').value.trim().replace(/[^a-zA-Z0-9]+/g, '_') || 'Calon_Siswa';
+      const element = document.getElementById('pdfPaper');
+      const opt = {
+        margin: [6, 4, 6, 4],
+        filename: `Formulir_PPDB_${nama}.pdf`,
+        image: { type: 'jpeg', quality: 0.98 },
+        html2canvas: { scale: 2, useCORS: true, scrollY: 0 },
+        jsPDF: { unit: 'mm', format: 'a4', orientation: 'portrait' }
+      };
+      html2pdf().set(opt).from(element).save();
+    }
+
+    function updateWaLink() {
+      const rawPhone = {{ s.telepon | default: "" | jsonify }};
+      const waDigits = String(rawPhone || '').replace(/[^0-9]/g, '');
+      const waNormalized = waDigits.startsWith('0') ? ('62' + waDigits.slice(1)) : waDigits;
+
+      const msg = [
+        'Assalamualaikum Panitia PPDB Masyariqul Anwar Gintung,',
+        'Saya telah mengisi Formulir Registrasi Online:',
+        `- Jenjang: ${document.getElementById('unitSekolah').value}`,
+        `- Status: ${document.getElementById('jenisDaftar').value}`,
+        `- Nama: ${document.getElementById('namaSiswa').value.trim()}`,
+        `- TTL: ${document.getElementById('ttlSiswa').value.trim()}`,
+        `- Asal Sekolah: ${document.getElementById('asalSekolah').value.trim()}`,
+        `- No. HP: ${document.getElementById('noHpSiswa').value.trim()}`,
+        'Berikut saya lampirkan file PDF formulir pendaftaran saya.'
+      ].join('\n');
+
+      const btn = document.getElementById('sendWaResultBtn');
+      if (waNormalized.length >= 9) {
+        btn.href = `https://wa.me/${waNormalized}?text=${encodeURIComponent(msg)}`;
+      } else {
+        btn.href = '#';
+      }
+    }
+
+    document.getElementById('ppdbForm').addEventListener('submit', (e) => {
+      e.preventDefault();
+      fillPdfPaper();
+      updateWaLink();
+      const resultPanel = document.getElementById('resultPanel');
+      resultPanel.classList.remove('hidden');
+      resultPanel.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      setTimeout(() => {
+        downloadPdf();
+      }, 250);
+    });
+
+    document.getElementById('reDownloadPdfBtn').addEventListener('click', () => {
+      fillPdfPaper();
+      downloadPdf();
+    });
+
+    if (window.lucide) lucide.createIcons();
+  </script>
+</body>
+</html>

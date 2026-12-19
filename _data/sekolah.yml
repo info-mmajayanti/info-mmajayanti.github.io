@@ -51,12 +51,12 @@ kartu4_isi: >-
   Lingkungan sekolah yang mendukung kegiatan belajar, interaksi antarsiswa,
   serta aktivitas bersama dalam suasana kekeluargaan dan kebersamaan.
 agenda:
-  - bulan: Januari
+  - bulan: JAN '27
     tanggal: "22 "
     judul: Extra Show - Ajang Penampilan Ekstrakulikuler
     keterangan: "07.00 - selesai | Lapangan Sekolah "
-  - bulan: "19"
-    tanggal: Desember
+  - bulan: DES '26
+    tanggal: "19"
     judul: Pembagian Rapor
     keterangan: 08.00 - selesai I Ruang Kelas
 galeri:

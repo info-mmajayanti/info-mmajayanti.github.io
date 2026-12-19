@@ -50,6 +50,15 @@ kartu4_judul: Lingkungan Sekolah yang Nyaman
 kartu4_isi: >-
   Lingkungan sekolah yang mendukung kegiatan belajar, interaksi antarsiswa,
   serta aktivitas bersama dalam suasana kekeluargaan dan kebersamaan.
+agenda:
+  - bulan: Januari
+    tanggal: "22 "
+    judul: Extra Show - Ajang Penampilan Ekstrakulikuler
+    keterangan: "07.00 - selesai | Lapangan Sekolah "
+  - bulan: "19"
+    tanggal: Desember
+    judul: Pembagian Rapor
+    keterangan: 08.00 - selesai I Ruang Kelas
 galeri:
   - judul: Ziarah di Makam Pendiri Yayasan MMA
     kategori: Kegiatan

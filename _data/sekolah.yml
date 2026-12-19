@@ -13,11 +13,11 @@ sambutan_kepsek: >-
   orang tua, dan siswa. Seluruh kabar prestasi, agenda akademik, serta
   dokumentasi kegiatan akan diperbarui secara berkala.
 visi: >-
-  Unggul dalam Prestasi Akademik, Berakhlak Mulia, dan Adaptif terhadap
-  Perkembangan Teknologi.
+  Mewujudkan generasi Muslim yang ilmiah dalam berfikir, santun dalam bertutur,
+  dan bijak dalam bertindak.
 fokus_pembelajaran: >-
-  Pembelajaran Aktif, Literasi Digital, Penguatan Karakter, dan Pembinaan
-  Prestasi.
+  Mewujudkan Pembelajaran Aktif, Berkarakter Islami, Berakhlakul Karimah, serta
+  Berprestasi dan Berdaya Saing.
 ppdb_deskripsi: >-
   Formulir Pendaftaran Dapat Diakses Secara Daring Agar Orang Tua Calon Peserta
   Didik Lebih Mudah Mendaftar dan Memantau Informasi Jadwal Seleksi.
@@ -31,21 +31,25 @@ telepon: +62 851-2154-0750
 instagram_url: https://www.instagram.com/masyariqul.anwar
 wa_channel_url: https://whatsapp.com/channel/0029VbCIORXLCoX4V2Weyi3l
 program_label: Akademik & Fasilitas
-program_judul: Lingkungan Belajar Modern
-kartu1_judul: Pembelajaran Sains & Teknologi
+program_judul: "Lingkungan Belajar Supportive "
+kartu1_judul: Pembelajaran & Pengembangan Akademik
 kartu1_isi: >-
-  Praktikum dan proyek kreatif untuk melatih daya nalar kritis serta kesiapan
-  digital siswa.
-kartu2_judul: Perpustakaan & Literasi
-kartu2_isi: Ruang baca yang nyaman untuk menumbuhkan minat baca, riset, dan diskusi siswa.
-kartu3_judul: Olahraga & Lingkungan Asri
+  Proses pembelajaran yang mendorong siswa untuk memahami ilmu pengetahuan,
+  mengembangkan kemampuan berpikir, dan meningkatkan keterampilan melalui
+  kegiatan belajar di kelas.
+kartu2_judul: Pendidikan Agama & Pembentukan Karakter
+kartu2_isi: >-
+  Pembiasaan nilai-nilai keislaman dalam kehidupan sekolah untuk membentuk
+  pribadi yang berilmu, santun dalam bertutur, dan bijak dalam bertindak.
+kartu3_judul: Minat Bakat & Kegiatan Siswa
 kartu3_isi: >-
-  Area lapangan dan ruang terbuka hijau yang mendukung kebugaran dan kenyamanan
-  belajar.
-kartu4_judul: Pembinaan Karakter & Ekskul
+  Berbagai kegiatan ekstrakurikuler dan aktivitas siswa sebagai wadah untuk
+  mengenali, mengembangkan, serta menyalurkan minat dan bakat di bidang
+  keagamaan, seni, kepemimpinan, dan olahraga.
+kartu4_judul: Lingkungan Sekolah yang Nyaman
 kartu4_isi: >-
-  Beragam ekstrakurikuler untuk mengembangkan bakat keagamaan, seni,
-  kepemimpinan, dan olahraga.
+  Lingkungan sekolah yang mendukung kegiatan belajar, interaksi antarsiswa,
+  serta aktivitas bersama dalam suasana kekeluargaan dan kebersamaan.
 galeri:
   - judul: Ziarah di Makam Pendiri Yayasan MMA
     kategori: Kegiatan
@@ -63,3 +67,16 @@ galeri:
       kedisiplinan, kerja sama, tanggung jawab, serta jiwa kepemimpinan.  Terus
       tumbuh menjadi generasi muda yang tangguh, mandiri, berkarakter, dan siap
       menghadapi tantangan masa depan.  Salam Pramuka! ⚜️
+  - judul: Cek Kesehatan Guru
+    kategori: Kegiatan
+    foto: /assets/images/IMG_3784 3.jpg
+    keterangan: >-
+      Dalam rangka memperingati Hari Guru Nasional 2026, sekolah berkolaborasi
+      dengan Puskesmas Jayanti menyelenggarakan pemeriksaan kesehatan bagi para
+      guru
+  - judul: ASAS Ganjil SMA Masyariqul Anwar
+    kategori: Kegiatan
+    foto: /assets/images/IMG_4050 3.jpg
+    keterangan: >-
+      Pelaksanaan ASAS Ganjil menjadi momentum bagi siswa untuk menunjukan hasil
+      belajar, serta melatih kedisiplinan, kejujuran, dan tanggung jawab 

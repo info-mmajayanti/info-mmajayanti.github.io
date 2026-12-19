@@ -2,6 +2,7 @@
 title: Cooking Challenge
 date: 2026-12-10
 category: Kegiatan
+image: /assets/images/Untitled design 6.PNG
 author: Tim Humas Sekolah
 text_align: justify
 ---

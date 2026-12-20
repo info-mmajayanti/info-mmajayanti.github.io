@@ -501,22 +501,28 @@ layout: null
       </div>
     </section>
 
-    <!-- PPDB & Agenda Sekolah Section (Background Foto Transparan & Gradien Pratinjau Terbaru) -->
-    <section id="ppdb" class="relative py-16 sm:py-24 px-5 sm:px-8 bg-forest-900 text-cream-50 overflow-hidden scroll-mt-20">
-      <!-- Background Foto Transparan (Tanpa mix-blend-luminosity agar warna siswa tetap natural) -->
+  <!-- PPDB & Agenda Sekolah Section (Sesuai Referensi Gradien Hijau-Emas) -->
+    <section id="ppdb" class="relative py-16 sm:py-24 px-5 sm:px-8 bg-[#09261C] text-cream-50 overflow-hidden scroll-mt-20">
+      <!-- 1. Background Foto (Tanpa mix-blend-luminosity agar warna asli siswa & ornamen tetap tajam) -->
       <img
         src="{{ '/assets/images/bg-ppdb.jpeg' | relative_url }}"
         alt=""
         aria-hidden="true"
         loading="lazy"
-        class="pointer-events-none absolute inset-0 w-full h-full object-cover object-center opacity-20 mix-blend-luminosity"
+        class="pointer-events-none absolute inset-0 w-full h-full object-cover object-center opacity-80"
       />
-      <!-- Overlay Gradasi: Kiri pekat untuk teks, Tengah-Kanan lebih terbuka untuk foto & ornamen -->
-     <div class="pointer-events-none absolute inset-0 bg-forest-950/50"></div>
       
-      <!-- Aksen Cahaya Halus di Latar Belakang -->
-      <div class="pointer-events-none absolute -top-24 -right-24 w-96 h-96 rounded-full bg-gold-500/10 blur-3xl"></div>
-      <div class="pointer-events-none absolute -bottom-24 -left-24 w-80 h-80 rounded-full bg-forest-700/30 blur-3xl"></div>
+      <!-- 2. Overlay Gradasi Horizontal: Kiri hijau pekat -> Tengah lembut -> Kanan terbuka hangat -->
+      <div
+        class="pointer-events-none absolute inset-0"
+        style="background: linear-gradient(90deg, rgba(9,38,28,0.97) 0%, rgba(15,61,46,0.90) 32%, rgba(15,61,46,0.45) 58%, rgba(214,193,147,0.35) 100%);"
+      ></div>
+
+      <!-- 3. Overlay Gradasi Vertikal Bawah: Sentuhan emas-krem lembut di bagian bawah -->
+      <div
+        class="pointer-events-none absolute inset-0"
+        style="background: linear-gradient(0deg, rgba(197,160,89,0.55) 0%, rgba(197,160,89,0.12) 28%, rgba(9,38,28,0) 60%);"
+      ></div>
 
       <div class="relative z-10 max-w-7xl mx-auto grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-start">
         

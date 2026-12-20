@@ -8,6 +8,16 @@ layout: null
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>MMA-Gintung</title>
   <meta name="description" content="{{ site.data.sekolah.hero_deskripsi | default: site.description }}" />
+
+  <!-- Open Graph / Pratinjau WhatsApp & Sosial Media -->
+  <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="{{ site.data.sekolah.nama_sekolah | default: 'Masyariqul Anwar Islamic School' }}" />
+  <meta property="og:title" content="{{ site.data.sekolah.nama_sekolah | default: 'Masyariqul Anwar Islamic School' }} — MTs & SMA" />
+  <meta property="og:description" content="{{ site.data.sekolah.hero_deskripsi | default: 'Pusat informasi resmi kegiatan belajar mengajar, prestasi siswa, agenda sekolah, serta layanan Penerimaan Peserta Didik Baru.' }}" />
+  <meta property="og:image" content="{{ site.data.sekolah.hero_gambar | default: '/assets/images/gedung-sekolah.jpg' | absolute_url }}" />
+  <meta property="og:url" content="{{ site.url }}{{ page.url }}" />
+  <meta name="twitter:card" content="summary_large_image" />
+
   <link rel="icon" type="image/png" href="{{ '/assets/images/logomma.png?v=2' | relative_url }}" />
   <link rel="apple-touch-icon" href="{{ '/assets/images/logomma.png?v=2' | relative_url }}" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
@@ -264,6 +274,7 @@ layout: null
               <img
                 src="{{ s.foto_kepsek | default: '/asset/media/kasek.jpeg' | relative_url }}"
                 alt="Kepala Sekolah {{ s.nama_sekolah | default: site.title }}"
+                loading="lazy"
                 onerror="if(!this.dataset.t1){this.dataset.t1=1;this.src='/assets/media/kasek.jpeg';}else if(!this.dataset.t2){this.dataset.t2=1;this.src='/assets/images/kasek.jpeg';}"
                 class="w-16 h-20 sm:w-20 sm:h-24 rounded-xl object-cover object-top border border-[#DFD6C2] shrink-0 bg-cream-100"
               />
@@ -359,74 +370,75 @@ layout: null
       </div>
     </section>
 
-    <!-- Mengapa Memilih Kami Section -->
-    <section id="keunggulan" class="py-12 sm:py-16 px-4 sm:px-8 bg-cream-100 scroll-mt-20">
+    <!-- Mengapa Memilih Kami Section (Gaya Editorial Bernomor — Tanpa Kotak Putih) -->
+    <section id="keunggulan" class="py-14 sm:py-20 px-4 sm:px-8 bg-cream-100 scroll-mt-20">
       <div class="max-w-7xl mx-auto">
-        <div class="text-center max-w-xl mx-auto mb-8 sm:mb-10">
-          <div class="text-[10.5px] sm:text-[11px] font-bold uppercase tracking-[0.2em] text-gold-600 mb-2">
-            {{ s.keunggulan_label | default: "THE MASYARIQUL ANWAR EXPERIENCE" }}
+        <div class="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-10 sm:mb-14">
+          <div class="max-w-xl">
+            <div class="inline-flex items-center gap-3 text-[10.5px] sm:text-[11px] font-bold uppercase tracking-[0.2em] text-gold-600 mb-2">
+              <span class="w-6 h-[1.5px] bg-gold-500"></span>
+              <span>{{ s.keunggulan_label | default: "THE MASYARIQUL ANWAR EXPERIENCE" }}</span>
+            </div>
+            <h2 class="text-2xl sm:text-4xl font-bold text-forest-900 tracking-tight">
+              {{ s.keunggulan_judul | default: "Mengapa Memilih Kami?" }}
+            </h2>
           </div>
-          <h2 class="text-2xl sm:text-4xl font-bold text-forest-900 tracking-tight">
-            {{ s.keunggulan_judul | default: "Mengapa Memilih Kami?" }}
-          </h2>
-          <p class="mt-2 text-xs sm:text-sm text-stone-600">
+          <p class="text-xs sm:text-sm text-stone-600 max-w-sm leading-relaxed md:text-right">
             {{ s.keunggulan_subjudul | default: "Pendidikan yang melampaui ruang kelas." }}
           </p>
         </div>
 
-        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4 sm:gap-5">
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-x-10 gap-y-8 sm:gap-y-10">
           {% if s.keunggulan and s.keunggulan.size > 0 %}
             {% for item in s.keunggulan %}
-            <div class="bg-white rounded-xl p-5 sm:p-6 border border-[#DFD6C2] hover:border-forest-900/35 transition-all">
-              <div class="flex items-center gap-3.5 mb-2.5 sm:mb-3">
-                <div class="w-9 h-9 rounded-lg bg-forest-50 text-forest-900 flex items-center justify-center shrink-0">
-                  <i data-lucide="{{ item.ikon | default: 'sparkles' }}" class="w-4 h-4"></i>
-                </div>
-                <h3 class="font-heading font-bold text-forest-900 text-base sm:text-lg leading-snug">{{ item.judul }}</h3>
+            <div class="border-t border-[#DFD6C2] pt-5 flex flex-col gap-2">
+              <div class="flex items-baseline justify-between gap-3">
+                <h3 class="font-heading font-bold text-forest-900 text-lg sm:text-xl leading-snug">{{ item.judul }}</h3>
+                <span class="font-heading text-xl font-bold text-gold-500/80 shrink-0">0{{ forloop.index }}</span>
               </div>
               <p class="text-[13px] sm:text-sm text-stone-600 leading-relaxed">{{ item.deskripsi }}</p>
             </div>
             {% endfor %}
           {% else %}
-            <div class="bg-white rounded-xl p-5 sm:p-6 border border-[#DFD6C2] hover:border-forest-900/35 transition-all">
-              <div class="flex items-center gap-3.5 mb-2.5 sm:mb-3">
-                <div class="w-9 h-9 rounded-lg bg-forest-50 text-forest-900 flex items-center justify-center shrink-0"><i data-lucide="book-open" class="w-4 h-4"></i></div>
-                <h3 class="font-heading font-bold text-forest-900 text-base sm:text-lg leading-snug">Pendidikan Berbasis Islam</h3>
+            <div class="border-t border-[#DFD6C2] pt-5 flex flex-col gap-2">
+              <div class="flex items-baseline justify-between gap-3">
+                <h3 class="font-heading font-bold text-forest-900 text-lg sm:text-xl leading-snug">Pendidikan Berbasis Islam</h3>
+                <span class="font-heading text-xl font-bold text-gold-500/80 shrink-0">01</span>
               </div>
               <p class="text-[13px] sm:text-sm text-stone-600 leading-relaxed">Integrasi ilmu pengetahuan dan nilai-nilai keislaman.</p>
             </div>
-            <div class="bg-white rounded-xl p-5 sm:p-6 border border-[#DFD6C2] hover:border-forest-900/35 transition-all">
-              <div class="flex items-center gap-3.5 mb-2.5 sm:mb-3">
-                <div class="w-9 h-9 rounded-lg bg-forest-50 text-forest-900 flex items-center justify-center shrink-0"><i data-lucide="monitor" class="w-4 h-4"></i></div>
-                <h3 class="font-heading font-bold text-forest-900 text-base sm:text-lg leading-snug">Literasi Digital</h3>
+            <div class="border-t border-[#DFD6C2] pt-5 flex flex-col gap-2">
+              <div class="flex items-baseline justify-between gap-3">
+                <h3 class="font-heading font-bold text-forest-900 text-lg sm:text-xl leading-snug">Literasi Digital</h3>
+                <span class="font-heading text-xl font-bold text-gold-500/80 shrink-0">02</span>
               </div>
               <p class="text-[13px] sm:text-sm text-stone-600 leading-relaxed">Mempersiapkan siswa menghadapi perkembangan teknologi.</p>
             </div>
-            <div class="bg-white rounded-xl p-5 sm:p-6 border border-[#DFD6C2] hover:border-forest-900/35 transition-all">
-              <div class="flex items-center gap-3.5 mb-2.5 sm:mb-3">
-                <div class="w-9 h-9 rounded-lg bg-forest-50 text-forest-900 flex items-center justify-center shrink-0"><i data-lucide="trophy" class="w-4 h-4"></i></div>
-                <h3 class="font-heading font-bold text-forest-900 text-base sm:text-lg leading-snug">Pengembangan Prestasi</h3>
+            <div class="border-t border-[#DFD6C2] pt-5 flex flex-col gap-2">
+              <div class="flex items-baseline justify-between gap-3">
+                <h3 class="font-heading font-bold text-forest-900 text-lg sm:text-xl leading-snug">Pengembangan Prestasi</h3>
+                <span class="font-heading text-xl font-bold text-gold-500/80 shrink-0">03</span>
               </div>
               <p class="text-[13px] sm:text-sm text-stone-600 leading-relaxed">Mendorong potensi akademik dan nonakademik siswa.</p>
             </div>
-            <div class="bg-white rounded-xl p-5 sm:p-6 border border-[#DFD6C2] hover:border-forest-900/35 transition-all">
-              <div class="flex items-center gap-3.5 mb-2.5 sm:mb-3">
-                <div class="w-9 h-9 rounded-lg bg-forest-50 text-forest-900 flex items-center justify-center shrink-0"><i data-lucide="users" class="w-4 h-4"></i></div>
-                <h3 class="font-heading font-bold text-forest-900 text-base sm:text-lg leading-snug">Pembinaan Karakter</h3>
+            <div class="border-t border-[#DFD6C2] pt-5 flex flex-col gap-2">
+              <div class="flex items-baseline justify-between gap-3">
+                <h3 class="font-heading font-bold text-forest-900 text-lg sm:text-xl leading-snug">Pembinaan Karakter</h3>
+                <span class="font-heading text-xl font-bold text-gold-500/80 shrink-0">04</span>
               </div>
               <p class="text-[13px] sm:text-sm text-stone-600 leading-relaxed">Menumbuhkan kedisiplinan, tanggung jawab, dan kepemimpinan.</p>
             </div>
-            <div class="bg-white rounded-xl p-5 sm:p-6 border border-[#DFD6C2] hover:border-forest-900/35 transition-all">
-              <div class="flex items-center gap-3.5 mb-2.5 sm:mb-3">
-                <div class="w-9 h-9 rounded-lg bg-forest-50 text-forest-900 flex items-center justify-center shrink-0"><i data-lucide="heart-handshake" class="w-4 h-4"></i></div>
-                <h3 class="font-heading font-bold text-forest-900 text-base sm:text-lg leading-snug">Lingkungan Suportif</h3>
+            <div class="border-t border-[#DFD6C2] pt-5 flex flex-col gap-2">
+              <div class="flex items-baseline justify-between gap-3">
+                <h3 class="font-heading font-bold text-forest-900 text-lg sm:text-xl leading-snug">Lingkungan Suportif</h3>
+                <span class="font-heading text-xl font-bold text-gold-500/80 shrink-0">05</span>
               </div>
               <p class="text-[13px] sm:text-sm text-stone-600 leading-relaxed">Membangun lingkungan belajar yang nyaman dan positif.</p>
             </div>
-            <div class="bg-white rounded-xl p-5 sm:p-6 border border-[#DFD6C2] hover:border-forest-900/35 transition-all">
-              <div class="flex items-center gap-3.5 mb-2.5 sm:mb-3">
-                <div class="w-9 h-9 rounded-lg bg-forest-50 text-forest-900 flex items-center justify-center shrink-0"><i data-lucide="sparkles" class="w-4 h-4"></i></div>
-                <h3 class="font-heading font-bold text-forest-900 text-base sm:text-lg leading-snug">Pembelajaran Kreatif</h3>
+            <div class="border-t border-[#DFD6C2] pt-5 flex flex-col gap-2">
+              <div class="flex items-baseline justify-between gap-3">
+                <h3 class="font-heading font-bold text-forest-900 text-lg sm:text-xl leading-snug">Pembelajaran Kreatif</h3>
+                <span class="font-heading text-xl font-bold text-gold-500/80 shrink-0">06</span>
               </div>
               <p class="text-[13px] sm:text-sm text-stone-600 leading-relaxed">Mengembangkan pengalaman belajar yang aktif dan bermakna.</p>
             </div>
@@ -907,7 +919,7 @@ layout: null
       grid.innerHTML = filtered.map((a) => `
         <article class="bg-white rounded-xl border border-[#DFD6C2] overflow-hidden hover:border-forest-900/35 transition-all flex flex-col">
           <a href="${a.url}" class="block relative aspect-[16/10] bg-cream-200 overflow-hidden">
-            <img src="${a.image}" alt="${escapeHtml(a.title)}" class="w-full h-full object-cover hover:scale-105 transition-transform duration-500" />
+            <img src="${a.image}" alt="${escapeHtml(a.title)}" loading="lazy" class="w-full h-full object-cover hover:scale-105 transition-transform duration-500" />
           </a>
           <div class="p-5 sm:p-6 flex-1 flex flex-col">
             <div class="flex items-center justify-between gap-2 mb-3">
@@ -1032,7 +1044,7 @@ layout: null
       grid.innerHTML = filteredGallery.map((g, idx) => `
         <button type="button" data-gidx="${idx}" class="gallery-card group bg-white rounded-xl overflow-hidden border border-[#DFD6C2] hover:border-forest-900/35 text-left transition-all duration-300 cursor-pointer flex flex-col">
           <div class="relative aspect-[4/3] w-full bg-cream-200 overflow-hidden">
-            <img src="${g.foto}" alt="${escapeHtml(g.judul)}" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" />
+            <img src="${g.foto}" alt="${escapeHtml(g.judul)}" loading="lazy" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" />
             <span class="absolute top-3 left-3 px-2.5 py-0.5 rounded-md text-[11px] font-semibold bg-cream-50/95 text-forest-900 border border-[#DFD6C2]/80">${escapeHtml(g.kategori)}</span>
             <span class="absolute top-3 right-3 w-8 h-8 rounded-full bg-forest-950/55 text-cream-50 flex items-center justify-center opacity-0 group-hover:opacity-100 group-hover:bg-gold-500 group-hover:text-forest-950 transition-all duration-200">
               <i data-lucide="zoom-in" class="w-4 h-4"></i>

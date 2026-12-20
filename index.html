@@ -146,147 +146,87 @@ layout: null
   </header>
 
   <main>
-   <!-- HERO SECTION: Full-Bleed -->
-<section class="relative w-full min-h-[82vh] flex items-center overflow-hidden bg-[#0e3828]">
-  <!-- Gambar Latar Belakang (Ganti path sesuai foto terbaik sekolah) -->
-  <img 
-    src="{{ '/assets/images/hero-sekolah.jpg' | relative_url }}" 
-    alt="Lingkungan Masyariqul Anwar Islamic School"
-    class="absolute inset-0 w-full h-full object-cover object-center scale-105"
-  />
-  
-  <!-- Overlay Gradasi Elegan (Lebih gelap di kiri agar teks sangat terbaca) -->
-  <div class="absolute inset-0 bg-gradient-to-r from-[#09291d]/95 via-[#0e3828]/75 to-[#0e3828]/30"></div>
+  <!-- HERO SECTION: Full-Bleed (Terintegrasi dengan Tailwind & Data Sekolah) -->
+    <section id="beranda" class="relative w-full min-h-[78vh] lg:min-h-[82vh] flex items-center overflow-hidden bg-forest-950 scroll-mt-20">
+      <!-- Gambar Latar Belakang (Menggunakan path asli gedung-sekolah.jpg + fallback) -->
+      <img
+        src="{{ s.hero_gambar | default: '/assets/images/gedung-sekolah.jpg' | relative_url }}"
+        alt="Lingkungan {{ s.nama_sekolah | default: site.title }}"
+        onerror="if(!this.dataset.f1){this.dataset.f1=1;this.src='/assets/images/gedung-sekolah.jpg';}"
+        class="absolute inset-0 w-full h-full object-cover object-center"
+      />
 
-  <!-- Konten Hero -->
-  <div class="relative z-10 max-w-7xl mx-auto px-6 sm:px-10 lg:px-12 py-24 w-full">
-    <div class="max-w-2xl">
-      <!-- Label Atas -->
-      <div class="inline-flex items-center gap-3 mb-6">
-        <span class="w-8 h-[1.5px] bg-[#d4af37]"></span>
-        <span class="text-xs sm:text-sm font-semibold tracking-[0.2em] uppercase text-[#e6c86e]">
-          Terakreditasi B • MTs & SMA Terpadu
-        </span>
-      </div>
+      <!-- Overlay Gradasi Elegan -->
+      <div class="absolute inset-0 bg-gradient-to-r from-forest-950/95 via-forest-900/75 to-forest-900/30"></div>
 
-      <!-- Headline Utama -->
-      <h1 class="font-serif text-4xl sm:text-5xl lg:text-6xl font-bold text-[#faf8f3] leading-[1.15] tracking-tight mb-6">
-        Mendidik dengan Hati, Membangun Generasi Cerdas dan Berkarakter
-      </h1>
+      <!-- Konten Hero -->
+      <div class="relative z-10 max-w-6xl mx-auto px-4 sm:px-6 py-20 lg:py-28 w-full">
+        <div class="max-w-2xl">
+          <!-- Label Atas -->
+          <div class="inline-flex items-center gap-3 mb-5">
+            <span class="w-8 h-[1.5px] bg-gold-500"></span>
+            <span class="text-xs sm:text-sm font-semibold tracking-[0.2em] uppercase text-gold-300">
+              {{ s.hero_badge | default: "Terakreditasi B • MTs & SMA Terpadu" }}
+            </span>
+          </div>
 
-      <!-- Subheadline -->
-      <p class="text-base sm:text-lg text-[#e2e8e4] leading-relaxed mb-10 max-w-xl font-light">
-        Pendidikan berkualitas yang memadukan ilmu pengetahuan modern, literasi digital, dan pembinaan akhlak Islami untuk mempersiapkan lulusan unggul.
-      </p>
+          <!-- Headline Utama -->
+          <h1 class="font-heading text-4xl sm:text-5xl lg:text-[56px] font-bold text-cream-50 leading-[1.15] tracking-tight mb-6">
+            {{ s.hero_judul | default: "Mendidik dengan Hati, Membangun Generasi Cerdas dan Berkarakter" }}
+          </h1>
 
-      <!-- Tombol CTA Fokus -->
-      <div class="flex flex-wrap items-center gap-4">
-        <a 
-          href="{{ '/ppdb/' | relative_url }}" 
-          class="inline-flex items-center gap-2.5 bg-[#d4af37] hover:bg-[#c19d2e] text-[#09291d] font-semibold px-7 py-3.5 rounded-md transition-all duration-200 text-sm sm:text-base"
-        >
-          Daftar PPDB 2027/2028
-          <span aria-hidden="true">→</span>
-        </a>
-        <a 
-          href="#profil" 
-          class="inline-flex items-center gap-2 border border-[#faf8f3]/40 hover:border-[#faf8f3] hover:bg-[#faf8f3]/10 text-[#faf8f3] font-medium px-7 py-3.5 rounded-md transition-all duration-200 text-sm sm:text-base"
-        >
-          Jelajahi Profil Sekolah
-        </a>
-      </div>
-    </div>
-  </div>
-</section>
+          <!-- Subheadline -->
+          <p class="text-base sm:text-lg text-cream-100/85 leading-relaxed mb-9 max-w-xl font-normal">
+            {{ s.hero_deskripsi | default: "Pendidikan berkualitas yang memadukan ilmu pengetahuan modern, literasi digital, dan pembinaan akhlak Islami untuk mempersiapkan lulusan unggul." }}
+          </p>
 
-<!-- STRIP KEUNGGULAN: Minimalis Editorial (Tanpa Drop Shadow Berat) -->
-<section class="relative z-20 bg-[#faf8f3] border-b border-[#e6e1d6]">
-  <div class="max-w-7xl mx-auto px-6 sm:px-10 lg:px-12">
-    <div class="grid grid-cols-2 lg:grid-cols-4 divide-y lg:divide-y-0 lg:divide-x divide-[#e6e1d6]">
-      
-      <!-- Poin 1 -->
-      <div class="py-8 pr-6 lg:px-8 first:lg:pl-0">
-        <p class="font-serif text-2xl font-bold text-[#0e3828] mb-1">MTs & SMA</p>
-        <p class="text-sm text-[#5c6660]">Dua jenjang pendidikan Islam terpadu</p>
-      </div>
-
-      <!-- Poin 2 -->
-      <div class="py-8 pl-6 lg:px-8">
-        <p class="font-serif text-2xl font-bold text-[#0e3828] mb-1">Sekolah Gratis</p>
-        <p class="text-sm text-[#5c6660]">Program Mitra Pemprov Banten</p>
-      </div>
-
-      <!-- Poin 3 -->
-      <div class="py-8 pr-6 lg:px-8">
-        <p class="font-serif text-2xl font-bold text-[#0e3828] mb-1">Mitra Kampus</p>
-        <p class="text-sm text-[#5c6660]">Kerjasama perguruan tinggi pilihan</p>
-      </div>
-
-      <!-- Poin 4 (Pengganti "6 Berita") -->
-      <div class="py-8 pl-6 lg:px-8 last:lg:pr-0">
-        <p class="font-serif text-2xl font-bold text-[#0e3828] mb-1">15+ Pendidik</p>
-        <p class="text-sm text-[#5c6660]">Guru berpengalaman & berdedikasi</p>
-      </div>
-
-    </div>
-  </div>
-</section>
-        <!-- Strip Statistik Sekolah -->
-        <div class="mt-8 grid grid-cols-2 lg:grid-cols-4 gap-4 sm:gap-5">
-          {% if s.statistik and s.statistik.size > 0 %}
-            {% for st in s.statistik %}
-            <div class="bg-cream-50 rounded-xl p-5 border border-cream-300/90 shadow-soft flex items-center gap-4">
-              <div class="w-10 h-10 rounded-lg bg-forest-50 text-forest-900 border border-cream-300/60 flex items-center justify-center shrink-0">
-                <i data-lucide="{{ st.ikon | default: 'award' }}" class="w-5 h-5"></i>
-              </div>
-              <div class="min-w-0">
-                <div class="font-heading text-lg font-bold text-forest-900 truncate">{{ st.judul }}</div>
-                <div class="text-xs text-stone-500 mt-0.5 truncate">{{ st.keterangan }}</div>
-              </div>
-            </div>
-            {% endfor %}
-          {% else %}
-            <div class="bg-cream-50 rounded-xl p-5 border border-cream-300/90 shadow-soft flex items-center gap-4">
-              <div class="w-10 h-10 rounded-lg bg-forest-50 text-forest-900 border border-cream-300/60 flex items-center justify-center shrink-0">
-                <i data-lucide="building-2" class="w-5 h-5"></i>
-              </div>
-              <div>
-                <div class="font-heading text-lg font-bold text-forest-900">MTs & SMA</div>
-                <div class="text-xs text-stone-500 mt-0.5">Dua Jenjang Terpadu</div>
-              </div>
-            </div>
-            <div class="bg-cream-50 rounded-xl p-5 border border-cream-300/90 shadow-soft flex items-center gap-4">
-              <div class="w-10 h-10 rounded-lg bg-forest-50 text-forest-900 border border-cream-300/60 flex items-center justify-center shrink-0">
-                <i data-lucide="shield-check" class="w-5 h-5"></i>
-              </div>
-              <div>
-                <div class="font-heading text-lg font-bold text-forest-900">Sekolah Gratis</div>
-                <div class="text-xs text-stone-500 mt-0.5">Mitra Pemprov Banten</div>
-              </div>
-            </div>
-            <div class="bg-cream-50 rounded-xl p-5 border border-cream-300/90 shadow-soft flex items-center gap-4">
-              <div class="w-10 h-10 rounded-lg bg-forest-50 text-forest-900 border border-cream-300/60 flex items-center justify-center shrink-0">
-                <i data-lucide="graduation-cap" class="w-5 h-5"></i>
-              </div>
-              <div>
-                <div class="font-heading text-lg font-bold text-forest-900">Mitra Kampus</div>
-                <div class="text-xs text-stone-500 mt-0.5">Kerjasama Perguruan Tinggi</div>
-              </div>
-            </div>
-            <div class="bg-cream-50 rounded-xl p-5 border border-cream-300/90 shadow-soft flex items-center gap-4">
-              <div class="w-10 h-10 rounded-lg bg-forest-50 text-forest-900 border border-cream-300/60 flex items-center justify-center shrink-0">
-                <i data-lucide="newspaper" class="w-5 h-5"></i>
-              </div>
-              <div>
-                <div class="font-heading text-lg font-bold text-forest-900">{{ site.posts.size }} Berita</div>
-                <div class="text-xs text-stone-500 mt-0.5">Update Rutin Sekolah</div>
-              </div>
-            </div>
-          {% endif %}
+          <!-- Tombol CTA Fokus -->
+          <div class="flex flex-wrap items-center gap-4">
+            <a
+              href="{{ '/ppdb/' | relative_url }}"
+              class="inline-flex items-center gap-2.5 bg-gold-500 hover:bg-gold-600 text-forest-950 font-semibold px-7 py-3.5 rounded-lg transition-all duration-200 text-sm sm:text-base shadow-soft"
+            >
+              <span>Daftar PPDB 2027/2028</span>
+              <i data-lucide="arrow-right" class="w-4 h-4"></i>
+            </a>
+            <a
+              href="#profil"
+              class="inline-flex items-center gap-2 border border-cream-50/40 hover:border-cream-50 hover:bg-cream-50/10 text-cream-50 font-medium px-7 py-3.5 rounded-lg transition-all duration-200 text-sm sm:text-base"
+            >
+              <span>Jelajahi Profil Sekolah</span>
+            </a>
+          </div>
         </div>
       </div>
     </section>
 
+    <!-- STRIP KEUNGGULAN: Minimalis Editorial (Pengganti Strip Lama) -->
+    <section class="relative z-20 bg-cream-50 border-b border-cream-300">
+      <div class="max-w-6xl mx-auto px-4 sm:px-6">
+        <div class="grid grid-cols-2 lg:grid-cols-4 divide-y lg:divide-y-0 lg:divide-x divide-cream-300">
+          <!-- Poin 1 -->
+          <div class="py-7 pr-5 lg:px-7 first:lg:pl-0">
+            <p class="font-heading text-xl sm:text-2xl font-bold text-forest-900 mb-1">MTs & SMA</p>
+            <p class="text-xs sm:text-sm text-stone-500">Dua jenjang pendidikan Islam terpadu</p>
+          </div>
+          <!-- Poin 2 -->
+          <div class="py-7 pl-5 lg:px-7">
+            <p class="font-heading text-xl sm:text-2xl font-bold text-forest-900 mb-1">Sekolah Gratis</p>
+            <p class="text-xs sm:text-sm text-stone-500">Program Mitra Pemprov Banten</p>
+          </div>
+          <!-- Poin 3 -->
+          <div class="py-7 pr-5 lg:px-7">
+            <p class="font-heading text-xl sm:text-2xl font-bold text-forest-900 mb-1">Mitra Kampus</p>
+            <p class="text-xs sm:text-sm text-stone-500">Kerjasama perguruan tinggi pilihan</p>
+          </div>
+          <!-- Poin 4 -->
+          <div class="py-7 pl-5 lg:px-7 last:lg:pr-0">
+            <p class="font-heading text-xl sm:text-2xl font-bold text-forest-900 mb-1">15+ Pendidik</p>
+            <p class="text-xs sm:text-sm text-stone-500">Guru berpengalaman & berdedikasi</p>
+          </div>
+        </div>
+      </div>
+    </section>
     <!-- Profil & Program Unggulan -->
     <section id="profil" class="py-10 sm:py-14 px-4 sm:px-6 bg-cream-200/75 border-y border-cream-300 scroll-mt-20">
       <div class="max-w-6xl mx-auto grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10 items-stretch">

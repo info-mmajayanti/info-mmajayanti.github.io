@@ -6,7 +6,7 @@ layout: null
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>{{ site.data.sekolah.nama_sekolah | default: site.title }} — {{ site.data.sekolah.subjudul | default: "Website Resmi Sekolah" }}</title>
+  <title>MMA-Gintung</title>
   <meta name="description" content="{{ site.data.sekolah.hero_deskripsi | default: site.description }}" />
   <link rel="icon" type="image/png" href="{{ '/assets/images/logomma.png?v=2' | relative_url }}" />
   <link rel="apple-touch-icon" href="{{ '/assets/images/logomma.png?v=2' | relative_url }}" />
@@ -78,31 +78,34 @@ layout: null
   </div>
   {% endif %}
 
-  <!-- Sticky Navigation (Proporsional & Editorial) -->
+  <!-- Sticky Navigation (Proporsional, Seimbang & Rata Presisi) -->
   <header class="sticky top-0 z-40 bg-cream-50/95 backdrop-blur-md border-b border-cream-300/70">
-    <div class="max-w-7xl mx-auto px-5 sm:px-8 h-20 flex items-center justify-between gap-6">
+    <div class="max-w-7xl mx-auto px-5 sm:px-8 h-20 sm:h-[86px] flex items-center justify-between gap-6">
+      
+      <!-- Logo & Brand Name (Rata Kiri-Kanan Sama Panjang) -->
       <a href="#beranda" class="flex items-center gap-3.5 shrink-0 group">
         <img
           src="{{ '/assets/images/logomma.png?v=2' | relative_url }}"
           alt="Logo {{ s.nama_sekolah | default: site.title }}"
-          class="w-10 h-10 sm:w-11 sm:h-11 object-contain transition-transform duration-300 group-hover:scale-105"
+          class="w-11 h-11 sm:w-12 sm:h-12 object-contain transition-transform duration-300 group-hover:scale-105 shrink-0"
         />
-        <div class="leading-tight">
-          <div class="font-heading font-bold text-forest-900 text-base sm:text-[18px] tracking-tight">
+        <div class="inline-flex flex-col leading-tight">
+          <div class="font-heading font-bold text-forest-900 text-[15px] sm:text-[17px] tracking-tight uppercase whitespace-nowrap">
             {{ s.nama_sekolah | default: site.title }}
           </div>
-          <div class="text-[10px] sm:text-[11px] uppercase tracking-[0.12em] text-stone-500 font-medium mt-0.5">
-            {{ s.subjudul | default: "MTs & SMA Terpadu" }}
+          <div class="w-full text-[9px] sm:text-[10.5px] uppercase text-stone-500 font-semibold mt-1 tracking-[0.06em] whitespace-nowrap">
+            {{ s.subjudul | default: "Website Resmi Sekolah Tingkat MTs dan SMA" }}
           </div>
         </div>
       </a>
 
-      <nav class="hidden lg:flex items-center gap-8 text-[13px] font-semibold tracking-wide text-stone-600">
+      <!-- Menu Navigasi Tengah (Diperbesar agar Seimbang) -->
+      <nav class="hidden lg:flex items-center gap-7 xl:gap-8 text-sm lg:text-[15px] font-semibold text-stone-600">
         <a href="#beranda" class="hover:text-forest-900 transition-colors">Beranda</a>
         <div class="relative" id="profilDropdownWrap">
           <button id="profilDropdownBtn" type="button" class="inline-flex items-center gap-1 hover:text-forest-900 transition-colors cursor-pointer py-2">
             <span>Profil</span>
-            <i data-lucide="chevron-down" class="w-3.5 h-3.5 text-stone-400"></i>
+            <i data-lucide="chevron-down" class="w-4 h-4 text-stone-400"></i>
           </button>
           <div id="profilDropdownMenu" class="hidden absolute left-0 top-full mt-2 w-64 bg-white rounded-xl shadow-soft-lg border border-cream-300/80 py-2 z-50">
             <a href="#profil" class="dropdown-item flex items-center gap-2.5 px-4 py-2.5 text-sm text-stone-600 hover:bg-cream-100 hover:text-forest-900 transition-colors">
@@ -126,8 +129,9 @@ layout: null
         <a href="#kontak" class="hover:text-forest-900 transition-colors">Kontak</a>
       </nav>
 
+      <!-- Tombol CTA Kanan (Diperbesar & Proporsional) -->
       <div class="flex items-center gap-3 shrink-0">
-        <a href="{{ '/ppdb/' | relative_url }}" class="hidden sm:inline-flex items-center gap-2 px-5 py-2.5 rounded-full bg-forest-900 hover:bg-forest-800 text-cream-50 text-xs sm:text-[13px] font-semibold tracking-wide transition-all duration-200">
+        <a href="{{ '/ppdb/' | relative_url }}" class="hidden sm:inline-flex items-center gap-2 px-6 py-2.5 rounded-full bg-forest-900 hover:bg-forest-800 text-cream-50 text-sm font-semibold tracking-wide transition-all duration-200">
           <span>Info PPDB</span>
         </a>
         <button id="mobileMenuBtn" type="button" aria-label="Buka menu navigasi" class="lg:hidden p-2 rounded-lg text-stone-600 hover:bg-cream-200 cursor-pointer">
@@ -136,6 +140,7 @@ layout: null
       </div>
     </div>
 
+    <!-- Mobile Menu -->
     <div id="mobileMenu" class="hidden lg:hidden border-t border-cream-300 bg-cream-50 px-5 py-4 space-y-1">
       <a href="#beranda" class="mobile-nav-link block px-3 py-2 rounded-lg text-sm font-medium text-stone-700 hover:bg-cream-100">Beranda</a>
       <div class="px-3 pt-2.5 pb-1 text-[11px] font-semibold uppercase tracking-wider text-gold-600">Profil Sekolah</div>
@@ -666,7 +671,7 @@ layout: null
             </div>
           </div>
 
-          <!-- Peta Google Maps (Filter lembut agar menyatu dengan tema) -->
+          <!-- Peta Google Maps -->
           <div class="lg:col-span-7 flex flex-col gap-3">
             <div class="w-full h-72 sm:h-80 lg:h-full min-h-[340px] rounded-xl overflow-hidden border border-[#DFD6C2] bg-cream-100">
               <iframe

@@ -8,12 +8,22 @@ permalink: /ppdb/
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Info PPDB — {{ site.data.sekolah.nama_sekolah | default: site.title }}</title>
-  <meta name="description" content="Informasi Penerimaan Peserta Didik Baru (PPDB) dan Pindahan MTs & SMA Masyariqul Anwar Gintung." />
+  <meta name="description" content="Informasi Penerimaan Peserta Didik Baru (PPDB) dan Pindahan MTs & SMA Masyariqul Anwar Gintung. Daftar online dan unduh formulir PDF resmi." />
+
+  <!-- Open Graph / Pratinjau WhatsApp & Sosial Media -->
+  <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="{{ site.data.sekolah.nama_sekolah | default: 'Masyariqul Anwar Islamic School' }}" />
+  <meta property="og:title" content="Info PPDB {{ site.data.sekolah.ppdb_tahun | default: '2027/2028' }} — {{ site.data.sekolah.nama_sekolah | default: 'Masyariqul Anwar Islamic School' }}" />
+  <meta property="og:description" content="{{ site.data.sekolah.ppdb_deskripsi | default: 'Pendaftaran peserta didik baru dan pindahan MTs & SMA dibuka secara resmi. Isi formulir online dan cetak bukti PDF.' }}" />
+  <meta property="og:image" content="{{ '/assets/images/bg-ppdb.jpeg' | absolute_url }}" />
+  <meta property="og:url" content="{{ site.url }}{{ page.url }}" />
+  <meta name="twitter:card" content="summary_large_image" />
+
   <link rel="icon" type="image/png" href="{{ '/assets/images/logomma.png?v=2' | relative_url }}" />
   <link rel="apple-touch-icon" href="{{ '/assets/images/logomma.png?v=2' | relative_url }}" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,600;0,700;0,800;1,600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
   <script src="https://cdn.tailwindcss.com/3.4.17"></script>
   <script src="https://unpkg.com/lucide@0.460.0/dist/umd/lucide.min.js"></script>
   <script>
@@ -46,8 +56,8 @@ permalink: /ppdb/
             }
           },
           boxShadow: {
-            soft: '0 4px 18px rgba(15, 61, 46, 0.07)',
-            'soft-lg': '0 12px 32px rgba(15, 61, 46, 0.11)',
+            soft: '0 4px 20px rgba(9, 38, 28, 0.05)',
+            'soft-lg': '0 14px 36px rgba(9, 38, 28, 0.09)',
           }
         }
       }
@@ -55,21 +65,38 @@ permalink: /ppdb/
   </script>
   <style>
     body { font-family: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif; }
-    h1, h2, .font-heading { font-family: 'Playfair Display', Georgia, serif; }
+    h1, h2, h3.font-heading, .font-heading { font-family: 'Playfair Display', Georgia, serif; }
+
+    /* Micro-Interaction Scroll Reveal (Selaras dengan Halaman Utama) */
+    .reveal {
+      opacity: 0;
+      transform: translateY(18px);
+      transition: opacity 0.65s cubic-bezier(0.22, 1, 0.36, 1), transform 0.65s cubic-bezier(0.22, 1, 0.36, 1);
+      will-change: opacity, transform;
+    }
+    .reveal.is-visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+    @media (prefers-reduced-motion: reduce) {
+      .reveal { opacity: 1; transform: none; transition: none; }
+    }
   </style>
 </head>
-<body class="bg-cream-100 text-stone-700 antialiased selection:bg-forest-50 selection:text-forest-900">
+<body class="bg-cream-100 text-stone-700 antialiased selection:bg-forest-50 selection:text-forest-900 overflow-x-hidden">
 
   {% assign s = site.data.sekolah %}
 
-  <!-- Sticky Navigation -->
-  <header class="sticky top-0 z-40 bg-cream-50/95 backdrop-blur border-b border-cream-300/80">
-    <div class="max-w-6xl mx-auto px-4 sm:px-6 h-20 flex items-center justify-between gap-4">
+  <!-- Sticky Navigation (Konsisten dengan Halaman Utama max-w-7xl) -->
+  <header class="sticky top-0 z-40 bg-cream-50/95 backdrop-blur-md border-b border-cream-300/70">
+    <div class="max-w-7xl mx-auto px-4 sm:px-8 h-16 sm:h-[86px] flex items-center justify-between gap-3 sm:gap-6">
+
+      <!-- Logo & Brand Name (Rata Kiri-Kanan Presisi) -->
       <a href="{{ '/' | relative_url }}" class="flex items-center gap-2.5 sm:gap-3.5 min-w-0 group">
         <img
           src="{{ '/assets/images/logomma.png?v=2' | relative_url }}"
           alt="Logo {{ s.nama_sekolah | default: site.title }}"
-          class="w-9 h-9 sm:w-11 sm:h-11 object-contain shrink-0 transition-transform duration-300 group-hover:scale-105"
+          class="w-9 h-9 sm:w-12 sm:h-12 object-contain transition-transform duration-300 group-hover:scale-105 shrink-0"
         />
         <div class="inline-flex flex-col leading-tight min-w-0">
           <div class="font-heading font-bold text-forest-900 text-[12.5px] sm:text-[17px] tracking-tight uppercase whitespace-nowrap truncate">
@@ -81,39 +108,43 @@ permalink: /ppdb/
         </div>
       </a>
 
-      <nav class="hidden md:flex items-center gap-7 text-sm font-medium text-stone-600 shrink-0">
+      <!-- Menu Navigasi Tengah -->
+      <nav class="hidden lg:flex items-center gap-7 xl:gap-8 text-sm lg:text-[15px] font-semibold text-stone-600 shrink-0">
         <a href="{{ '/' | relative_url }}" class="hover:text-forest-900 transition-colors">Beranda</a>
         <a href="{{ '/profil-mts/' | relative_url }}" class="hover:text-forest-900 transition-colors">Profil MTs</a>
         <a href="{{ '/profil-sma/' | relative_url }}" class="hover:text-forest-900 transition-colors">Profil SMA</a>
         <a href="{{ '/#berita' | relative_url }}" class="hover:text-forest-900 transition-colors">Berita</a>
-        <a href="{{ '/ppdb/' | relative_url }}" class="text-forest-900 font-semibold">Info PPDB</a>
+        <a href="{{ '/ppdb/' | relative_url }}" class="text-forest-900 relative after:content-[''] after:absolute after:-bottom-1 after:left-0 after:w-full after:h-0.5 after:bg-gold-500">Info PPDB</a>
         <a href="{{ '/#kontak' | relative_url }}" class="hover:text-forest-900 transition-colors">Kontak</a>
       </nav>
 
-      <div class="flex items-center gap-2.5 shrink-0">
-        <a href="{{ '/ppdb/daftar/' | relative_url }}" class="inline-flex items-center gap-2 px-4 py-2.5 rounded-lg bg-gold-500 hover:bg-gold-600 text-forest-950 text-xs sm:text-sm font-semibold shadow-soft transition-colors">
+      <!-- Tombol CTA Kanan -->
+      <div class="flex items-center gap-2 sm:gap-3 shrink-0">
+        <a href="{{ '/ppdb/daftar/' | relative_url }}" class="hidden sm:inline-flex items-center gap-2 px-5 py-2.5 rounded-full bg-gold-500 hover:bg-gold-600 text-forest-950 text-sm font-semibold shadow-soft transition-all duration-200">
           <i data-lucide="file-pen-line" class="w-4 h-4"></i>
           <span>Registrasi Online</span>
         </a>
-        <button id="mobileMenuBtn" type="button" aria-label="Buka menu navigasi" class="md:hidden p-2 rounded-lg text-stone-600 hover:bg-cream-200 cursor-pointer">
+        <button id="mobileMenuBtn" type="button" aria-label="Buka menu navigasi" class="lg:hidden p-2 rounded-lg text-stone-700 hover:bg-cream-200 cursor-pointer shrink-0">
           <i data-lucide="menu" class="w-5 h-5"></i>
         </button>
       </div>
     </div>
 
-    <div id="mobileMenu" class="hidden md:hidden border-t border-cream-300 bg-cream-50 px-4 py-4 space-y-1">
-      <a href="{{ '/' | relative_url }}" class="block px-3 py-2 rounded-lg text-sm font-medium text-stone-700 hover:bg-cream-100">Beranda</a>
-      <a href="{{ '/profil-mts/' | relative_url }}" class="block px-3 py-2 rounded-lg text-sm font-medium text-stone-700 hover:bg-cream-100">Profil MTs Masyariqul Anwar</a>
-      <a href="{{ '/profil-sma/' | relative_url }}" class="block px-3 py-2 rounded-lg text-sm font-medium text-stone-700 hover:bg-cream-100">Profil SMA Masyariqul Anwar</a>
-      <a href="{{ '/ppdb/' | relative_url }}" class="block px-3 py-2 rounded-lg text-sm font-semibold text-forest-900 bg-forest-50">Info PPDB</a>
-      <a href="{{ '/ppdb/daftar/' | relative_url }}" class="block px-3 py-2 rounded-lg text-sm font-semibold text-gold-600 hover:bg-gold-50">Registrasi Online</a>
-      <a href="{{ '/#kontak' | relative_url }}" class="block px-3 py-2 rounded-lg text-sm font-medium text-stone-700 hover:bg-cream-100">Kontak</a>
+    <!-- Mobile Menu -->
+    <div id="mobileMenu" class="hidden lg:hidden border-t border-cream-300 bg-cream-50 px-5 py-4 space-y-1 shadow-soft-lg">
+      <a href="{{ '/' | relative_url }}" class="block px-3 py-2.5 rounded-lg text-sm font-medium text-stone-700 hover:bg-cream-100">Beranda</a>
+      <a href="{{ '/profil-mts/' | relative_url }}" class="block px-3 py-2.5 rounded-lg text-sm font-medium text-stone-700 hover:bg-cream-100">Profil MTs Masyariqul Anwar</a>
+      <a href="{{ '/profil-sma/' | relative_url }}" class="block px-3 py-2.5 rounded-lg text-sm font-medium text-stone-700 hover:bg-cream-100">Profil SMA Masyariqul Anwar</a>
+      <a href="{{ '/#berita' | relative_url }}" class="block px-3 py-2.5 rounded-lg text-sm font-medium text-stone-700 hover:bg-cream-100">Berita & Kegiatan</a>
+      <a href="{{ '/ppdb/' | relative_url }}" class="block px-3 py-2.5 rounded-lg text-sm font-semibold text-forest-900 bg-forest-50">Info PPDB</a>
+      <a href="{{ '/ppdb/daftar/' | relative_url }}" class="block px-3 py-2.5 rounded-lg text-sm font-semibold text-gold-600 hover:bg-gold-50">Registrasi Online</a>
+      <a href="{{ '/#kontak' | relative_url }}" class="block px-3 py-2.5 rounded-lg text-sm font-medium text-stone-700 hover:bg-cream-100">Kontak</a>
     </div>
   </header>
 
   <main>
-    <!-- Hero PPDB (Foto Jelas & Gradasi Hijau Tipis) -->
-    <section class="relative bg-[#09261C] text-cream-50 py-12 sm:py-16 px-4 sm:px-6 border-b border-gold-500/25 overflow-hidden">
+    <!-- Hero PPDB (Foto Jelas & Gradasi Hijau Tipis, Responsif HP) -->
+    <section class="relative bg-[#09261C] text-cream-50 py-14 sm:py-20 px-5 sm:px-8 border-b border-gold-500/25 overflow-hidden">
       <!-- 1. Background Foto: Opacity 100% agar warna asli siswa tajam -->
       <img
         src="{{ '/assets/images/bg-ppdb.jpeg' | relative_url }}"
@@ -122,50 +153,52 @@ permalink: /ppdb/
         loading="lazy"
         class="pointer-events-none absolute inset-0 w-full h-full object-cover object-left sm:object-center opacity-100"
       />
-      <!-- 2. Overlay Gradasi Tipis agar Siswa Terlihat Jelas -->
+      <!-- 2. Overlay Gelap Khusus Layar HP agar teks tetap kontras di atas seragam -->
+      <div class="pointer-events-none absolute inset-0 bg-forest-950/60 sm:bg-transparent"></div>
+      <!-- 3. Overlay Gradasi Tipis Desktop agar Siswa Terlihat Jelas -->
       <div
-        class="pointer-events-none absolute inset-0"
+        class="pointer-events-none absolute inset-0 hidden sm:block"
         style="background: linear-gradient(90deg, rgba(9,38,28,0.58) 0%, rgba(15,61,46,0.35) 45%, rgba(9,38,28,0.18) 100%);"
       ></div>
-      <!-- 3. Aksen Emas Halus di Tepi Bawah -->
+      <!-- 4. Aksen Emas Halus di Tepi Bawah -->
       <div
         class="pointer-events-none absolute inset-0"
         style="background: linear-gradient(0deg, rgba(197,160,89,0.18) 0%, rgba(197,160,89,0) 35%);"
       ></div>
 
-      <div class="relative z-10 max-w-6xl mx-auto grid grid-cols-1 lg:grid-cols-12 gap-8 items-center drop-shadow-md">
+      <div class="relative z-10 max-w-7xl mx-auto grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10 items-center drop-shadow-md">
         <div class="lg:col-span-8">
-          <div class="inline-flex items-center gap-2 text-gold-300 text-xs font-semibold uppercase tracking-[0.16em] mb-3">
-            <span class="w-6 h-px bg-gold-500"></span>
+          <div class="inline-flex items-center gap-2.5 text-gold-300 text-[11px] sm:text-xs font-semibold uppercase tracking-[0.18em] mb-3">
+            <span class="w-6 sm:w-8 h-[1.5px] bg-gold-500"></span>
             <span>Penerimaan Peserta Didik Baru & Pindahan</span>
           </div>
-          <h1 class="text-3xl sm:text-4xl md:text-5xl font-bold tracking-tight leading-[1.15]">
+          <h1 class="font-heading text-3xl sm:text-4xl lg:text-5xl font-bold tracking-tight leading-[1.15]">
             PPDB MTs & SMA Masyariqul Anwar
             <span class="block text-gold-300 text-2xl sm:text-3xl mt-2">Tahun Pelajaran {{ s.ppdb_tahun | default: "2027/2028" }}</span>
           </h1>
-          <p class="mt-4 text-sm sm:text-base text-cream-100/85 leading-relaxed max-w-2xl">
+          <p class="mt-4 text-sm sm:text-base text-cream-100/90 leading-relaxed max-w-2xl">
             {{ s.ppdb_deskripsi | default: "Pendaftaran peserta didik baru dan pindahan dibuka secara resmi. Calon peserta didik dapat mengisi formulir pendaftaran online dan langsung mengunduh bukti formulir resmi dalam format PDF." }}
           </p>
-          <div class="mt-7 flex flex-wrap gap-3.5">
-            <a href="{{ '/ppdb/daftar/' | relative_url }}" class="inline-flex items-center gap-2.5 px-6 py-3.5 rounded-lg bg-gold-500 hover:bg-gold-600 text-forest-950 text-sm font-bold shadow-soft-lg transition-colors">
+          <div class="mt-7 flex flex-col sm:flex-row sm:flex-wrap items-stretch sm:items-center gap-3 sm:gap-3.5">
+            <a href="{{ '/ppdb/daftar/' | relative_url }}" class="inline-flex items-center justify-center gap-2.5 px-6 py-3.5 rounded-lg bg-gold-500 hover:bg-gold-600 text-forest-950 text-sm font-bold shadow-soft-lg transition-colors">
               <i data-lucide="file-pen-line" class="w-4 h-4"></i>
               <span>Registrasi Online</span>
               <i data-lucide="arrow-right" class="w-4 h-4"></i>
             </a>
             {% if s.ppdb_form_url and s.ppdb_form_url != "" %}
-            <a href="{{ s.ppdb_form_url }}" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-2 px-5 py-3.5 rounded-lg bg-cream-50/10 hover:bg-cream-50/20 text-cream-50 border border-cream-100/30 text-sm font-semibold transition-colors">
+            <a href="{{ s.ppdb_form_url }}" target="_blank" rel="noopener noreferrer" class="inline-flex items-center justify-center gap-2 px-5 py-3.5 rounded-lg bg-cream-50/15 hover:bg-cream-50/25 text-cream-50 border border-cream-100/35 text-sm font-semibold transition-colors">
               <i data-lucide="external-link" class="w-4 h-4 text-gold-300"></i>
               <span>Tautan Google Form / Upload Berkas</span>
             </a>
             {% endif %}
-            <a id="waPpdbBtn" href="#" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-2 px-5 py-3.5 rounded-lg bg-cream-50/10 hover:bg-cream-50/20 text-cream-50 border border-cream-100/30 text-sm font-semibold transition-colors">
+            <a id="waPpdbBtn" href="#" target="_blank" rel="noopener noreferrer" class="inline-flex items-center justify-center gap-2 px-5 py-3.5 rounded-lg bg-cream-50/15 hover:bg-cream-50/25 text-cream-50 border border-cream-100/35 text-sm font-semibold transition-colors">
               <i data-lucide="message-circle" class="w-4 h-4 text-gold-300"></i>
               <span>Tanya Panitia (WhatsApp)</span>
             </a>
           </div>
         </div>
 
-        <!-- Kartu Keunggulan Layanan (Diperhalus dengan garis atas emas & glassmorphism) -->
+        <!-- Kartu Keunggulan Layanan (Glassmorphism & Garis Emas Atas) -->
         <div class="lg:col-span-4 bg-forest-950/75 backdrop-blur-md border border-gold-500/30 border-t-2 border-t-gold-500 rounded-2xl p-6 sm:p-7 shadow-soft-lg drop-shadow-none">
           <div class="inline-flex items-center gap-2 text-[10.5px] font-bold uppercase tracking-[0.18em] text-gold-300 mb-5 pb-3 border-b border-gold-500/20 w-full">
             <span class="w-1.5 h-1.5 rounded-full bg-gold-500"></span>
@@ -196,25 +229,25 @@ permalink: /ppdb/
     </section>
 
     <!-- Alur Pendaftaran -->
-    <section class="py-10 sm:py-14 px-4 sm:px-6 bg-cream-50 border-b border-cream-300/70">
-      <div class="max-w-6xl mx-auto">
-        <div class="max-w-2xl mb-8">
-          <div class="text-xs font-semibold uppercase tracking-[0.16em] text-gold-600 mb-2">Panduan Pendaftar</div>
+    <section id="alur" class="py-12 sm:py-16 px-5 sm:px-8 bg-cream-50 border-b border-cream-300/70">
+      <div class="max-w-7xl mx-auto">
+        <div class="max-w-2xl mb-8 sm:mb-10">
+          <div class="text-xs font-bold uppercase tracking-[0.18em] text-gold-600 mb-2">Panduan Pendaftar</div>
           <h2 class="text-2xl sm:text-3xl font-bold text-forest-900 tracking-tight">Alur Pendaftaran PPDB</h2>
         </div>
         <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
-          <div class="bg-white rounded-xl p-6 border border-[#D8CEB8] shadow-soft">
-            <div class="w-10 h-10 rounded-lg bg-forest-900 text-gold-300 font-heading font-bold text-lg flex items-center justify-center mb-4">1</div>
+          <div class="bg-white rounded-2xl p-6 sm:p-7 border border-[#DFD6C2] shadow-soft hover:border-forest-900/35 transition-colors">
+            <div class="w-10 h-10 rounded-xl bg-forest-900 text-gold-300 font-heading font-bold text-lg flex items-center justify-center mb-4">1</div>
             <h3 class="font-heading font-bold text-forest-900 text-lg">Isi Registrasi Online</h3>
             <p class="mt-2 text-sm text-stone-600 leading-relaxed">Klik tombol <strong>Registrasi Online</strong>, lengkapi biodata calon peserta didik, data orang tua/wali, serta unggah pas foto (opsional).</p>
           </div>
-          <div class="bg-white rounded-xl p-6 border border-[#D8CEB8] shadow-soft">
-            <div class="w-10 h-10 rounded-lg bg-forest-900 text-gold-300 font-heading font-bold text-lg flex items-center justify-center mb-4">2</div>
+          <div class="bg-white rounded-2xl p-6 sm:p-7 border border-[#DFD6C2] shadow-soft hover:border-forest-900/35 transition-colors">
+            <div class="w-10 h-10 rounded-xl bg-forest-900 text-gold-300 font-heading font-bold text-lg flex items-center justify-center mb-4">2</div>
             <h3 class="font-heading font-bold text-forest-900 text-lg">Simpan & Cetak PDF</h3>
             <p class="mt-2 text-sm text-stone-600 leading-relaxed">Sistem akan otomatis membuat <strong>Formulir Pendaftaran PDF</strong> sesuai format resmi sekolah. Simpan dan cetak formulir tersebut.</p>
           </div>
-          <div class="bg-white rounded-xl p-6 border border-[#D8CEB8] shadow-soft">
-            <div class="w-10 h-10 rounded-lg bg-forest-900 text-gold-300 font-heading font-bold text-lg flex items-center justify-center mb-4">3</div>
+          <div class="bg-white rounded-2xl p-6 sm:p-7 border border-[#DFD6C2] shadow-soft hover:border-forest-900/35 transition-colors">
+            <div class="w-10 h-10 rounded-xl bg-forest-900 text-gold-300 font-heading font-bold text-lg flex items-center justify-center mb-4">3</div>
             <h3 class="font-heading font-bold text-forest-900 text-lg">Serahkan Berkas Fisik</h3>
             <p class="mt-2 text-sm text-stone-600 leading-relaxed">Kirim konfirmasi via WhatsApp/tautan panitia dan serahkan hasil cetak formulir beserta berkas ke Tata Usaha dalam <strong>Map Snelhekter Kuning</strong>.</p>
           </div>
@@ -222,54 +255,73 @@ permalink: /ppdb/
       </div>
     </section>
 
-    <!-- Persyaratan & Kontak Panitia -->
-    <section class="py-10 sm:py-14 px-4 sm:px-6 bg-cream-100">
-      <div class="max-w-6xl mx-auto grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
-        <div class="lg:col-span-7 bg-white rounded-2xl p-7 sm:p-8 border border-[#D8CEB8] shadow-soft">
-          <div class="text-xs font-bold uppercase tracking-[0.16em] text-gold-600 mb-2">Kelengkapan Dokumen</div>
-          <h2 class="text-2xl sm:text-3xl font-bold text-forest-900 tracking-tight mb-5">Persyaratan Pendaftaran</h2>
-          <ol class="space-y-3.5 text-sm text-stone-700">
-            <li class="flex items-start gap-3">
-              <span class="w-6 h-6 rounded-full bg-forest-50 text-forest-900 font-bold text-xs flex items-center justify-center shrink-0 mt-0.5 border border-cream-300">1</span>
-              <span>Fotokopi <strong>Ijazah / Surat Keterangan Lulus</strong> (2 lembar)</span>
-            </li>
-            <li class="flex items-start gap-3">
-              <span class="w-6 h-6 rounded-full bg-forest-50 text-forest-900 font-bold text-xs flex items-center justify-center shrink-0 mt-0.5 border border-cream-300">2</span>
-              <span>Fotokopi <strong>Kartu Keluarga Terbaru (Berbarcode)</strong> (2 lembar)</span>
-            </li>
-            <li class="flex items-start gap-3">
-              <span class="w-6 h-6 rounded-full bg-forest-50 text-forest-900 font-bold text-xs flex items-center justify-center shrink-0 mt-0.5 border border-cream-300">3</span>
-              <span>Fotokopi <strong>KTP Ayah dan Ibu</strong> (2 lembar)</span>
-            </li>
-            <li class="flex items-start gap-3">
-              <span class="w-6 h-6 rounded-full bg-forest-50 text-forest-900 font-bold text-xs flex items-center justify-center shrink-0 mt-0.5 border border-cream-300">4</span>
-              <span>Fotokopi <strong>Akta Kelahiran</strong> (2 lembar)</span>
-            </li>
-            <li class="flex items-start gap-3">
-              <span class="w-6 h-6 rounded-full bg-forest-50 text-forest-900 font-bold text-xs flex items-center justify-center shrink-0 mt-0.5 border border-cream-300">5</span>
-              <span>Fotokopi <strong>Kartu KIP</strong> jika memiliki (2 lembar)</span>
-            </li>
-            <li class="flex items-start gap-3">
-              <span class="w-6 h-6 rounded-full bg-forest-50 text-forest-900 font-bold text-xs flex items-center justify-center shrink-0 mt-0.5 border border-cream-300">6</span>
-              <span><strong>Surat Mutasi</strong> yang ditandatangani Kepala Sekolah dan dari aplikasi <strong>Dapodik/EMIS</strong> <em>(khusus bagi peserta didik mutasi masuk / pindahan)</em></span>
-            </li>
-            <li class="flex items-start gap-3 p-3.5 rounded-xl bg-gold-50 border border-gold-300/70">
-              <span class="w-6 h-6 rounded-full bg-gold-500 text-forest-950 font-bold text-xs flex items-center justify-center shrink-0 mt-0.5">7</span>
-              <span class="font-medium text-forest-900">Poin 1 – 6 masing-masing dimasukkan ke dalam <strong>Map Snelhekter warna Kuning</strong>.</span>
-            </li>
-          </ol>
+    <!-- Persyaratan (Interaktif Checklist) & Kontak Panitia -->
+    <section id="persyaratan" class="py-12 sm:py-16 px-5 sm:px-8 bg-cream-100">
+      <div class="max-w-7xl mx-auto grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
+        <div class="lg:col-span-7 bg-white rounded-2xl p-6 sm:p-8 border border-[#DFD6C2] shadow-soft">
+          <div class="flex flex-wrap items-end justify-between gap-3 mb-5">
+            <div>
+              <div class="text-xs font-bold uppercase tracking-[0.18em] text-gold-600 mb-1.5">Kelengkapan Dokumen</div>
+              <h2 class="text-2xl sm:text-3xl font-bold text-forest-900 tracking-tight">Persyaratan Pendaftaran</h2>
+            </div>
+            <div class="inline-flex items-center gap-2 text-xs font-semibold text-forest-900 bg-forest-50 border border-[#DFD6C2] px-3 py-1.5 rounded-full">
+              <i data-lucide="check-square" class="w-3.5 h-3.5 text-gold-600"></i>
+              <span id="checklistProgress">0 / 6 siap</span>
+            </div>
+          </div>
 
-          <div class="mt-7 pt-6 border-t border-cream-200 flex flex-wrap gap-3">
-            <a href="{{ '/ppdb/daftar/' | relative_url }}" class="inline-flex items-center gap-2 px-6 py-3 rounded-lg bg-forest-900 hover:bg-forest-800 text-cream-50 text-sm font-semibold shadow-soft transition-colors">
+          <p class="text-xs sm:text-sm text-stone-500 mb-5">
+            Centang dokumen di bawah ini sebagai pengingat berkas yang sudah kamu siapkan di rumah:
+          </p>
+
+          <div id="checklistItems" class="space-y-3 text-sm text-stone-700">
+            <label class="flex items-start gap-3 p-3 rounded-xl border border-cream-200 hover:border-forest-900/30 hover:bg-cream-50/70 transition-colors cursor-pointer select-none">
+              <input type="checkbox" data-req="ijazah" class="req-check mt-1 w-4 h-4 accent-forest-900 rounded cursor-pointer shrink-0" />
+              <span class="req-text leading-relaxed">Fotokopi <strong>Ijazah / Surat Keterangan Lulus</strong> (2 lembar)</span>
+            </label>
+            <label class="flex items-start gap-3 p-3 rounded-xl border border-cream-200 hover:border-forest-900/30 hover:bg-cream-50/70 transition-colors cursor-pointer select-none">
+              <input type="checkbox" data-req="kk" class="req-check mt-1 w-4 h-4 accent-forest-900 rounded cursor-pointer shrink-0" />
+              <span class="req-text leading-relaxed">Fotokopi <strong>Kartu Keluarga Terbaru (Berbarcode)</strong> (2 lembar)</span>
+            </label>
+            <label class="flex items-start gap-3 p-3 rounded-xl border border-cream-200 hover:border-forest-900/30 hover:bg-cream-50/70 transition-colors cursor-pointer select-none">
+              <input type="checkbox" data-req="ktp" class="req-check mt-1 w-4 h-4 accent-forest-900 rounded cursor-pointer shrink-0" />
+              <span class="req-text leading-relaxed">Fotokopi <strong>KTP Ayah dan Ibu</strong> (2 lembar)</span>
+            </label>
+            <label class="flex items-start gap-3 p-3 rounded-xl border border-cream-200 hover:border-forest-900/30 hover:bg-cream-50/70 transition-colors cursor-pointer select-none">
+              <input type="checkbox" data-req="akta" class="req-check mt-1 w-4 h-4 accent-forest-900 rounded cursor-pointer shrink-0" />
+              <span class="req-text leading-relaxed">Fotokopi <strong>Akta Kelahiran</strong> (2 lembar)</span>
+            </label>
+            <label class="flex items-start gap-3 p-3 rounded-xl border border-cream-200 hover:border-forest-900/30 hover:bg-cream-50/70 transition-colors cursor-pointer select-none">
+              <input type="checkbox" data-req="kip" class="req-check mt-1 w-4 h-4 accent-forest-900 rounded cursor-pointer shrink-0" />
+              <span class="req-text leading-relaxed">Fotokopi <strong>Kartu KIP</strong> jika memiliki (2 lembar)</span>
+            </label>
+            <label class="flex items-start gap-3 p-3 rounded-xl border border-cream-200 hover:border-forest-900/30 hover:bg-cream-50/70 transition-colors cursor-pointer select-none">
+              <input type="checkbox" data-req="mutasi" class="req-check mt-1 w-4 h-4 accent-forest-900 rounded cursor-pointer shrink-0" />
+              <span class="req-text leading-relaxed"><strong>Surat Mutasi</strong> yang ditandatangani Kepala Sekolah dan dari aplikasi <strong>Dapodik/EMIS</strong> <em>(khusus peserta didik mutasi masuk / pindahan)</em></span>
+            </label>
+
+            <!-- Sorotan Map Snelhekter dengan Badge Penting -->
+            <div class="flex items-start gap-3 p-4 rounded-xl bg-gold-50 border border-gold-300/80 mt-4">
+              <span class="px-2 py-0.5 rounded-md bg-gold-500 text-forest-950 font-bold text-[10px] uppercase tracking-wider shrink-0 mt-0.5">Penting</span>
+              <span class="font-medium text-forest-900 leading-relaxed">Seluruh berkas persyaratan di atas masing-masing dimasukkan ke dalam <strong>Map Snelhekter warna Kuning</strong>.</span>
+            </div>
+          </div>
+
+          <div class="mt-7 pt-6 border-t border-cream-200 flex flex-col sm:flex-row flex-wrap gap-3">
+            <a href="{{ '/ppdb/daftar/' | relative_url }}" class="inline-flex items-center justify-center gap-2 px-6 py-3 rounded-lg bg-forest-900 hover:bg-forest-800 text-cream-50 text-sm font-semibold shadow-soft transition-colors">
               <i data-lucide="file-pen-line" class="w-4 h-4 text-gold-300"></i>
               <span>Buka Formulir Registrasi Online</span>
             </a>
+            <button id="copyReqBtn" type="button" class="inline-flex items-center justify-center gap-2 px-5 py-3 rounded-lg bg-cream-100 hover:bg-cream-200 text-forest-900 border border-[#DFD6C2] text-sm font-semibold transition-colors cursor-pointer">
+              <i data-lucide="copy" class="w-4 h-4 text-gold-600"></i>
+              <span id="copyReqText">Salin Daftar Syarat</span>
+            </button>
           </div>
         </div>
 
-        <div class="lg:col-span-5 bg-forest-900 text-cream-50 rounded-2xl p-7 sm:p-8 shadow-soft-lg space-y-5">
+        <div class="lg:col-span-5 bg-forest-900 text-cream-50 rounded-2xl p-6 sm:p-8 shadow-soft-lg space-y-5 border-t-2 border-t-gold-500">
           <div>
-            <div class="text-xs font-bold uppercase tracking-[0.16em] text-gold-300 mb-2">Sekretariat PPDB</div>
+            <div class="text-xs font-bold uppercase tracking-[0.18em] text-gold-300 mb-2">Sekretariat PPDB</div>
             <h3 class="font-heading text-2xl font-bold">Layanan Informasi</h3>
             <p class="mt-2 text-xs sm:text-sm text-cream-100/80 leading-relaxed">
               Panitia PPDB siap membantu calon peserta didik dan orang tua setiap hari kerja di ruang Tata Usaha.
@@ -278,7 +330,7 @@ permalink: /ppdb/
           <div class="space-y-3.5 text-sm border-t border-cream-100/15 pt-5">
             <div class="flex items-start gap-3">
               <i data-lucide="map-pin" class="w-4 h-4 text-gold-300 mt-1 shrink-0"></i>
-              <span class="text-cream-100/90">{{ s.alamat }}</span>
+              <span class="text-cream-100/90 leading-relaxed">{{ s.alamat }}</span>
             </div>
             <div class="flex items-center gap-3">
               <i data-lucide="clock" class="w-4 h-4 text-gold-300 shrink-0"></i>
@@ -304,20 +356,20 @@ permalink: /ppdb/
     </section>
   </main>
 
-  <!-- Footer -->
-  <footer class="bg-forest-950 text-cream-100/80 border-t border-gold-500/20">
-    <div class="max-w-6xl mx-auto px-4 sm:px-6 py-10 grid grid-cols-1 md:grid-cols-12 gap-8">
+  <!-- Institutional Footer (Konsisten dengan Halaman Utama max-w-7xl) -->
+  <footer class="bg-forest-950 text-cream-100/80 border-t border-gold-500/25">
+    <div class="max-w-7xl mx-auto px-5 sm:px-8 py-12 sm:py-14 grid grid-cols-1 md:grid-cols-12 gap-8">
       <div class="md:col-span-5">
-        <div class="flex items-center gap-3">
+        <div class="flex items-center gap-3.5">
           <img
             src="{{ '/assets/images/logomma.png?v=2' | relative_url }}"
             alt="Logo {{ s.nama_sekolah | default: site.title }}"
-            class="w-11 h-11 object-contain shrink-0"
-            style="filter: drop-shadow(1.5px 0 0 #FFFFFF) drop-shadow(-1.5px 0 0 #FFFFFF) drop-shadow(0 1.5px 0 #FFFFFF) drop-shadow(0 -1.5px 0 #FFFFFF);"
+            class="w-11 h-11 sm:w-12 sm:h-12 object-contain shrink-0"
+            style="filter: drop-shadow(1px 0 0 #fff) drop-shadow(-1px 0 0 #fff) drop-shadow(0 1px 0 #fff) drop-shadow(0 -1px 0 #fff);"
           />
-          <div>
-            <div class="font-heading font-bold text-cream-50 text-base">{{ s.nama_sekolah | default: site.title }}</div>
-            <div class="text-[11px] text-gold-300">{{ s.subjudul | default: "Website Resmi Sekolah" }}</div>
+          <div class="leading-tight min-w-0">
+            <div class="font-heading font-bold text-cream-50 text-base sm:text-lg">{{ s.nama_sekolah | default: site.title }}</div>
+            <div class="text-[11px] sm:text-xs text-gold-300 font-medium tracking-wide">{{ s.subjudul | default: "Website Resmi Sekolah" }}</div>
           </div>
         </div>
         <p class="mt-4 text-xs sm:text-sm text-cream-100/75 leading-relaxed max-w-sm">
@@ -342,7 +394,7 @@ permalink: /ppdb/
           </li>
           <li class="flex items-center gap-2.5">
             <i data-lucide="mail" class="w-4 h-4 text-gold-300 shrink-0"></i>
-            <a href="mailto:{{ s.email }}" class="hover:text-gold-300 transition-colors">{{ s.email }}</a>
+            <a href="mailto:{{ s.email }}" class="hover:text-gold-300 transition-colors break-all">{{ s.email }}</a>
           </li>
           <li class="flex items-center gap-2.5">
             <i data-lucide="phone" class="w-4 h-4 text-gold-300 shrink-0"></i>
@@ -351,8 +403,8 @@ permalink: /ppdb/
         </ul>
       </div>
     </div>
-    <div class="border-t border-cream-100/10 py-5 px-4 sm:px-6 text-xs text-cream-100/60">
-      <div class="max-w-6xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-2">
+    <div class="border-t border-cream-100/10 py-5 px-5 sm:px-8 text-xs text-cream-100/60">
+      <div class="max-w-7xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-2">
         <div>© {{ "now" | date: "%Y" }} {{ s.nama_sekolah | default: site.title }}. Seluruh hak cipta dilindungi.</div>
         <div>Portal Informasi Resmi Sekolah</div>
       </div>
@@ -360,10 +412,12 @@ permalink: /ppdb/
   </footer>
 
   <script>
+    // Mobile Menu
     document.getElementById('mobileMenuBtn').addEventListener('click', () => {
       document.getElementById('mobileMenu').classList.toggle('hidden');
     });
 
+    // WhatsApp Links
     const rawPhone = {{ s.telepon | default: "" | jsonify }};
     const waDigits = String(rawPhone || '').replace(/[^0-9]/g, '');
     const waNormalized = waDigits.startsWith('0') ? ('62' + waDigits.slice(1)) : waDigits;
@@ -376,6 +430,88 @@ permalink: /ppdb/
         if (waPpdbHref === '#') el.removeAttribute('target');
       }
     });
+
+    // Interactive Checklist Persyaratan (Tersimpan di localStorage browser pendaftar)
+    const storageKey = 'mma_ppdb_checklist_v1';
+    const checks = document.querySelectorAll('.req-check');
+    const progressEl = document.getElementById('checklistProgress');
+    let savedChecks = {};
+    try {
+      savedChecks = JSON.parse(localStorage.getItem(storageKey) || '{}');
+    } catch (e) {
+      savedChecks = {};
+    }
+
+    function updateChecklistUI() {
+      let count = 0;
+      checks.forEach((cb) => {
+        const textEl = cb.nextElementSibling;
+        if (cb.checked) {
+          count++;
+          if (textEl) textEl.classList.add('line-through', 'text-stone-400');
+        } else {
+          if (textEl) textEl.classList.remove('line-through', 'text-stone-400');
+        }
+      });
+      if (progressEl) progressEl.textContent = `${count} / ${checks.length} siap`;
+    }
+
+    checks.forEach((cb) => {
+      const key = cb.dataset.req;
+      if (savedChecks[key]) cb.checked = true;
+      cb.addEventListener('change', () => {
+        savedChecks[key] = cb.checked;
+        try {
+          localStorage.setItem(storageKey, JSON.stringify(savedChecks));
+        } catch (e) {}
+        updateChecklistUI();
+      });
+    });
+    updateChecklistUI();
+
+    // Tombol Salin Daftar Persyaratan
+    const copyBtn = document.getElementById('copyReqBtn');
+    const copyText = document.getElementById('copyReqText');
+    if (copyBtn && copyText) {
+      copyBtn.addEventListener('click', async () => {
+        const listText = [
+          'Persyaratan PPDB MTs & SMA Masyariqul Anwar Gintung:',
+          '1. Fotokopi Ijazah / Surat Keterangan Lulus (2 lembar)',
+          '2. Fotokopi Kartu Keluarga Terbaru Berbarcode (2 lembar)',
+          '3. Fotokopi KTP Ayah dan Ibu (2 lembar)',
+          '4. Fotokopi Akta Kelahiran (2 lembar)',
+          '5. Fotokopi Kartu KIP jika memiliki (2 lembar)',
+          '6. Surat Mutasi dari Kepala Sekolah & Dapodik/EMIS (khusus pindahan)',
+          '',
+          'Catatan: Semua berkas dimasukkan ke dalam Map Snelhekter warna Kuning.'
+        ].join('\n');
+        try {
+          await navigator.clipboard.writeText(listText);
+          copyText.textContent = 'Tersalin!';
+          setTimeout(() => { copyText.textContent = 'Salin Daftar Syarat'; }, 2200);
+        } catch (err) {
+          copyText.textContent = 'Gagal menyalin';
+          setTimeout(() => { copyText.textContent = 'Salin Daftar Syarat'; }, 2200);
+        }
+      });
+    }
+
+    // Scroll Reveal Micro-Interaction
+    const revealTargets = document.querySelectorAll('#alur, #persyaratan');
+    revealTargets.forEach((el) => el.classList.add('reveal'));
+    if ('IntersectionObserver' in window) {
+      const observer = new IntersectionObserver((entries, obs) => {
+        entries.forEach((entry) => {
+          if (entry.isIntersecting) {
+            entry.target.classList.add('is-visible');
+            obs.unobserve(entry.target);
+          }
+        });
+      }, { threshold: 0.12 });
+      revealTargets.forEach((el) => observer.observe(el));
+    } else {
+      revealTargets.forEach((el) => el.classList.add('is-visible'));
+    }
 
     if (window.lucide) lucide.createIcons();
   </script>

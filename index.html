@@ -501,8 +501,19 @@ layout: null
       </div>
     </section>
 
-    <!-- PPDB & Agenda Sekolah Section (Editorial & Berdimensi) -->
+    <!-- PPDB & Agenda Sekolah Section (Background Foto Transparan & Gradien Pratinjau Terbaru) -->
     <section id="ppdb" class="relative py-16 sm:py-24 px-5 sm:px-8 bg-forest-900 text-cream-50 overflow-hidden scroll-mt-20">
+      <!-- Background Foto Transparan (Tanpa mix-blend-luminosity agar warna siswa tetap natural) -->
+      <img
+        src="{{ '/assets/images/bg-ppdb.jpeg' | relative_url }}"
+        alt=""
+        aria-hidden="true"
+        loading="lazy"
+        class="pointer-events-none absolute inset-0 w-full h-full object-cover object-center opacity-55"
+      />
+      <!-- Overlay Gradasi: Kiri pekat untuk teks, Tengah-Kanan lebih terbuka untuk foto & ornamen -->
+      <div class="pointer-events-none absolute inset-0 bg-gradient-to-r from-forest-950 via-forest-950/85 via-35% to-forest-900/20"></div>
+
       <!-- Aksen Cahaya Halus di Latar Belakang -->
       <div class="pointer-events-none absolute -top-24 -right-24 w-96 h-96 rounded-full bg-gold-500/10 blur-3xl"></div>
       <div class="pointer-events-none absolute -bottom-24 -left-24 w-80 h-80 rounded-full bg-forest-700/30 blur-3xl"></div>

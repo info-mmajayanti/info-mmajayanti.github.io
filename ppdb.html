@@ -108,28 +108,28 @@ permalink: /ppdb/
   </header>
 
   <main>
-    <!-- Hero PPDB (Dengan Background Foto bg-ppdb.jpeg & Gradasi Hijau-Emas) -->
+    <!-- Hero PPDB (Foto Jelas & Gradasi Hijau Tipis) -->
     <section class="relative bg-[#09261C] text-cream-50 py-12 sm:py-16 px-4 sm:px-6 border-b border-gold-500/25 overflow-hidden">
-      <!-- 1. Background Foto -->
+      <!-- 1. Background Foto: Opacity 100% agar warna asli siswa tajam -->
       <img
         src="{{ '/assets/images/bg-ppdb.jpeg' | relative_url }}"
         alt=""
         aria-hidden="true"
         loading="lazy"
-        class="pointer-events-none absolute inset-0 w-full h-full object-cover object-center opacity-45"
+        class="pointer-events-none absolute inset-0 w-full h-full object-cover object-left sm:object-center opacity-100"
       />
-      <!-- 2. Overlay Gradasi Hijau Pekat di Kiri & Lembut di Tengah-Kanan -->
+      <!-- 2. Overlay Gradasi Tipis agar Siswa Terlihat Jelas -->
       <div
         class="pointer-events-none absolute inset-0"
-        style="background: linear-gradient(90deg, rgba(9,38,28,0.92) 0%, rgba(15,61,46,0.80) 45%, rgba(15,61,46,0.55) 100%);"
+        style="background: linear-gradient(90deg, rgba(9,38,28,0.58) 0%, rgba(15,61,46,0.35) 45%, rgba(9,38,28,0.18) 100%);"
       ></div>
       <!-- 3. Aksen Emas Halus di Tepi Bawah -->
       <div
         class="pointer-events-none absolute inset-0"
-        style="background: linear-gradient(0deg, rgba(197,160,89,0.22) 0%, rgba(197,160,89,0) 40%);"
+        style="background: linear-gradient(0deg, rgba(197,160,89,0.18) 0%, rgba(197,160,89,0) 35%);"
       ></div>
 
-      <div class="relative z-10 max-w-6xl mx-auto grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
+      <div class="relative z-10 max-w-6xl mx-auto grid grid-cols-1 lg:grid-cols-12 gap-8 items-center drop-shadow-md">
         <div class="lg:col-span-8">
           <div class="inline-flex items-center gap-2 text-gold-300 text-xs font-semibold uppercase tracking-[0.16em] mb-3">
             <span class="w-6 h-px bg-gold-500"></span>

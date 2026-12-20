@@ -34,20 +34,20 @@ program_label: Akademik & Fasilitas
 program_judul: "Ruang Pendidikan & Pembinaan "
 kartu1_judul: Pengembangan Akademik
 kartu1_isi: >-
-  Mendorong Siswa Memahami Ilmu Pengetahuan, Mengembangkan Kemampuan Berpikir,
-  dan Meningkatkan Keterampilan melalui Kegiatan Belajar di Kelas.
-kartu2_judul: Pendidikan & Pembentukan Karakter
+  Mendorong siswa memahami ilmu pengetahuan, mengembangkan kemampuan berpikir,
+  dan meningkatkan keterampilan melalui kegiatan belajar di kelas.
+kartu2_judul: Pendidikan Karakter
 kartu2_isi: >-
-  Pembiasaan Nilai-Nilai Keislaman dalam Membentuk Pribadi yang Berilmu, Santun
-  dalam bertutur, dan Bijak dalam Bertindak.
-kartu3_judul: Minat Bakat & Kegiatan Siswa
+  Pembiasaan nilai-nilai keislaman dalam membentuk pribadi yang berilmu, santun
+  dalam bertutur, dan bijak dalam bertindak.
+kartu3_judul: Minat Bakat Siswa
 kartu3_isi: >-
-  Wadah untuk Mengenali, Mengembangkan, serta Menyalurkan Minat dan Bakat di
-  Bidang Keagamaan, Seni, Kepemimpinan, dan Olahraga.
-kartu4_judul: Lingkungan Belajar yang Nyaman
+  Wadah untuk mengenali, mengembangkan, serta menyalurkan minat dan bakat di
+  bidang keagamaan, seni, kepemimpinan, dan olahraga.
+kartu4_judul: Lingkungan Belajar Nyaman
 kartu4_isi: >-
-  Mendukung Kegiatan Belajar-Mengajar, Interaksi Antarsiswa, serta Aktivitas
-  Bersama dalam Nuansa Kekeluargaan dan Kebersamaan.
+  Mendukung kegiatan belajar-mengajar, interaksi antarsiswa, serta aktivitas
+  bersama dalam nuansa kekeluargaan dan kebersamaan.
 agenda_label: SEMESTER GENAP TA 2026/2027
 agenda:
   - bulan: JAN '27

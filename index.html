@@ -57,6 +57,21 @@ layout: null
     h1, h2, h3.font-heading, .font-heading { font-family: 'Playfair Display', Georgia, serif; }
     .line-clamp-2 { display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
     .line-clamp-3 { display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden; }
+
+    /* Micro-Interaction Scroll Reveal (Halus & Ringan) */
+    .reveal {
+      opacity: 0;
+      transform: translateY(18px);
+      transition: opacity 0.65s cubic-bezier(0.22, 1, 0.36, 1), transform 0.65s cubic-bezier(0.22, 1, 0.36, 1);
+      will-change: opacity, transform;
+    }
+    .reveal.is-visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+    @media (prefers-reduced-motion: reduce) {
+      .reveal { opacity: 1; transform: none; transition: none; }
+    }
   </style>
 </head>
 <body class="bg-cream-100 text-stone-700 antialiased selection:bg-forest-50 selection:text-forest-900">
@@ -774,24 +789,24 @@ layout: null
       </div>
     </div>
     <div class="border-t border-cream-100/10 py-5 px-5 sm:px-8 text-xs text-cream-100/60">
-      <div class="max-w-7xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-2 sm:pr-36">
+      <div class="max-w-7xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-2 sm:pr-20">
         <div>© {{ "now" | date: "%Y" }} {{ s.nama_sekolah | default: site.title }}. Seluruh hak cipta dilindungi.</div>
         <div>Portal Informasi Resmi Sekolah</div>
       </div>
     </div>
   </footer>
 
-  <!-- Tombol WhatsApp Cepat (Melayang) -->
+  <!-- Tombol WhatsApp Cepat (Minimalis & Elegan) -->
   <a
     id="waFloatBtn"
     href="#"
     target="_blank"
     rel="noopener noreferrer"
     aria-label="Hubungi Tata Usaha via WhatsApp"
-    class="fixed bottom-5 right-5 z-40 inline-flex items-center gap-2.5 px-4 py-3 rounded-full bg-forest-900 hover:bg-forest-800 text-cream-50 border border-gold-500/60 shadow-soft-lg transition-all"
+    class="group fixed bottom-5 right-5 z-40 inline-flex items-center gap-0 hover:gap-2.5 p-3.5 hover:px-4 rounded-full bg-forest-900 hover:bg-forest-800 text-cream-50 border border-gold-500/60 shadow-soft-lg transition-all duration-300"
   >
-    <i data-lucide="message-circle" class="w-5 h-5 text-gold-300"></i>
-    <span class="hidden sm:inline text-xs font-semibold tracking-wide">Hubungi Kami</span>
+    <i data-lucide="message-circle" class="w-5 h-5 text-gold-300 shrink-0"></i>
+    <span class="max-w-0 overflow-hidden whitespace-nowrap group-hover:max-w-[120px] text-xs font-semibold tracking-wide transition-all duration-300">Hubungi Kami</span>
   </a>
 
   <!-- Lightbox Modal Galeri -->
@@ -968,7 +983,15 @@ layout: null
     function renderGallery() {
       const grid = document.getElementById('galleryGrid');
       const empty = document.getElementById('emptyGalleryState');
-      filteredGallery = galleryItems.filter((g) => activeGalleryCat === 'Semua' || g.kategori === activeGalleryCat);
+      let list = galleryItems.filter((g) => activeGalleryCat === 'Semua' || g.kategori === activeGalleryCat);
+
+      // Pastikan baris grid selalu simetris saat "Semua" (maks 6 item, atau 3 jika 4-5)
+      if (activeGalleryCat === 'Semua' && list.length > 3 && list.length < 6) {
+        list = list.slice(0, 3);
+      } else if (list.length > 6) {
+        list = list.slice(0, 6);
+      }
+      filteredGallery = list;
 
       if (!filteredGallery.length) {
         grid.innerHTML = '';
@@ -977,16 +1000,17 @@ layout: null
       }
       empty.classList.add('hidden');
       grid.innerHTML = filteredGallery.map((g, idx) => `
-        <button type="button" data-gidx="${idx}" class="gallery-card group relative rounded-xl overflow-hidden bg-cream-200 border border-[#DFD6C2] aspect-[4/3] text-left transition-all cursor-pointer">
-          <img src="${g.foto}" alt="${escapeHtml(g.judul)}" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" />
-          <div class="absolute inset-0" style="background: linear-gradient(0deg, rgba(9, 38, 28, 0.90) 0%, rgba(9, 38, 28, 0.35) 45%, rgba(9, 38, 28, 0.05) 100%);"></div>
-          <span class="absolute top-3.5 left-3.5 px-2.5 py-0.5 rounded-md text-[11px] font-semibold bg-cream-50/95 text-forest-900">${escapeHtml(g.kategori)}</span>
-          <span class="absolute top-3.5 right-3.5 w-8 h-8 rounded-full bg-forest-950/60 text-cream-50 flex items-center justify-center opacity-80 group-hover:opacity-100 group-hover:bg-gold-500 group-hover:text-forest-950 transition-all">
-            <i data-lucide="zoom-in" class="w-4 h-4"></i>
-          </span>
-          <div class="absolute bottom-0 inset-x-0 p-5">
-            <div class="font-heading font-bold text-cream-50 text-base leading-snug line-clamp-2">${escapeHtml(g.judul)}</div>
-            ${g.keterangan ? `<div class="text-xs text-cream-100/85 mt-1 line-clamp-2">${escapeHtml(g.keterangan)}</div>` : ''}
+        <button type="button" data-gidx="${idx}" class="gallery-card group bg-white rounded-xl overflow-hidden border border-[#DFD6C2] hover:border-forest-900/35 text-left transition-all duration-300 cursor-pointer flex flex-col">
+          <div class="relative aspect-[4/3] w-full bg-cream-200 overflow-hidden">
+            <img src="${g.foto}" alt="${escapeHtml(g.judul)}" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" />
+            <span class="absolute top-3 left-3 px-2.5 py-0.5 rounded-md text-[11px] font-semibold bg-cream-50/95 text-forest-900 border border-[#DFD6C2]/80">${escapeHtml(g.kategori)}</span>
+            <span class="absolute top-3 right-3 w-8 h-8 rounded-full bg-forest-950/55 text-cream-50 flex items-center justify-center opacity-0 group-hover:opacity-100 group-hover:bg-gold-500 group-hover:text-forest-950 transition-all duration-200">
+              <i data-lucide="zoom-in" class="w-4 h-4"></i>
+            </span>
+          </div>
+          <div class="p-4 sm:p-5 flex-1 flex flex-col">
+            <div class="font-heading font-bold text-forest-900 text-base leading-snug line-clamp-2 group-hover:text-forest-700 transition-colors">${escapeHtml(g.judul)}</div>
+            ${g.keterangan ? `<div class="text-xs text-stone-500 mt-1.5 line-clamp-2 leading-relaxed">${escapeHtml(g.keterangan)}</div>` : ''}
           </div>
         </button>
       `).join('');
@@ -1055,6 +1079,24 @@ layout: null
 
     renderNews();
     renderGallery();
+
+    // Scroll Reveal Micro-Interaction
+    const revealTargets = document.querySelectorAll('#profil, #keunggulan, #berita, #ppdb, #galeri, #kontak');
+    revealTargets.forEach((el) => el.classList.add('reveal'));
+    if ('IntersectionObserver' in window) {
+      const observer = new IntersectionObserver((entries, obs) => {
+        entries.forEach((entry) => {
+          if (entry.isIntersecting) {
+            entry.target.classList.add('is-visible');
+            obs.unobserve(entry.target);
+          }
+        });
+      }, { threshold: 0.12 });
+      revealTargets.forEach((el) => observer.observe(el));
+    } else {
+      revealTargets.forEach((el) => el.classList.add('is-visible'));
+    }
+
     if (window.lucide) lucide.createIcons();
   </script>
 </body>

@@ -143,15 +143,15 @@
   </header>
 
   <!-- Hero Banner Unit (Khusus MTs memakai bg-mts.jpeg) -->
-  <section class="relative bg-[#09261C] text-cream-50 py-14 sm:py-20 px-4 sm:px-8 border-b border-gold-500/25 overflow-hidden">
+  <section class="relative bg-[#09261C] text-cream-50 py-16 sm:py-24 px-4 sm:px-8 border-b border-gold-500/25 overflow-hidden">
     {% if page.data_key == 'profil_mts' %}
-      <!-- 1. Background Foto Khusus MTs -->
+      <!-- 1. Background Foto Khusus MTs (object-right-top agar kepala siswa tidak terpotong) -->
       <img
         src="{{ '/assets/images/bg-mts.jpeg' | relative_url }}"
         alt=""
         aria-hidden="true"
         loading="lazy"
-        class="pointer-events-none absolute inset-0 w-full h-full object-cover object-right opacity-100"
+        class="pointer-events-none absolute inset-0 w-full h-full object-cover object-[85%_top] sm:object-right-top opacity-100"
       />
       <!-- 2. Overlay Gelap Khusus Layar HP agar teks tetap kontras -->
       <div class="pointer-events-none absolute inset-0 bg-forest-950/60 sm:bg-transparent"></div>

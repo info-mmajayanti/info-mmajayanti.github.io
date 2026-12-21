@@ -3,12 +3,26 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>{{ page.title }} — {{ site.data.sekolah.nama_sekolah | default: site.title }}</title>
-  <link rel="icon" type="image/png" href="{{ '/asset/logomma.png' | relative_url }}" />
-  <link rel="apple-touch-icon" href="{{ '/asset/logomma.png' | relative_url }}" />
+  {% assign s = site.data.sekolah %}
+  {% assign penulis = page.author | default: "Tim Humas Sekolah" %}
+  {% assign plain_excerpt = page.excerpt | default: content | strip_html | strip_newlines | truncate: 160 %}
+  <title>{{ page.title }} — {{ s.nama_sekolah | default: site.title }}</title>
+  <meta name="description" content="{{ plain_excerpt | escape }}" />
+
+  <!-- Open Graph / Pratinjau WhatsApp & Sosial Media -->
+  <meta property="og:type" content="article" />
+  <meta property="og:site_name" content="{{ s.nama_sekolah | default: 'Masyariqul Anwar Islamic School' }}" />
+  <meta property="og:title" content="{{ page.title | escape }}" />
+  <meta property="og:description" content="{{ plain_excerpt | escape }}" />
+  <meta property="og:image" content="{{ page.image | default: '/assets/images/gedung-sekolah.jpg' | absolute_url }}" />
+  <meta property="og:url" content="{{ site.url }}{{ page.url }}" />
+  <meta name="twitter:card" content="summary_large_image" />
+
+  <link rel="icon" type="image/png" href="{{ '/assets/images/logomma.png?v=2' | relative_url }}" />
+  <link rel="apple-touch-icon" href="{{ '/assets/images/logomma.png?v=2' | relative_url }}" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,600;0,700;0,800;1,600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
   <script src="https://cdn.tailwindcss.com/3.4.17"></script>
   <script src="https://unpkg.com/lucide@0.460.0/dist/umd/lucide.min.js"></script>
   <script>
@@ -41,8 +55,8 @@
             }
           },
           boxShadow: {
-            soft: '0 2px 14px rgba(15, 61, 46, 0.05)',
-            'soft-lg': '0 10px 30px rgba(15, 61, 46, 0.08)',
+            soft: '0 4px 18px rgba(15, 61, 46, 0.06)',
+            'soft-lg': '0 14px 36px rgba(15, 61, 46, 0.1)',
           }
         }
       }
@@ -50,117 +64,429 @@
   </script>
   <style>
     body { font-family: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif; }
-    h1, h2, .font-heading { font-family: 'Playfair Display', Georgia, serif; }
-    .article-content p { margin-bottom: 1.25rem; line-height: 1.9; color: #44403C; }
-    .article-content h2, .article-content h3 { font-family: 'Playfair Display', Georgia, serif; font-weight: 700; color: #0F3D2E; margin-top: 1.75rem; margin-bottom: 0.7rem; text-align: left; }
-    .article-content ul { list-style: disc; padding-left: 1.4rem; margin-bottom: 1.25rem; color: #44403C; }
-    .article-content ol { list-style: decimal; padding-left: 1.4rem; margin-bottom: 1.25rem; color: #44403C; }
-    .article-content li { margin-bottom: 0.45rem; line-height: 1.8; }
-    .article-content strong { color: #0F3D2E; }
-    .article-content img { border-radius: 0.75rem; margin: 1.5rem auto; max-width: 100%; height: auto; }
+    h1, h2, h3.font-heading, .font-heading { font-family: 'Playfair Display', Georgia, serif; }
+    .line-clamp-2 { display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
+
+    /* Tipografi Editorial Artikel */
+    .article-content p {
+      margin-bottom: 1.35rem;
+      line-height: 1.92;
+      color: #44403C;
+    }
+    .article-content > p:first-of-type::first-letter {
+      font-family: 'Playfair Display', Georgia, serif;
+      float: left;
+      font-size: 3.35rem;
+      line-height: 0.85;
+      padding-right: 0.65rem;
+      padding-top: 0.25rem;
+      font-weight: 700;
+      color: #0F3D2E;
+    }
+    .article-content h2, .article-content h3 {
+      font-family: 'Playfair Display', Georgia, serif;
+      font-weight: 700;
+      color: #0F3D2E;
+      margin-top: 2rem;
+      margin-bottom: 0.75rem;
+      text-align: left;
+      line-height: 1.35;
+    }
+    .article-content h2 { font-size: 1.5rem; }
+    .article-content h3 { font-size: 1.25rem; }
+    .article-content blockquote {
+      margin: 1.75rem 0;
+      padding: 1.15rem 1.4rem;
+      border-left: 3px solid #C5A059;
+      background-color: #FAF5E8;
+      border-radius: 0 0.75rem 0.75rem 0;
+      font-family: 'Playfair Display', Georgia, serif;
+      font-style: italic;
+      color: #0F3D2E;
+      line-height: 1.75;
+    }
+    .article-content ul { list-style: disc; padding-left: 1.4rem; margin-bottom: 1.35rem; color: #44403C; }
+    .article-content ol { list-style: decimal; padding-left: 1.4rem; margin-bottom: 1.35rem; color: #44403C; }
+    .article-content li { margin-bottom: 0.5rem; line-height: 1.8; }
+    .article-content strong { color: #0F3D2E; font-weight: 700; }
+    .article-content a { color: #0F3D2E; text-decoration: underline; text-underline-offset: 3px; text-decoration-color: #C5A059; font-weight: 600; }
+    .article-content img {
+      border-radius: 0.85rem;
+      margin: 1.75rem auto;
+      max-width: 100%;
+      height: auto;
+      border: 1px solid #DFD6C2;
+      box-shadow: 0 8px 24px rgba(15, 61, 46, 0.08);
+    }
+
+    /* Reading Progress Bar */
+    #readingProgress {
+      position: fixed;
+      top: 0;
+      left: 0;
+      height: 3px;
+      width: 0%;
+      background: linear-gradient(90deg, #0F3D2E 0%, #C5A059 100%);
+      z-index: 60;
+      transition: width 0.1s linear;
+    }
+
+    /* Scroll Reveal */
+    .reveal {
+      opacity: 0;
+      transform: translateY(18px);
+      transition: opacity 0.65s cubic-bezier(0.22, 1, 0.36, 1), transform 0.65s cubic-bezier(0.22, 1, 0.36, 1);
+      will-change: opacity, transform;
+    }
+    .reveal.is-visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+    @media (prefers-reduced-motion: reduce) {
+      .reveal { opacity: 1; transform: none; transition: none; }
+    }
   </style>
 </head>
-<body class="bg-cream-100 text-stone-700 antialiased selection:bg-forest-50 selection:text-forest-900">
+<body class="bg-cream-100 text-stone-700 antialiased selection:bg-forest-50 selection:text-forest-900 overflow-x-hidden">
 
-  {% assign align = page.text_align | default: "justify" %}
-  {% assign penulis = page.author | default: "Tim Humas Sekolah" %}
+  <!-- Garis Indikator Baca (Reading Progress Bar) -->
+  <div id="readingProgress"></div>
 
-  <header class="sticky top-0 z-40 bg-cream-50/95 backdrop-blur border-b border-cream-300/80">
-    <div class="max-w-5xl mx-auto px-4 sm:px-6 h-20 flex items-center justify-between gap-4">
-      <a href="{{ '/' | relative_url }}" class="flex items-center gap-3.5 group">
+  {% assign align = page.text_align | default: "left" %}
+  {% assign words = content | number_of_words %}
+  {% assign read_min = words | divided_by: 180 %}
+  {% if read_min < 1 %}{% assign read_min = 1 %}{% endif %}
+
+  <!-- Sticky Header (Konsisten max-w-7xl dengan Beranda, PPDB & Profil Unit) -->
+  <header class="sticky top-0 z-40 bg-cream-50/95 backdrop-blur-md border-b border-cream-300/80">
+    <div class="max-w-7xl mx-auto px-4 sm:px-8 h-16 sm:h-[86px] flex items-center justify-between gap-4">
+      <a href="{{ '/' | relative_url }}" class="flex items-center gap-2.5 sm:gap-3.5 min-w-0 group">
         <img
-          src="{{ site.data.sekolah.logo_sekolah | default: '/asset/logomma.png' | relative_url }}"
-          alt="Logo {{ site.data.sekolah.nama_sekolah | default: site.title }}"
-          onerror="if(!this.dataset.t1){this.dataset.t1=1;this.src='/assets/logomma.png';}else if(!this.dataset.t2){this.dataset.t2=1;this.src='/asset/media/logomma.png';}else if(!this.dataset.t3){this.dataset.t3=1;this.src='/assets/images/logomma.png';}"
-          class="w-11 h-11 rounded-xl object-contain bg-white p-1 border border-cream-300 shadow-soft shrink-0"
+          src="{{ '/assets/images/logomma.png?v=2' | relative_url }}"
+          alt="Logo {{ s.nama_sekolah | default: site.title }}"
+          class="w-9 h-9 sm:w-12 sm:h-12 object-contain shrink-0 transition-transform duration-300 group-hover:scale-105"
         />
-        <div class="leading-tight">
-          <div class="font-heading font-bold text-forest-900 text-base sm:text-lg tracking-tight">{{ site.data.sekolah.nama_sekolah | default: site.title }}</div>
-          <div class="text-[11px] text-stone-500 font-medium">{{ site.data.sekolah.subjudul | default: "Website Resmi Sekolah" }}</div>
+        <div class="inline-flex flex-col leading-tight min-w-0">
+          <div class="font-heading font-bold text-forest-900 text-[12.5px] sm:text-[17px] tracking-tight uppercase whitespace-nowrap truncate">
+            {{ s.nama_sekolah | default: site.title }}
+          </div>
+          <div class="font-heading font-semibold w-full text-[7.5px] sm:text-[10px] uppercase text-stone-500 mt-0.5 sm:mt-1 tracking-[0.04em] sm:tracking-[0.16em] whitespace-nowrap truncate">
+            {{ s.subjudul | default: "Website Resmi Sekolah Tingkat MTs dan SMA" }}
+          </div>
         </div>
       </a>
-      <a href="{{ '/' | relative_url }}#berita" class="inline-flex items-center gap-2 px-4 py-2 rounded-lg bg-cream-100 hover:bg-cream-200 text-forest-900 border border-cream-300 text-xs sm:text-sm font-semibold transition-colors">
-        <i data-lucide="arrow-left" class="w-4 h-4"></i>
-        <span>Kembali ke Beranda</span>
-      </a>
+
+      <div class="flex items-center gap-2.5 shrink-0">
+        <a href="{{ '/ppdb/' | relative_url }}" class="hidden sm:inline-flex items-center gap-1.5 px-4 py-2 rounded-lg bg-forest-900 hover:bg-forest-800 text-cream-50 text-xs font-semibold transition-colors">
+          <span>Info PPDB</span>
+        </a>
+        <a href="{{ '/' | relative_url }}#berita" class="inline-flex items-center gap-1.5 px-3.5 sm:px-4 py-2 rounded-lg bg-white hover:bg-cream-100 text-forest-900 border border-[#D8CEB8] text-xs sm:text-sm font-semibold transition-colors">
+          <i data-lucide="arrow-left" class="w-4 h-4"></i>
+          <span>Beranda</span>
+        </a>
+      </div>
     </div>
   </header>
 
-  <main class="max-w-3xl mx-auto px-4 sm:px-6 py-10 sm:py-16">
-    <article class="bg-cream-50 rounded-2xl border border-cream-300/90 shadow-soft overflow-hidden">
+  <main class="max-w-4xl mx-auto px-4 sm:px-6 py-8 sm:py-12">
+
+    <!-- Breadcrumb Navigasi -->
+    <nav aria-label="Breadcrumb" class="mb-5 flex flex-wrap items-center gap-2 text-xs text-stone-500">
+      <a href="{{ '/' | relative_url }}" class="hover:text-forest-900 transition-colors">Beranda</a>
+      <i data-lucide="chevron-right" class="w-3.5 h-3.5 text-stone-400"></i>
+      <a href="{{ '/' | relative_url }}#berita" class="hover:text-forest-900 transition-colors">Berita & Kegiatan</a>
+      <i data-lucide="chevron-right" class="w-3.5 h-3.5 text-stone-400"></i>
+      <span class="text-forest-900 font-medium truncate max-w-[200px] sm:max-w-xs">{{ page.title }}</span>
+    </nav>
+
+    <!-- Kartu Artikel Utama -->
+    <article class="bg-white rounded-2xl border border-[#DFD6C2] shadow-soft-lg overflow-hidden">
+      <div class="h-1.5 bg-gradient-to-r from-forest-900 via-forest-700 to-gold-500 w-full"></div>
+
       {% if page.image %}
-      <div class="w-full bg-cream-200 flex items-center justify-center overflow-hidden border-b border-cream-300/60">
-        <img src="{{ page.image | relative_url }}" alt="{{ page.title | escape }}" class="w-full h-auto max-h-[540px] object-contain" />
+      <div class="w-full bg-cream-200/70 flex items-center justify-center overflow-hidden border-b border-cream-200">
+        <img
+          src="{{ page.image | relative_url }}"
+          alt="{{ page.title | escape }}"
+          fetchpriority="high"
+          decoding="async"
+          class="w-full h-auto max-h-[560px] object-contain"
+        />
       </div>
       {% endif %}
-      <div class="p-7 sm:p-12">
-        <div class="flex flex-wrap items-center gap-3 text-xs mb-4">
-          <span class="px-3 py-1 rounded-md font-semibold bg-forest-50 text-forest-900 border border-cream-300">
+
+      <div class="p-6 sm:p-11 lg:p-14">
+        <!-- Metadata Artikel -->
+        <div class="flex flex-wrap items-center gap-3 text-xs mb-5">
+          <span class="px-3 py-1 rounded-full font-semibold bg-forest-50 text-forest-900 border border-[#DFD6C2]">
             {{ page.category | default: "Berita" }}
           </span>
           <span class="text-stone-500 flex items-center gap-1.5">
             <i data-lucide="calendar" class="w-3.5 h-3.5 text-gold-600"></i>
             <span>{{ page.date | date: "%d %b %Y" }}</span>
           </span>
+          <span class="text-stone-300">•</span>
+          <span class="text-stone-500 flex items-center gap-1.5">
+            <i data-lucide="clock" class="w-3.5 h-3.5 text-gold-600"></i>
+            <span>{{ read_min }} menit baca</span>
+          </span>
         </div>
 
-        <h1 class="text-2xl sm:text-4xl font-bold text-forest-900 leading-snug tracking-tight">
+        <!-- Judul Utama -->
+        <h1 class="text-2xl sm:text-4xl lg:text-[42px] font-bold text-forest-900 leading-[1.2] tracking-tight">
           {{ page.title }}
         </h1>
 
-        <!-- Info Penulis di Bawah Judul -->
-        <div class="mt-4 flex items-center gap-2.5 text-xs sm:text-sm text-stone-600">
-          <div class="w-7 h-7 rounded-full bg-forest-50 text-forest-900 border border-cream-300 flex items-center justify-center shrink-0">
-            <i data-lucide="pen-line" class="w-3.5 h-3.5 text-gold-600"></i>
+        <!-- Bar Penulis & Tombol Share Cepat -->
+        <div class="mt-6 pt-5 border-t border-cream-200 flex flex-wrap items-center justify-between gap-4">
+          <div class="flex items-center gap-3 text-xs sm:text-sm text-stone-600">
+            <div class="w-9 h-9 rounded-full bg-forest-900 text-gold-300 flex items-center justify-center shrink-0 shadow-xs">
+              <i data-lucide="pen-line" class="w-4 h-4"></i>
+            </div>
+            <div class="leading-tight">
+              <div class="text-[10.5px] uppercase tracking-[0.14em] text-gold-600 font-semibold">Penulis</div>
+              <div class="font-semibold text-forest-900 mt-0.5">{{ penulis }}</div>
+            </div>
           </div>
-          <span>Ditulis oleh <strong class="text-forest-900 font-semibold">{{ penulis }}</strong></span>
+
+          <div class="flex items-center gap-2">
+            <a
+              id="waShareBtn"
+              href="#"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-lg bg-forest-900 hover:bg-forest-800 text-cream-50 text-xs font-semibold transition-colors"
+            >
+              <i data-lucide="message-circle" class="w-3.5 h-3.5 text-gold-300"></i>
+              <span>WhatsApp</span>
+            </a>
+            <button
+              id="shareBtn"
+              type="button"
+              class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-lg bg-cream-100 hover:bg-cream-200 text-forest-900 border border-[#DFD6C2] text-xs font-semibold cursor-pointer transition-colors"
+            >
+              <i data-lucide="link" class="w-3.5 h-3.5 text-gold-600"></i>
+              <span id="shareLabel">Salin Tautan</span>
+            </button>
+          </div>
         </div>
 
-        <div class="mt-8 pt-8 border-t border-cream-200 article-content text-sm sm:text-[16px] {% if align == 'center' %}text-center{% elsif align == 'left' %}text-left{% else %}text-justify{% endif %}">
+        <!-- Isi Artikel -->
+        <div class="mt-8 pt-8 border-t border-cream-200 article-content text-[15px] sm:text-[16.5px] {% if align == 'center' %}text-center{% elsif align == 'justify' %}text-justify{% else %}text-left{% endif %}">
           {{ content }}
         </div>
 
-        <!-- Kotak Penulis di Bagian Bawah Tulisan -->
-        <div class="mt-10 p-5 rounded-xl bg-cream-100 border border-cream-300/80 flex items-center gap-4">
-          <div class="w-11 h-11 rounded-full bg-forest-900 text-gold-300 flex items-center justify-center shrink-0">
-            <i data-lucide="user-round" class="w-5 h-5"></i>
+        <!-- Kotak Penulis di Bawah Tulisan -->
+        <div class="mt-12 p-5 sm:p-6 rounded-2xl bg-gradient-to-br from-cream-50 to-gold-50/60 border border-[#DFD6C2] flex items-center gap-4">
+          <div class="w-12 h-12 rounded-full bg-forest-900 text-gold-300 flex items-center justify-center shrink-0">
+            <i data-lucide="user-round" class="w-6 h-6"></i>
           </div>
-          <div class="text-xs sm:text-sm">
-            <div class="text-gold-600 text-[11px] uppercase tracking-[0.14em] font-semibold">Penulis</div>
-            <div class="font-heading font-bold text-forest-900 text-base mt-0.5">{{ penulis }}</div>
+          <div class="min-w-0">
+            <div class="text-gold-600 text-[10.5px] uppercase tracking-[0.16em] font-bold">Ditulis Oleh</div>
+            <div class="font-heading font-bold text-forest-900 text-lg mt-0.5 leading-tight">{{ penulis }}</div>
+            <div class="text-xs text-stone-500 mt-0.5">{{ s.nama_sekolah | default: site.title }}</div>
           </div>
         </div>
 
+        <!-- Navigasi Bawah Artikel -->
         <div class="mt-8 pt-6 border-t border-cream-200 flex flex-wrap items-center justify-between gap-3">
           <a href="{{ '/' | relative_url }}#berita" class="inline-flex items-center gap-1.5 text-sm font-semibold text-forest-900 hover:text-gold-600 transition-colors">
             <i data-lucide="arrow-left" class="w-4 h-4"></i>
-            <span>Lihat Berita Lainnya</span>
+            <span>Semua Berita & Kegiatan</span>
           </a>
-          <button id="shareBtn" type="button" class="inline-flex items-center gap-1.5 px-4 py-2 rounded-lg bg-cream-100 hover:bg-cream-200 text-forest-900 border border-cream-300 text-xs font-semibold cursor-pointer transition-colors">
+          <button
+            id="shareBtnBottom"
+            type="button"
+            class="inline-flex items-center gap-1.5 px-4 py-2 rounded-lg bg-cream-100 hover:bg-cream-200 text-forest-900 border border-[#DFD6C2] text-xs font-semibold cursor-pointer transition-colors"
+          >
             <i data-lucide="share-2" class="w-3.5 h-3.5 text-gold-600"></i>
-            <span id="shareLabel">Salin Tautan Berita</span>
+            <span id="shareLabelBottom">Bagikan Tautan Berita</span>
           </button>
         </div>
       </div>
     </article>
+
+    <!-- Berita Terbaru Lainnya (Otomatis 3 Artikel) -->
+    {% assign related_posts = site.posts | where_exp: "p", "p.url != page.url" %}
+    {% if related_posts.size > 0 %}
+    <section id="beritaLainnya" class="mt-12 sm:mt-16">
+      <div class="flex items-end justify-between gap-4 mb-6">
+        <div>
+          <div class="text-[11px] font-bold uppercase tracking-[0.18em] text-gold-600 mb-1">Baca Juga</div>
+          <h2 class="text-2xl sm:text-3xl font-bold text-forest-900 tracking-tight">Berita Terbaru Lainnya</h2>
+        </div>
+        <a href="{{ '/' | relative_url }}#berita" class="hidden sm:inline-flex items-center gap-1 text-xs font-semibold text-forest-900 hover:text-gold-600 transition-colors">
+          <span>Lihat Semua</span>
+          <i data-lucide="arrow-right" class="w-3.5 h-3.5"></i>
+        </a>
+      </div>
+      <div class="grid grid-cols-1 sm:grid-cols-3 gap-5">
+        {% for post in related_posts limit: 3 %}
+        <article class="group bg-white rounded-xl border border-[#DFD6C2] hover:border-gold-500/60 hover:shadow-soft-lg hover:-translate-y-0.5 overflow-hidden transition-all duration-300 flex flex-col">
+          <a href="{{ post.url | relative_url }}" class="block relative aspect-[16/10] bg-cream-200 overflow-hidden">
+            <img
+              src="{{ post.image | default: '/assets/images/gedung-sekolah.jpg' | relative_url }}"
+              alt="{{ post.title | escape }}"
+              loading="lazy"
+              class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
+            />
+          </a>
+          <div class="p-4 flex-1 flex flex-col">
+            <div class="flex items-center justify-between gap-2 mb-2 text-[11px]">
+              <span class="px-2 py-0.5 rounded bg-forest-50 text-forest-900 font-semibold border border-[#DFD6C2]">{{ post.category | default: "Kegiatan" }}</span>
+              <span class="text-stone-500">{{ post.date | date: "%d %b %Y" }}</span>
+            </div>
+            <h3 class="font-heading font-bold text-forest-900 text-sm sm:text-[15px] leading-snug line-clamp-2 flex-1">
+              <a href="{{ post.url | relative_url }}" class="hover:text-forest-700 transition-colors">{{ post.title }}</a>
+            </h3>
+          </div>
+        </article>
+        {% endfor %}
+      </div>
+    </section>
+    {% endif %}
   </main>
 
-  <footer class="bg-cream-50 border-t border-cream-300 py-8 px-4 text-center text-xs text-stone-500">
-    © {{ "now" | date: "%Y" }} {{ site.data.sekolah.nama_sekolah | default: site.title }}
+  <!-- Institutional Footer (Konsisten max-w-7xl dengan Beranda, PPDB & Profil Unit) -->
+  <footer class="bg-forest-950 text-cream-100/80 border-t border-gold-500/25 mt-12">
+    <div class="max-w-7xl mx-auto px-5 sm:px-8 py-12 sm:py-14 grid grid-cols-1 md:grid-cols-12 gap-8">
+      <div class="md:col-span-5">
+        <div class="flex items-center gap-3.5">
+          <img
+            src="{{ '/assets/images/logomma.png?v=2' | relative_url }}"
+            alt="Logo {{ s.nama_sekolah | default: site.title }}"
+            class="w-11 h-11 sm:w-12 sm:h-12 object-contain shrink-0"
+            style="filter: drop-shadow(1px 0 0 #fff) drop-shadow(-1px 0 0 #fff) drop-shadow(0 1px 0 #fff) drop-shadow(0 -1px 0 #fff);"
+          />
+          <div class="inline-flex flex-col leading-tight min-w-0">
+            <div class="font-heading font-bold text-cream-50 text-[12.5px] sm:text-[17px] tracking-tight uppercase whitespace-nowrap truncate">
+              {{ s.nama_sekolah | default: site.title }}
+            </div>
+            <div class="font-heading font-semibold w-full text-[7.5px] sm:text-[10px] uppercase text-gold-300 mt-0.5 sm:mt-1 tracking-[0.04em] sm:tracking-[0.16em] whitespace-nowrap truncate">
+              {{ s.subjudul | default: "Website Resmi Sekolah Tingkat MTs dan SMA" }}
+            </div>
+          </div>
+        </div>
+        <p class="mt-4 text-xs sm:text-sm text-cream-100/75 leading-relaxed max-w-sm">
+          {{ s.hero_deskripsi | default: site.description }}
+        </p>
+      </div>
+      <div class="md:col-span-3">
+        <div class="text-xs font-bold uppercase tracking-[0.16em] text-gold-300 mb-3.5">Tautan Cepat</div>
+        <ul class="space-y-2 text-xs sm:text-sm">
+          <li><a href="{{ '/' | relative_url }}" class="hover:text-gold-300 transition-colors">Beranda Utama</a></li>
+          <li><a href="{{ '/profil-mts/' | relative_url }}" class="hover:text-gold-300 transition-colors">Profil MTs Masyariqul Anwar</a></li>
+          <li><a href="{{ '/profil-sma/' | relative_url }}" class="hover:text-gold-300 transition-colors">Profil SMA Masyariqul Anwar</a></li>
+          <li><a href="{{ '/ppdb/' | relative_url }}" class="hover:text-gold-300 transition-colors">Informasi PPDB</a></li>
+        </ul>
+      </div>
+      <div class="md:col-span-4">
+        <div class="text-xs font-bold uppercase tracking-[0.16em] text-gold-300 mb-3.5">Kontak Sekolah</div>
+        <ul class="space-y-2.5 text-xs sm:text-sm text-cream-100/75">
+          <li class="flex items-start gap-2.5">
+            <i data-lucide="map-pin" class="w-4 h-4 text-gold-300 mt-0.5 shrink-0"></i>
+            <span>{{ s.alamat }}</span>
+          </li>
+          <li class="flex items-center gap-2.5">
+            <i data-lucide="mail" class="w-4 h-4 text-gold-300 shrink-0"></i>
+            <a href="mailto:{{ s.email }}" class="hover:text-gold-300 transition-colors break-all">{{ s.email }}</a>
+          </li>
+          <li class="flex items-center gap-2.5">
+            <i data-lucide="phone" class="w-4 h-4 text-gold-300 shrink-0"></i>
+            <span>{{ s.telepon }}</span>
+          </li>
+        </ul>
+      </div>
+    </div>
+    <div class="border-t border-cream-100/10 py-5 px-5 sm:px-8 text-xs text-cream-100/60">
+      <div class="max-w-7xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-2 sm:pr-14">
+        <div>© {{ "now" | date: "%Y" }} {{ s.nama_sekolah | default: site.title }}. Seluruh hak cipta dilindungi.</div>
+        <div>Portal Informasi Resmi Sekolah</div>
+      </div>
+    </div>
   </footer>
+
+  <!-- Tombol Back to Top Melayang -->
+  <button
+    id="backToTopBtn"
+    type="button"
+    aria-label="Kembali ke atas"
+    class="fixed bottom-5 right-5 z-40 w-11 h-11 rounded-full bg-forest-900 hover:bg-forest-800 text-gold-300 border border-gold-500/50 shadow-soft-lg flex items-center justify-center opacity-0 pointer-events-none translate-y-3 transition-all duration-300 cursor-pointer"
+  >
+    <i data-lucide="arrow-up" class="w-5 h-5"></i>
+  </button>
 
   <script>
     if (window.lucide) lucide.createIcons();
-    const shareBtn = document.getElementById('shareBtn');
-    if (shareBtn) {
-      shareBtn.addEventListener('click', () => {
+
+    // Tombol Share WhatsApp
+    const waShareBtn = document.getElementById('waShareBtn');
+    if (waShareBtn) {
+      const shareText = encodeURIComponent(document.title + '\n' + window.location.href);
+      waShareBtn.href = `https://wa.me/?text=${shareText}`;
+    }
+
+    // Salin Tautan (Atas & Bawah)
+    function bindCopyBtn(btnId, labelId, defaultText) {
+      const btn = document.getElementById(btnId);
+      const label = document.getElementById(labelId);
+      if (!btn || !label) return;
+      btn.addEventListener('click', () => {
         if (navigator.clipboard) {
           navigator.clipboard.writeText(window.location.href).then(() => {
-            document.getElementById('shareLabel').textContent = 'Tautan Disalin!';
-            setTimeout(() => { document.getElementById('shareLabel').textContent = 'Salin Tautan Berita'; }, 2500);
+            label.textContent = 'Tautan Disalin!';
+            setTimeout(() => { label.textContent = defaultText; }, 2200);
           });
         }
       });
+    }
+    bindCopyBtn('shareBtn', 'shareLabel', 'Salin Tautan');
+    bindCopyBtn('shareBtnBottom', 'shareLabelBottom', 'Bagikan Tautan Berita');
+
+    // Reading Progress Bar & Back to Top
+    const progressEl = document.getElementById('readingProgress');
+    const backToTopBtn = document.getElementById('backToTopBtn');
+    window.addEventListener('scroll', () => {
+      const scrollTop = window.scrollY;
+      const docHeight = document.documentElement.scrollHeight - window.innerHeight;
+      if (progressEl && docHeight > 0) {
+        const pct = Math.min(100, Math.max(0, (scrollTop / docHeight) * 100));
+        progressEl.style.width = pct + '%';
+      }
+      if (backToTopBtn) {
+        if (scrollTop > 400) {
+          backToTopBtn.classList.remove('opacity-0', 'pointer-events-none', 'translate-y-3');
+          backToTopBtn.classList.add('opacity-100', 'translate-y-0');
+        } else {
+          backToTopBtn.classList.add('opacity-0', 'pointer-events-none', 'translate-y-3');
+          backToTopBtn.classList.remove('opacity-100', 'translate-y-0');
+        }
+      }
+    }, { passive: true });
+
+    if (backToTopBtn) {
+      backToTopBtn.addEventListener('click', () => {
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+      });
+    }
+
+    // Scroll Reveal untuk Berita Terbaru Lainnya
+    const relatedEl = document.getElementById('beritaLainnya');
+    if (relatedEl) {
+      relatedEl.classList.add('reveal');
+      if ('IntersectionObserver' in window) {
+        const obs = new IntersectionObserver((entries, observer) => {
+          entries.forEach((e) => {
+            if (e.isIntersecting) {
+              e.target.classList.add('is-visible');
+              observer.unobserve(e.target);
+            }
+          });
+        }, { threshold: 0.12 });
+        obs.observe(relatedEl);
+      } else {
+        relatedEl.classList.add('is-visible');
+      }
     }
   </script>
 </body>

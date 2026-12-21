@@ -65,6 +65,10 @@ content:
       - name: hero_gambar
         label: Foto Utama Gedung Sekolah
         type: image
+      - name: hero_gambar_ppdb
+        label: Banner Hero Halaman PPDB (opsional)
+        type: image
+        description: Kosongkan jika tetap memakai assets/images/bg-ppdb.jpeg
       - name: sambutan_kepsek
         label: Sambutan Kepala Sekolah
         type: text
@@ -209,6 +213,10 @@ content:
       - name: ringkasan
         label: Ringkasan Singkat MTs
         type: text
+      - name: hero_gambar
+        label: Banner Hero Profil MTs (opsional)
+        type: image
+        description: Rasio ideal 21:9. Kosongkan jika tetap memakai assets/images/bg-mts.jpeg
       - name: bagan_organisasi_gambar
         label: Gambar Bagan Struktur Organisasi (opsional)
         type: image
@@ -263,6 +271,10 @@ content:
       - name: ringkasan
         label: Ringkasan Singkat SMA
         type: text
+      - name: hero_gambar
+        label: Banner Hero Profil SMA (opsional)
+        type: image
+        description: Rasio ideal 21:9. Kosongkan jika tetap memakai assets/images/bg-sma.jpeg
       - name: bagan_organisasi_gambar
         label: Gambar Bagan Struktur Organisasi (opsional)
         type: image

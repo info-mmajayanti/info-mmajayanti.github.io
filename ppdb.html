@@ -7,15 +7,20 @@ permalink: /ppdb/
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Info PPDB — {{ site.data.sekolah.nama_sekolah | default: site.title }}</title>
+  {% assign s = site.data.sekolah %}
+  {% assign ppdb_bg = '/assets/images/bg-ppdb.jpeg' %}
+  {% if s.hero_gambar_ppdb and s.hero_gambar_ppdb != "" %}
+    {% assign ppdb_bg = s.hero_gambar_ppdb %}
+  {% endif %}
+  <title>Info PPDB — {{ s.nama_sekolah | default: site.title }}</title>
   <meta name="description" content="Informasi Penerimaan Peserta Didik Baru (PPDB) dan Pindahan MTs & SMA Masyariqul Anwar Gintung. Daftar online dan unduh formulir PDF resmi." />
 
   <!-- Open Graph / Pratinjau WhatsApp & Sosial Media -->
   <meta property="og:type" content="website" />
-  <meta property="og:site_name" content="{{ site.data.sekolah.nama_sekolah | default: 'Masyariqul Anwar Islamic School' }}" />
-  <meta property="og:title" content="Info PPDB {{ site.data.sekolah.ppdb_tahun | default: '2027/2028' }} — {{ site.data.sekolah.nama_sekolah | default: 'Masyariqul Anwar Islamic School' }}" />
-  <meta property="og:description" content="{{ site.data.sekolah.ppdb_deskripsi | default: 'Pendaftaran peserta didik baru dan pindahan MTs & SMA dibuka secara resmi. Isi formulir online dan cetak bukti PDF.' }}" />
-  <meta property="og:image" content="{{ '/assets/images/bg-ppdb.jpeg' | absolute_url }}" />
+  <meta property="og:site_name" content="{{ s.nama_sekolah | default: 'Masyariqul Anwar Islamic School' }}" />
+  <meta property="og:title" content="Info PPDB {{ s.ppdb_tahun | default: '2027/2028' }} — {{ s.nama_sekolah | default: 'Masyariqul Anwar Islamic School' }}" />
+  <meta property="og:description" content="{{ s.ppdb_deskripsi | default: 'Pendaftaran peserta didik baru dan pindahan MTs & SMA dibuka secara resmi. Isi formulir online dan cetak bukti PDF.' }}" />
+  <meta property="og:image" content="{{ ppdb_bg | absolute_url }}" />
   <meta property="og:url" content="{{ site.url }}{{ page.url }}" />
   <meta name="twitter:card" content="summary_large_image" />
 
@@ -85,8 +90,6 @@ permalink: /ppdb/
 </head>
 <body class="bg-cream-100 text-stone-700 antialiased selection:bg-forest-50 selection:text-forest-900 overflow-x-hidden">
 
-  {% assign s = site.data.sekolah %}
-
   <!-- Sticky Navigation (Konsisten dengan Halaman Utama max-w-7xl) -->
   <header class="sticky top-0 z-40 bg-cream-50/95 backdrop-blur-md border-b border-cream-300/70">
     <div class="max-w-7xl mx-auto px-4 sm:px-8 h-16 sm:h-[86px] flex items-center justify-between gap-3 sm:gap-6">
@@ -143,14 +146,15 @@ permalink: /ppdb/
   </header>
 
   <main>
-    <!-- Hero PPDB (Foto Jelas & Gradasi Hijau Tipis, Responsif HP) -->
+    <!-- Hero PPDB (Dinamis dari Pages CMS, Loading Instan & Gradasi Hijau Tipis) -->
     <section class="relative bg-[#09261C] text-cream-50 py-14 sm:py-20 px-5 sm:px-8 border-b border-gold-500/25 overflow-hidden">
-      <!-- 1. Background Foto: Opacity 100% agar warna asli siswa tajam -->
+      <!-- 1. Background Foto: Prioritas tinggi agar langsung muncul -->
       <img
-        src="{{ '/assets/images/bg-ppdb.jpeg' | relative_url }}"
+        src="{{ ppdb_bg | relative_url }}"
         alt=""
         aria-hidden="true"
-        loading="lazy"
+        fetchpriority="high"
+        decoding="async"
         class="pointer-events-none absolute inset-0 w-full h-full object-cover object-left sm:object-center opacity-100"
       />
       <!-- 2. Overlay Gelap Khusus Layar HP agar teks tetap kontras di atas seragam -->

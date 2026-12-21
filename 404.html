@@ -1,0 +1,130 @@
+---
+layout: null
+permalink: /404.html
+---
+<!DOCTYPE html>
+<html lang="id" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  {% assign s = site.data.sekolah %}
+  <title>Halaman Tidak Ditemukan (404) — {{ s.nama_sekolah | default: site.title }}</title>
+  <link rel="icon" type="image/png" href="{{ '/assets/images/logomma.png?v=2' | relative_url }}" />
+  <link rel="apple-touch-icon" href="{{ '/assets/images/logomma.png?v=2' | relative_url }}" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <script src="https://cdn.tailwindcss.com/3.4.17"></script>
+  <script src="https://unpkg.com/lucide@0.460.0/dist/umd/lucide.min.js"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['"Plus Jakarta Sans"', 'system-ui', 'sans-serif'],
+            serif: ['"Playfair Display"', 'Georgia', 'serif'],
+          },
+          colors: {
+            forest: {
+              950: '#09261C',
+              900: '#0F3D2E',
+              800: '#16503D',
+              700: '#1F634C',
+              50: '#F1F6F3',
+            },
+            cream: {
+              50: '#FDFBF7',
+              100: '#FAF7F0',
+              200: '#F2ECE0',
+              300: '#E6DEC8',
+            },
+            gold: {
+              300: '#E2C687',
+              500: '#C5A059',
+              600: '#A9833E',
+              50: '#FAF5E8',
+            }
+          },
+          boxShadow: {
+            soft: '0 4px 18px rgba(15, 61, 46, 0.07)',
+            'soft-lg': '0 14px 36px rgba(15, 61, 46, 0.11)',
+          }
+        }
+      }
+    };
+  </script>
+  <style>
+    body { font-family: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif; }
+    h1, h2, .font-heading { font-family: 'Playfair Display', Georgia, serif; }
+  </style>
+</head>
+<body class="bg-cream-100 text-stone-700 antialiased min-h-screen flex flex-col selection:bg-forest-50 selection:text-forest-900">
+
+  <!-- Sticky Header (Konsisten max-w-7xl) -->
+  <header class="sticky top-0 z-40 bg-cream-50/95 backdrop-blur-md border-b border-cream-300/80">
+    <div class="max-w-7xl mx-auto px-4 sm:px-8 h-16 sm:h-[86px] flex items-center justify-between gap-4">
+      <a href="{{ '/' | relative_url }}" class="flex items-center gap-2.5 sm:gap-3.5 min-w-0 group">
+        <img
+          src="{{ '/assets/images/logomma.png?v=2' | relative_url }}"
+          alt="Logo {{ s.nama_sekolah | default: site.title }}"
+          class="w-9 h-9 sm:w-12 sm:h-12 object-contain shrink-0 transition-transform duration-300 group-hover:scale-105"
+        />
+        <div class="inline-flex flex-col leading-tight min-w-0">
+          <div class="font-heading font-bold text-forest-900 text-[12.5px] sm:text-[17px] tracking-tight uppercase whitespace-nowrap truncate">
+            {{ s.nama_sekolah | default: site.title }}
+          </div>
+          <div class="font-heading font-semibold w-full text-[7.5px] sm:text-[10px] uppercase text-stone-500 mt-0.5 sm:mt-1 tracking-[0.04em] sm:tracking-[0.16em] whitespace-nowrap truncate">
+            {{ s.subjudul | default: "Website Resmi Sekolah Tingkat MTs dan SMA" }}
+          </div>
+        </div>
+      </a>
+
+      <a href="{{ '/' | relative_url }}" class="inline-flex items-center gap-1.5 px-4 py-2 rounded-lg bg-white hover:bg-cream-100 text-forest-900 border border-[#D8CEB8] text-xs sm:text-sm font-semibold transition-colors shrink-0">
+        <i data-lucide="arrow-left" class="w-4 h-4"></i>
+        <span>Beranda</span>
+      </a>
+    </div>
+  </header>
+
+  <!-- Konten 404 -->
+  <main class="flex-1 flex items-center justify-center px-4 sm:px-6 py-16 sm:py-24">
+    <div class="max-w-xl w-full bg-white rounded-2xl border border-[#DFD6C2] border-t-4 border-t-gold-500 shadow-soft-lg p-8 sm:p-12 text-center">
+      <div class="w-16 h-16 mx-auto rounded-2xl bg-forest-900 text-gold-300 flex items-center justify-center shadow-soft mb-6">
+        <i data-lucide="compass" class="w-8 h-8"></i>
+      </div>
+      <div class="inline-flex items-center gap-2 text-gold-600 text-xs font-bold uppercase tracking-[0.18em] mb-2">
+        <span class="w-4 h-px bg-gold-500"></span>
+        <span>Error 404</span>
+        <span class="w-4 h-px bg-gold-500"></span>
+      </div>
+      <h1 class="text-3xl sm:text-4xl font-bold text-forest-900 tracking-tight">Halaman Tidak Ditemukan</h1>
+      <p class="mt-3 text-sm sm:text-base text-stone-600 leading-relaxed">
+        Maaf, tautan yang Anda tuju mungkin sudah dipindahkan, dihapus, atau terdapat kesalahan penulisan alamat.
+      </p>
+
+      <div class="mt-8 flex flex-col sm:flex-row items-center justify-center gap-3">
+        <a href="{{ '/' | relative_url }}" class="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-6 py-3 rounded-xl bg-forest-900 hover:bg-forest-800 text-cream-50 text-sm font-semibold shadow-soft transition-all">
+          <i data-lucide="home" class="w-4 h-4 text-gold-300"></i>
+          <span>Kembali ke Beranda</span>
+        </a>
+        <a href="{{ '/ppdb/' | relative_url }}" class="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-6 py-3 rounded-xl bg-gold-500 hover:bg-gold-600 text-forest-950 text-sm font-bold shadow-soft transition-all">
+          <span>Informasi PPDB</span>
+          <i data-lucide="arrow-right" class="w-4 h-4"></i>
+        </a>
+      </div>
+    </div>
+  </main>
+
+  <!-- Footer Institusional Ringkas -->
+  <footer class="bg-forest-950 text-cream-100/70 border-t border-gold-500/25 py-6 px-5 sm:px-8 text-xs">
+    <div class="max-w-7xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-2">
+      <div>© {{ "now" | date: "%Y" }} {{ s.nama_sekolah | default: site.title }}. Seluruh hak cipta dilindungi.</div>
+      <div>Portal Informasi Resmi Sekolah</div>
+    </div>
+  </footer>
+
+  <script>
+    if (window.lucide) lucide.createIcons();
+  </script>
+</body>
+</html>

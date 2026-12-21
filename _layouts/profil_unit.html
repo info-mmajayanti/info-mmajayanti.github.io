@@ -142,12 +142,16 @@
     </div>
   </header>
 
-  <!-- Hero Banner Unit (Khusus MTs memakai bg-mts.jpeg) -->
+  <!-- Hero Banner Unit (Dinamis: MTs memakai bg-mts.jpeg, SMA memakai bg-sma.jpeg) -->
   <section class="relative bg-[#09261C] text-cream-50 py-16 sm:py-24 px-4 sm:px-8 border-b border-gold-500/25 overflow-hidden">
-    {% if page.data_key == 'profil_mts' %}
-      <!-- 1. Background Foto Khusus MTs (object-right-top agar kepala siswa tidak terpotong) -->
+    {% if page.data_key == 'profil_mts' or page.data_key == 'profil_sma' %}
+      {% assign hero_bg = '/assets/images/bg-mts.jpeg' %}
+      {% if page.data_key == 'profil_sma' %}
+        {% assign hero_bg = '/assets/images/bg-sma.jpeg' %}
+      {% endif %}
+      <!-- 1. Background Foto Khusus Unit (object-right-top agar kepala siswa tidak terpotong) -->
       <img
-        src="{{ '/assets/images/bg-mts.jpeg' | relative_url }}"
+        src="{{ hero_bg | relative_url }}"
         alt=""
         aria-hidden="true"
         loading="lazy"

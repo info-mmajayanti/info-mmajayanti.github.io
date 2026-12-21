@@ -3,7 +3,24 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>{{ page.title }} — {{ site.data.sekolah.nama_sekolah | default: site.title }}</title>
+  {% assign u = site.data[page.data_key] %}
+  {% assign s = site.data.sekolah %}
+  {% assign hero_bg = '/assets/images/bg-mts.jpeg' %}
+  {% if page.data_key == 'profil_sma' %}
+    {% assign hero_bg = '/assets/images/bg-sma.jpeg' %}
+  {% endif %}
+  <title>{{ u.nama_unit | default: page.title }} — {{ s.nama_sekolah | default: site.title }}</title>
+  <meta name="description" content="{{ u.ringkasan | default: s.hero_deskripsi | strip_html | truncate: 160 }}" />
+
+  <!-- Open Graph / Pratinjau WhatsApp & Sosial Media Dinamis per Unit -->
+  <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="{{ s.nama_sekolah | default: 'Masyariqul Anwar Islamic School' }}" />
+  <meta property="og:title" content="{{ u.nama_unit | default: page.title }} — {{ s.nama_sekolah | default: 'Masyariqul Anwar Islamic School' }}" />
+  <meta property="og:description" content="{{ u.ringkasan | default: u.subjudul_unit | default: s.hero_deskripsi | strip_html | truncate: 160 }}" />
+  <meta property="og:image" content="{{ hero_bg | absolute_url }}" />
+  <meta property="og:url" content="{{ site.url }}{{ page.url }}" />
+  <meta name="twitter:card" content="summary_large_image" />
+
   <link rel="icon" type="image/png" href="{{ '/assets/images/logomma.png?v=2' | relative_url }}" />
   <link rel="apple-touch-icon" href="{{ '/assets/images/logomma.png?v=2' | relative_url }}" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
@@ -103,7 +120,7 @@
       line-height: 1.45;
     }
 
-    /* Micro-Interaction Scroll Reveal (Selaras dengan Halaman Utama & PPDB) */
+    /* Micro-Interaction Scroll Reveal */
     .reveal {
       opacity: 0;
       transform: translateY(18px);
@@ -120,9 +137,6 @@
   </style>
 </head>
 <body class="bg-cream-200/60 text-stone-700 antialiased selection:bg-forest-50 selection:text-forest-900 overflow-x-hidden">
-
-  {% assign u = site.data[page.data_key] %}
-  {% assign s = site.data.sekolah %}
 
   <!-- Sticky Header (Rata Kiri-Kanan Presisi & Konsisten max-w-7xl) -->
   <header class="sticky top-0 z-40 bg-cream-50/95 backdrop-blur-md border-b border-cream-300/80">
@@ -158,19 +172,16 @@
     </div>
   </header>
 
-  <!-- Hero Banner Unit (Dinamis: MTs memakai bg-mts.jpeg, SMA memakai bg-sma.jpeg) -->
+  <!-- Hero Banner Unit (Prioritas Loading Instan & Dinamis) -->
   <section class="relative bg-[#09261C] text-cream-50 py-16 sm:py-24 px-4 sm:px-8 border-b border-gold-500/30 overflow-hidden">
     {% if page.data_key == 'profil_mts' or page.data_key == 'profil_sma' %}
-      {% assign hero_bg = '/assets/images/bg-mts.jpeg' %}
-      {% if page.data_key == 'profil_sma' %}
-        {% assign hero_bg = '/assets/images/bg-sma.jpeg' %}
-      {% endif %}
-      <!-- 1. Background Foto Khusus Unit (object-right-top agar kepala siswa tidak terpotong) -->
+      <!-- 1. Background Foto Khusus Unit (Prioritas Tinggi agar langsung muncul) -->
       <img
         src="{{ hero_bg | relative_url }}"
         alt=""
         aria-hidden="true"
-        loading="lazy"
+        fetchpriority="high"
+        decoding="async"
         class="pointer-events-none absolute inset-0 w-full h-full object-cover object-[85%_top] sm:object-right-top opacity-100"
       />
       <!-- 2. Overlay Gelap Khusus Layar HP agar teks tetap kontras -->
@@ -248,6 +259,7 @@
             id="orgChartImg"
             src="{{ u.bagan_organisasi_gambar | relative_url }}"
             alt="Bagan Struktur Organisasi {{ u.nama_unit }}"
+            loading="lazy"
             class="w-full h-auto object-contain group-hover:scale-[1.01] transition-transform duration-300"
           />
         </button>
@@ -290,7 +302,7 @@
           {% for g in u.daftar_pengajar %}
           <div class="group rounded-xl p-4 sm:p-5 bg-white border border-[#DFD6C2] border-l-2 border-l-transparent hover:border-gold-500/60 hover:border-l-gold-500 hover:shadow-soft-lg hover:-translate-y-0.5 flex items-start gap-4 transition-all duration-300">
             {% if g.foto and g.foto != "" %}
-            <img src="{{ g.foto | relative_url }}" alt="{{ g.nama | escape }}" class="w-20 h-20 rounded-xl object-cover object-top border-2 border-gold-500/40 group-hover:border-gold-500 shrink-0 bg-cream-50 transition-colors" />
+            <img src="{{ g.foto | relative_url }}" alt="{{ g.nama | escape }}" loading="lazy" class="w-20 h-20 rounded-xl object-cover object-top border-2 border-gold-500/40 group-hover:border-gold-500 shrink-0 bg-cream-50 transition-colors" />
             {% else %}
             <div class="w-20 h-20 rounded-xl bg-forest-50 text-forest-900 border border-[#DFD6C2] flex items-center justify-center shrink-0">
               <i data-lucide="user-round" class="w-8 h-8"></i>
@@ -423,12 +435,22 @@
       </div>
     </div>
     <div class="border-t border-cream-100/10 py-5 px-5 sm:px-8 text-xs text-cream-100/60">
-      <div class="max-w-7xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-2">
+      <div class="max-w-7xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-2 sm:pr-14">
         <div>© {{ "now" | date: "%Y" }} {{ s.nama_sekolah | default: site.title }}. Seluruh hak cipta dilindungi.</div>
         <div>Portal Informasi Resmi Sekolah</div>
       </div>
     </div>
   </footer>
+
+  <!-- Tombol Back to Top Melayang -->
+  <button
+    id="backToTopBtn"
+    type="button"
+    aria-label="Kembali ke atas"
+    class="fixed bottom-5 right-5 z-40 w-11 h-11 rounded-full bg-forest-900 hover:bg-forest-800 text-gold-300 border border-gold-500/50 shadow-soft-lg flex items-center justify-center opacity-0 pointer-events-none translate-y-3 transition-all duration-300 cursor-pointer"
+  >
+    <i data-lucide="arrow-up" class="w-5 h-5"></i>
+  </button>
 
   <!-- Lightbox Perbesar Bagan Struktur Organisasi -->
   <div id="orgLightbox" class="hidden fixed inset-0 z-50 bg-forest-950/92 backdrop-blur-xs flex items-center justify-center p-4">
@@ -569,6 +591,23 @@
         if (cvModal) cvModal.classList.add('hidden');
       }
     });
+
+    // Tombol Back to Top
+    const backToTopBtn = document.getElementById('backToTopBtn');
+    if (backToTopBtn) {
+      window.addEventListener('scroll', () => {
+        if (window.scrollY > 400) {
+          backToTopBtn.classList.remove('opacity-0', 'pointer-events-none', 'translate-y-3');
+          backToTopBtn.classList.add('opacity-100', 'translate-y-0');
+        } else {
+          backToTopBtn.classList.add('opacity-0', 'pointer-events-none', 'translate-y-3');
+          backToTopBtn.classList.remove('opacity-100', 'translate-y-0');
+        }
+      }, { passive: true });
+      backToTopBtn.addEventListener('click', () => {
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+      });
+    }
 
     // Scroll Reveal Micro-Interaction
     const revealTargets = document.querySelectorAll('#struktur, #pengajar, #siswa, #kemitraan');

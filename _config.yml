@@ -2,9 +2,14 @@ title: "Masyariqul Anwar Gintung"
 description: "Portal resmi informasi, kegiatan, dan prestasi sekolah."
 url: "https://masyariqulanwar.com"
 baseurl: ""
+lang: id
 timezone: Asia/Jakarta
 markdown: kramdown
 permalink: /berita/:year/:month/:day/:title/
+
+plugins:
+  - jekyll-sitemap
+  - jekyll-feed
 
 defaults:
   - scope:

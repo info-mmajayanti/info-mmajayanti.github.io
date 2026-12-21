@@ -9,6 +9,9 @@
   {% if page.data_key == 'profil_sma' %}
     {% assign hero_bg = '/assets/images/bg-sma.jpeg' %}
   {% endif %}
+  {% if u.hero_gambar and u.hero_gambar != "" %}
+    {% assign hero_bg = u.hero_gambar %}
+  {% endif %}
   <title>{{ u.nama_unit | default: page.title }} — {{ s.nama_sekolah | default: site.title }}</title>
   <meta name="description" content="{{ u.ringkasan | default: s.hero_deskripsi | strip_html | truncate: 160 }}" />
 
@@ -172,7 +175,7 @@
     </div>
   </header>
 
-  <!-- Hero Banner Unit (Prioritas Loading Instan & Dinamis) -->
+  <!-- Hero Banner Unit (Prioritas Loading Instan & Dinamis dari CMS) -->
   <section class="relative bg-[#09261C] text-cream-50 py-16 sm:py-24 px-4 sm:px-8 border-b border-gold-500/30 overflow-hidden">
     {% if page.data_key == 'profil_mts' or page.data_key == 'profil_sma' %}
       <!-- 1. Background Foto Khusus Unit (Prioritas Tinggi agar langsung muncul) -->

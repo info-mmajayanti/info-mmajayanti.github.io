@@ -1,4 +1,4 @@
-nama_unit: SMA Masyariqul Anwar
+Nama_unit: SMA Masyariqul Anwar
 subjudul_unit: Sekolah Menengah Atas • Mitra Program Sekolah Gratis Provinsi Banten
 ringkasan: >-
   SMA Masyariqul Anwar berkomitmen menyelenggarakan pendidikan menengah atas
@@ -6,24 +6,41 @@ ringkasan: >-
   pembelajaran yang terarah dan adaptif, kami membekali setiap siswa dengan
   fondasi akademik dan keterampilan praktis agar siap melanjutkan studi ke
   perguruan tinggi ataupun terjun langsung ke dunia kerja.
-bagan_organisasi_gambar: /assets/images/Gemini_Generated_Image_rpvw82rpvw82rpvw.jpeg
-struktur_organisasi: >-
-  - **Kepala Sekolah:** Ustadz N. Abdurrosyid Siddiq
-
-  - **Kepala Bidang Kurikulum:** Ustadzah Rika
-
-  - **Kepala Bidang Kesiswaan:** Ustadz M. Rowiyan &amp; Ustadzah Tati
-  Kurniawati
-
-  - **Kepala Bidang Bimbingan dan Konseling:** Ustadzah Yuni Astutik
-
-  - **Kepala Tata Usaha:** Ustadz Jaya
-
-  - **Kepala Bidang Sarana dan Prasarana:** Ustadz Sadam Husein
-
-  - **Pembina OSIS:** Ustadz Mustofa Kamal
-
-  - **Pembina Ekstrakulikuler:** Ustadz Hangga Rafli
+struktur_organisasi:
+  yayasan: "Yayasan Masyariqul Anwar"
+  kepala_sekolah:
+    nama: "Ustadz N. Abdurrosyid Siddiq"
+    jabatan: "Kepala Sekolah"
+    keterangan: "Pimpinan Unit SMA Masyariqul Anwar"
+  pendukung:
+    - jabatan: "Wakil Kepala Sekolah"
+      nama: "Maulida Fitria Averoes, S. I. Kom"
+      aksen: "emas"
+    - jabatan: "Kepala Tata Usaha"
+      nama: "Ustadz Jaya"
+      aksen: "hijau"
+    - jabatan: "Bendahara"
+      nama: "Uum Muhimmatuddiniyah"
+      aksen: "hijau"
+  bidang:
+    - jabatan: "Bagian Kurikulum"
+      nama: "Ustadzah Rika"
+      aksen: "hijau"
+    - jabatan: "Bagian Kesiswaan"
+      nama: "Ustadz M. Rowiyan & Ustadzah Tati Kurniawati"
+      aksen: "hijau"
+    - jabatan: "Bimbingan & Konseling (BK)"
+      nama: "Ustadzah Yuni Astutik"
+      aksen: "hijau"
+    - jabatan: "Sarana & Prasarana"
+      nama: "Ustadz Saddam Husen"
+      aksen: "emas"
+    - jabatan: "Pembina OSIS"
+      nama: "Ustadz Mustopa Kamal"
+      aksen: "emas"
+    - jabatan: "Pembina Ekstrakurikuler"
+      nama: "Ustadz Hanga Rafly Suprapto"
+      aksen: "emas"
 profil_pengajar: >-
   Di SMA Masyariqul Anwar, proses pembelajaran lebih dari sekadar penyampaian
   materi di ruang kelas. Didukung oleh jajaran tenaga pendidik yang kompeten,

@@ -5,6 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   {% assign u = site.data[page.data_key] %}
   {% assign s = site.data.sekolah %}
+  {% assign unit_name = u.nama_unit | default: u.Nama_unit | default: page.title %}
   {% assign hero_bg = '/assets/images/bg-mts.jpeg' %}
   {% if page.data_key == 'profil_sma' %}
     {% assign hero_bg = '/assets/images/bg-sma.jpeg' %}
@@ -12,13 +13,13 @@
   {% if u.hero_gambar and u.hero_gambar != "" %}
     {% assign hero_bg = u.hero_gambar %}
   {% endif %}
-  <title>{{ u.nama_unit | default: page.title }} — {{ s.nama_sekolah | default: site.title }}</title>
+  <title>{{ unit_name }} — {{ s.nama_sekolah | default: site.title }}</title>
   <meta name="description" content="{{ u.ringkasan | default: s.hero_deskripsi | strip_html | truncate: 160 }}" />
 
   <!-- Open Graph / Pratinjau WhatsApp & Sosial Media Dinamis per Unit -->
   <meta property="og:type" content="website" />
   <meta property="og:site_name" content="{{ s.nama_sekolah | default: 'Masyariqul Anwar Islamic School' }}" />
-  <meta property="og:title" content="{{ u.nama_unit | default: page.title }} — {{ s.nama_sekolah | default: 'Masyariqul Anwar Islamic School' }}" />
+  <meta property="og:title" content="{{ unit_name }} — {{ s.nama_sekolah | default: 'Masyariqul Anwar Islamic School' }}" />
   <meta property="og:description" content="{{ u.ringkasan | default: u.subjudul_unit | default: s.hero_deskripsi | strip_html | truncate: 160 }}" />
   <meta property="og:image" content="{{ hero_bg | absolute_url }}" />
   <meta property="og:url" content="{{ site.url }}{{ page.url }}" />
@@ -77,7 +78,7 @@
     .rich-box li { margin-bottom: 0.45rem; line-height: 1.75; }
     .rich-box strong { color: #0F3D2E; }
 
-    /* Ubah daftar bullet Struktur Organisasi otomatis menjadi kartu direktori 2 kolom yang elegan */
+    /* Fallback direktori 2 kolom jika unit lain (mis. MTs) masih memakai format bullet Markdown */
     .struktur-box ul {
       list-style: none;
       padding-left: 0;
@@ -178,7 +179,6 @@
   <!-- Hero Banner Unit (Prioritas Loading Instan & Dinamis dari CMS) -->
   <section class="relative bg-[#09261C] text-cream-50 py-16 sm:py-24 px-4 sm:px-8 border-b border-gold-500/30 overflow-hidden">
     {% if page.data_key == 'profil_mts' or page.data_key == 'profil_sma' %}
-      <!-- 1. Background Foto Khusus Unit (Prioritas Tinggi agar langsung muncul) -->
       <img
         src="{{ hero_bg | relative_url }}"
         alt=""
@@ -187,14 +187,11 @@
         decoding="async"
         class="pointer-events-none absolute inset-0 w-full h-full object-cover object-[85%_top] sm:object-right-top opacity-100"
       />
-      <!-- 2. Overlay Gelap Khusus Layar HP agar teks tetap kontras -->
       <div class="pointer-events-none absolute inset-0 bg-forest-950/60 sm:bg-transparent"></div>
-      <!-- 3. Overlay Gradasi Desktop: kiri hijau teduh, kanan jernih memperlihatkan siswa & ornamen emas -->
       <div
         class="pointer-events-none absolute inset-0 hidden sm:block"
         style="background: linear-gradient(90deg, rgba(9,38,28,0.88) 0%, rgba(15,61,46,0.68) 42%, rgba(9,38,28,0.12) 100%);"
       ></div>
-      <!-- 4. Aksen Emas Halus di Tepi Bawah -->
       <div
         class="pointer-events-none absolute inset-0"
         style="background: linear-gradient(0deg, rgba(197,160,89,0.18) 0%, rgba(197,160,89,0) 35%);"
@@ -206,7 +203,7 @@
         <span class="w-5 h-px bg-gold-500"></span>
         <span>Profil Satuan Pendidikan</span>
       </div>
-      <h1 class="text-3xl sm:text-5xl font-bold tracking-tight text-cream-50">{{ u.nama_unit | default: page.title }}</h1>
+      <h1 class="text-3xl sm:text-5xl font-bold tracking-tight text-cream-50">{{ unit_name }}</h1>
       {% if u.subjudul_unit %}
       <p class="mt-2.5 text-gold-300 text-sm sm:text-base font-medium">{{ u.subjudul_unit }}</p>
       {% endif %}
@@ -226,11 +223,11 @@
   <!-- 4 Main Sections -->
   <main class="max-w-5xl mx-auto px-4 sm:px-6 py-10 sm:py-14 space-y-7">
 
-    <!-- 1. Struktur Organisasi (Kartu Putih Tegas + Bagan Klik-Perbesar + Direktori 2 Kolom) -->
+    <!-- 1. Struktur Organisasi (Tiered Executive Cards — Responsif & Elegan) -->
     <section id="struktur" class="bg-white rounded-2xl border border-[#D8CEB8] shadow-soft overflow-hidden scroll-mt-24">
       <div class="h-1.5 bg-forest-900 w-full"></div>
       <div class="p-6 sm:p-9">
-        <div class="flex flex-wrap items-center justify-between gap-4 pb-5 mb-6 border-b border-cream-200">
+        <div class="flex flex-wrap items-center justify-between gap-4 pb-5 mb-7 border-b border-cream-200">
           <div class="flex items-center gap-3.5">
             <div class="w-10 h-10 rounded-xl bg-forest-900 text-gold-300 flex items-center justify-center shrink-0">
               <i data-lucide="network" class="w-5 h-5"></i>
@@ -240,7 +237,7 @@
               <h2 class="text-2xl font-bold text-forest-900 leading-tight">Struktur Organisasi</h2>
             </div>
           </div>
-          {% if u.bagan_organisasi_gambar and u.bagan_organisasi_gambar != "" %}
+          {% if u.struktur_organisasi.kepala_sekolah == nil and u.bagan_organisasi_gambar and u.bagan_organisasi_gambar != "" %}
           <button
             id="zoomOrgBtn"
             type="button"
@@ -252,31 +249,106 @@
           {% endif %}
         </div>
 
-        {% if u.bagan_organisasi_gambar and u.bagan_organisasi_gambar != "" %}
-        <button
-          id="orgImgTrigger"
-          type="button"
-          class="group relative block w-full mb-7 rounded-xl overflow-hidden border border-[#DFD6C2] bg-cream-50 shadow-soft cursor-zoom-in"
-        >
-          <img
-            id="orgChartImg"
-            src="{{ u.bagan_organisasi_gambar | relative_url }}"
-            alt="Bagan Struktur Organisasi {{ u.nama_unit }}"
-            loading="lazy"
-            class="w-full h-auto object-contain group-hover:scale-[1.01] transition-transform duration-300"
-          />
-        </button>
-        {% endif %}
+        {% assign so = u.struktur_organisasi %}
+        {% if so and so.kepala_sekolah %}
+        <!-- TAMPILAN BARU: Tiered Executive Cards -->
+        <div class="max-w-4xl mx-auto">
+          <!-- LEVEL 1: YAYASAN -->
+          {% if so.yayasan %}
+          <div class="flex flex-col items-center">
+            <div class="bg-forest-900 text-cream-50 px-6 py-2.5 rounded-full shadow-soft border border-gold-500/40 flex items-center gap-2.5">
+              <span class="w-2 h-2 rounded-full bg-gold-500"></span>
+              <span class="text-[11px] sm:text-xs font-semibold tracking-[0.14em] uppercase text-gold-300">{{ so.yayasan }}</span>
+            </div>
+            <div class="w-px h-6 bg-[#D8CEB8]"></div>
+          </div>
+          {% endif %}
 
-        <div>
-          <div class="text-[11px] font-bold uppercase tracking-[0.16em] text-stone-500 mb-3.5 flex items-center gap-2">
-            <span class="w-4 h-px bg-gold-500"></span>
-            <span>Daftar Pengurus & Pimpinan Unit</span>
+          <!-- LEVEL 2: KEPALA SEKOLAH -->
+          <div class="flex flex-col items-center">
+            <div class="bg-cream-50/70 border border-[#DFD6C2] border-t-4 border-t-forest-900 rounded-xl shadow-soft hover:shadow-soft-lg transition-shadow p-6 w-full max-w-sm text-center">
+              <span class="inline-block px-3 py-1 bg-forest-900/10 text-forest-900 text-[10px] font-bold tracking-[0.14em] uppercase rounded-full mb-2.5">
+                {{ so.kepala_sekolah.jabatan | default: "Kepala Sekolah" }}
+              </span>
+              <h3 class="font-heading text-lg sm:text-xl font-bold text-forest-900 leading-snug">
+                {{ so.kepala_sekolah.nama }}
+              </h3>
+              {% if so.kepala_sekolah.keterangan %}
+              <p class="text-xs text-stone-500 mt-1.5">{{ so.kepala_sekolah.keterangan }}</p>
+              {% endif %}
+            </div>
+            {% if so.pendukung and so.pendukung.size > 0 %}
+            <div class="w-px h-7 bg-[#D8CEB8]"></div>
+            {% endif %}
           </div>
-          <div id="strukturContent" class="struktur-box rich-box text-sm sm:text-base">
-            {{ u.struktur_organisasi | markdownify }}
+
+          <!-- LEVEL 3: WAKASEK, KA. TU, BENDAHARA -->
+          {% if so.pendukung and so.pendukung.size > 0 %}
+          <div class="relative">
+            <!-- Garis Horizontal Penghubung (Desktop) -->
+            <div class="hidden md:block absolute top-0 left-[16.66%] right-[16.66%] h-px bg-[#D8CEB8]"></div>
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-4 pt-0 md:pt-6">
+              {% for item in so.pendukung %}
+              <div class="relative bg-white border border-[#DFD6C2] rounded-xl p-4 sm:p-5 shadow-soft hover:-translate-y-0.5 hover:shadow-soft-lg transition-all duration-200 text-center {% if item.aksen == 'emas' %}hover:border-gold-500{% else %}hover:border-forest-900{% endif %}">
+                <!-- Garis Vertikal Kecil di atas kartu (Desktop) -->
+                <div class="hidden md:block absolute -top-6 left-1/2 -translate-x-1/2 w-px h-6 bg-[#D8CEB8]"></div>
+                <span class="text-[10px] font-bold tracking-[0.12em] uppercase block mb-1.5 {% if item.aksen == 'emas' %}text-gold-600{% else %}text-forest-900{% endif %}">
+                  {{ item.jabatan }}
+                </span>
+                <h4 class="font-heading text-sm sm:text-[15px] font-bold text-stone-800 leading-snug">{{ item.nama }}</h4>
+              </div>
+              {% endfor %}
+            </div>
           </div>
+          {% endif %}
+
+          <!-- PEMISAH LEVEL PELAKSANA -->
+          {% if so.bidang and so.bidang.size > 0 %}
+          <div class="flex items-center justify-center my-8">
+            <div class="h-px bg-cream-200 flex-1"></div>
+            <span class="px-4 text-[10px] sm:text-[11px] font-bold tracking-[0.16em] uppercase text-stone-400">Koordinator Bidang &amp; Pembina</span>
+            <div class="h-px bg-cream-200 flex-1"></div>
+          </div>
+
+          <!-- LEVEL 4: UNIT BIDANG (GRID 3x2) -->
+          <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
+            {% for item in so.bidang %}
+            <div class="bg-cream-50/70 border border-[#DFD6C2] border-l-4 {% if item.aksen == 'emas' %}border-l-gold-500{% else %}border-l-forest-900{% endif %} rounded-xl p-4 shadow-soft hover:-translate-y-0.5 hover:border-gold-500/60 hover:shadow-soft-lg transition-all duration-200">
+              <p class="text-[10px] font-bold uppercase tracking-[0.12em] text-gold-600">{{ item.jabatan }}</p>
+              <p class="font-heading text-sm font-bold text-forest-900 mt-1.5 leading-snug">{{ item.nama }}</p>
+            </div>
+            {% endfor %}
+          </div>
+          {% endif %}
         </div>
+
+        {% else %}
+        <!-- FALLBACK: Untuk unit lain (mis. MTs) jika datanya masih memakai format gambar & bullet Markdown -->
+          {% if u.bagan_organisasi_gambar and u.bagan_organisasi_gambar != "" %}
+          <button
+            id="orgImgTrigger"
+            type="button"
+            class="group relative block w-full mb-7 rounded-xl overflow-hidden border border-[#DFD6C2] bg-cream-50 shadow-soft cursor-zoom-in"
+          >
+            <img
+              id="orgChartImg"
+              src="{{ u.bagan_organisasi_gambar | relative_url }}"
+              alt="Bagan Struktur Organisasi {{ unit_name }}"
+              loading="lazy"
+              class="w-full h-auto object-contain group-hover:scale-[1.01] transition-transform duration-300"
+            />
+          </button>
+          {% endif %}
+          <div>
+            <div class="text-[11px] font-bold uppercase tracking-[0.16em] text-stone-500 mb-3.5 flex items-center gap-2">
+              <span class="w-4 h-px bg-gold-500"></span>
+              <span>Daftar Pengurus &amp; Pimpinan Unit</span>
+            </div>
+            <div id="strukturContent" class="struktur-box rich-box text-sm sm:text-base">
+              {{ u.struktur_organisasi | markdownify }}
+            </div>
+          </div>
+        {% endif %}
       </div>
     </section>
 
@@ -330,7 +402,7 @@
                   class="open-cv-btn inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-forest-50 hover:bg-forest-900 text-forest-900 hover:text-cream-50 border border-[#DFD6C2] hover:border-forest-900 text-[11px] font-semibold cursor-pointer transition-all duration-200"
                 >
                   <i data-lucide="file-text" class="w-3 h-3"></i>
-                  <span>Lihat CV & Profil</span>
+                  <span>Lihat CV &amp; Profil</span>
                   <i data-lucide="chevron-right" class="w-3 h-3"></i>
                 </button>
               </div>
@@ -366,7 +438,7 @@
           <i data-lucide="handshake" class="w-5 h-5"></i>
         </div>
         <div>
-          <div class="text-[11px] font-bold uppercase tracking-[0.16em] text-gold-600">Kolaborasi & Sinergi</div>
+          <div class="text-[11px] font-bold uppercase tracking-[0.16em] text-gold-600">Kolaborasi &amp; Sinergi</div>
           <h2 class="text-2xl font-bold text-forest-900 leading-tight">Informasi Program Kemitraan</h2>
         </div>
       </div>
@@ -386,7 +458,7 @@
     {% endif %}
   </main>
 
-  <!-- Institutional Footer (Konsisten dengan Header, index.html & /ppdb/) -->
+  <!-- Institutional Footer -->
   <footer class="bg-forest-950 text-cream-100/80 border-t border-gold-500/25 mt-8">
     <div class="max-w-7xl mx-auto px-5 sm:px-8 py-12 sm:py-14 grid grid-cols-1 md:grid-cols-12 gap-8">
       <div class="md:col-span-5">
@@ -455,7 +527,7 @@
     <i data-lucide="arrow-up" class="w-5 h-5"></i>
   </button>
 
-  <!-- Lightbox Perbesar Bagan Struktur Organisasi -->
+  <!-- Lightbox Perbesar Bagan (Fallback untuk unit dengan gambar statis) -->
   <div id="orgLightbox" class="hidden fixed inset-0 z-50 bg-forest-950/92 backdrop-blur-xs flex items-center justify-center p-4">
     <button id="closeOrgLightbox" type="button" aria-label="Tutup bagan" class="absolute top-4 right-4 w-10 h-10 rounded-full bg-cream-50/15 hover:bg-cream-50/25 text-cream-50 flex items-center justify-center cursor-pointer transition-colors">
       <i data-lucide="x" class="w-5 h-5"></i>
@@ -484,7 +556,7 @@
       </div>
 
       <div class="pt-5 border-t border-cream-200">
-        <div class="text-[11px] font-semibold uppercase tracking-[0.14em] text-gold-600 mb-2">Ringkasan CV & Pengalaman</div>
+        <div class="text-[11px] font-semibold uppercase tracking-[0.14em] text-gold-600 mb-2">Ringkasan CV &amp; Pengalaman</div>
         <div id="cvIsi" class="text-sm text-stone-600 leading-relaxed whitespace-pre-line text-left"></div>
       </div>
 
@@ -498,7 +570,7 @@
   </div>
 
   <script>
-    // Otomatis rapikan daftar bullet "Jabatan: Nama" di Struktur Organisasi menjadi kartu 2 baris
+    // Fallback: rapikan daftar bullet "Jabatan: Nama" menjadi kartu 2 baris (jika masih dipakai di unit lain)
     document.querySelectorAll('#strukturContent li').forEach((li) => {
       const raw = li.textContent.trim();
       const idx = raw.indexOf(':');
@@ -517,7 +589,7 @@
       }
     });
 
-    // Lightbox Bagan Organisasi
+    // Lightbox Bagan Organisasi (Fallback)
     const orgChartImg = document.getElementById('orgChartImg');
     const orgLightbox = document.getElementById('orgLightbox');
     const orgLightboxImg = document.getElementById('orgLightboxImg');

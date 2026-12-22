@@ -1,4 +1,4 @@
-media:
+Media:
   input: assets/images
   output: /assets/images
 
@@ -275,12 +275,65 @@ content:
         label: Banner Hero Profil SMA (opsional)
         type: image
         description: Rasio ideal 21:9. Kosongkan jika tetap memakai assets/images/bg-sma.jpeg
-      - name: bagan_organisasi_gambar
-        label: Gambar Bagan Struktur Organisasi (opsional)
-        type: image
       - name: struktur_organisasi
-        label: Struktur Organisasi
-        type: rich-text
+        label: Struktur Organisasi (Bagan Kartu Bertingkat)
+        type: object
+        fields:
+          - name: yayasan
+            label: Nama Yayasan
+            type: string
+          - name: kepala_sekolah
+            label: Kepala Sekolah
+            type: object
+            fields:
+              - name: nama
+                label: Nama Lengkap
+                type: string
+                required: true
+              - name: jabatan
+                label: Label Jabatan
+                type: string
+              - name: keterangan
+                label: Keterangan Singkat
+                type: string
+          - name: pendukung
+            label: Jajaran Pendukung (Wakasek, Ka. TU, Bendahara)
+            type: object
+            list: true
+            fields:
+              - name: jabatan
+                label: Jabatan
+                type: string
+                required: true
+              - name: nama
+                label: Nama Lengkap
+                type: string
+                required: true
+              - name: aksen
+                label: Warna Aksen Kartu
+                type: select
+                default: hijau
+                options:
+                  values: [hijau, emas]
+          - name: bidang
+            label: Koordinator Bidang & Pembina
+            type: object
+            list: true
+            fields:
+              - name: jabatan
+                label: Bidang / Jabatan
+                type: string
+                required: true
+              - name: nama
+                label: Nama Lengkap
+                type: string
+                required: true
+              - name: aksen
+                label: Warna Aksen Kartu
+                type: select
+                default: hijau
+                options:
+                  values: [hijau, emas]
       - name: profil_pengajar
         label: Profil Pengajar
         type: rich-text
